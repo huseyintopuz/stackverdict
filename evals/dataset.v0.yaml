@@ -1,0 +1,314 @@
+# StackVerdict — Eval Set v0
+# 20 real decisions extracted from production projects (booking platforms,
+# omnichannel CRM, rental calendar, shift management, Expo apps).
+#
+# Fields
+#   question         what the user asks StackVerdict
+#   context          stack + constraints the agent receives (memory)
+#   must_cover       points a correct ADR must address (graded by judge)
+#   must_cite        source types that must appear in citations
+#   red_flags        claims that are factually wrong -> automatic fail if asserted
+#   verified         false until a human has re-checked must_cover/red_flags against current docs
+#
+# Rule: verdicts are intentionally NOT fixed. Many decisions are context-dependent;
+# we grade reasoning, coverage and factual accuracy, not a single "right" library.
+
+- id: rt-01
+  category: real-time
+  origin: omnichannel CRM (Next.js frontend, ASP.NET backend)
+  question: "For real-time chat and read receipts between a Next.js frontend and an ASP.NET Core backend, should I use SignalR, Socket.io or Server-Sent Events?"
+  context: { frontend: "Next.js 15, React 19", backend: "ASP.NET Core", clients: "web + Expo mobile" }
+  must_cover:
+    - SignalR is the native fit for an ASP.NET backend (hubs, groups, auth integration)
+    - Socket.io requires a Node.js server or a compatible server implementation
+    - SSE is server-to-client only; client messages need separate HTTP calls
+    - Horizontal scaling needs a backplane (e.g. Redis) or a managed service
+  must_cite: [official_docs]
+  red_flags:
+    - "A Socket.io client can connect directly to a SignalR hub"
+    - "SSE supports bidirectional messaging"
+  verified: false
+
+- id: rt-02
+  category: real-time
+  origin: omnichannel CRM — notification banner, live chat
+  question: "Is SignalR's withAutomaticReconnect() enough to keep a mobile/web chat connection reliable?"
+  context: { client: "@microsoft/signalr", usage: "live chat + notifications" }
+  must_cover:
+    - Default policy retries a limited number of times (0, 2, 10, 30 s) and then stops
+    - Custom retry policy or onclose handler needed for indefinite reconnection
+    - Missed messages during disconnect must be re-fetched (reconnect != replay)
+    - App background/foreground and network changes on mobile
+  must_cite: [official_docs]
+  red_flags:
+    - "withAutomaticReconnect retries forever by default"
+    - "SignalR automatically replays messages missed while disconnected"
+  verified: false
+
+- id: fw-01
+  category: framework
+  origin: villa listing site migrated from Next.js to Astro
+  question: "Should a content-heavy, SEO-critical villa listing site move from Next.js to Astro with React islands?"
+  context: { current: "Next.js App Router", hosting: "self-hosted Node (Coolify)", interactivity: "filters, date range picker, map" }
+  must_cover:
+    - Islands architecture ships less client JS for mostly static pages
+    - Astro supports SSR via adapters (e.g. Node)
+    - Migration cost: next/* APIs (Image, Link, router, metadata) need replacements or shims
+    - Shared state across islands is harder than in a single React tree
+  must_cite: [official_docs, migration_guide]
+  red_flags:
+    - "Astro only supports static site generation, not SSR"
+    - "Astro cannot render React components"
+  verified: false
+
+- id: fw-02
+  category: framework
+  origin: rental-calendar admin panel on Create React App
+  question: "Our admin panel still runs on Create React App. Should we migrate to Vite or Next.js?"
+  context: { app: "SPA admin panel, react-router v6, no SEO needs", deploy: "static hosting + small Express server" }
+  must_cover:
+    - CRA is deprecated for new apps by the React team
+    - Vite is the lower-cost path for an SPA without SSR/SEO needs
+    - Env variable prefix change (REACT_APP_ -> VITE_) and index.html location
+    - Next.js only justified if SSR, routing conventions or server features are needed
+  must_cite: [official_docs, react_blog]
+  red_flags:
+    - "Create React App is still the officially recommended way to start a React app"
+  verified: false
+
+- id: df-01
+  category: data-fetching
+  origin: CRM uses both SWR and TanStack Query in one codebase
+  question: "We have both SWR and TanStack Query in the same Next.js app. Should we consolidate, and on which one?"
+  context: { app: "CRM dashboard, many mutations, optimistic updates, infinite lists" }
+  must_cover:
+    - Two caches means duplicated invalidation logic and inconsistent state
+    - TanStack Query has richer mutation, devtools and persistence support
+    - SWR is smaller and simpler for read-heavy cases
+    - Incremental migration path
+  must_cite: [official_docs, bundle_size_data]
+  red_flags:
+    - "SWR does not support mutations"
+  verified: false
+
+- id: form-01
+  category: forms
+  origin: older sites use Formik + Yup, newer CRM uses React Hook Form + Zod
+  question: "For new forms in a React 19 app, Formik + Yup or React Hook Form + Zod?"
+  context: { forms: "booking forms, phone input, date range, multi-step" }
+  must_cover:
+    - Maintenance activity of each library (release cadence, open issues)
+    - Controlled (Formik) vs uncontrolled-by-default (RHF) re-render behaviour
+    - Zod gives TypeScript type inference from the schema
+    - Mixed codebases can migrate form by form
+  must_cite: [github_activity, official_docs]
+  red_flags:
+    - "Yup cannot be used with React Hook Form"
+  verified: false
+
+- id: date-01
+  category: utilities
+  origin: CRM has moment + moment-timezone + date-fns; mobile app has date-fns + dayjs
+  question: "We use moment, date-fns and dayjs across projects. Which one should we standardize on, especially for timezones?"
+  context: { needs: "booking dates across timezones, Turkish locale, tree-shaking" }
+  must_cover:
+    - Moment is in maintenance mode and discouraged for new projects
+    - Timezone support options for date-fns and dayjs (plugins/companion packages)
+    - Bundle size and tree-shaking differences
+    - Date-only values (check-in/check-out) should avoid timezone conversion
+  must_cite: [official_docs, bundle_size_data]
+  red_flags:
+    - "Moment.js is actively developing new major features"
+  verified: false
+
+- id: cal-01
+  category: ui-components
+  origin: rental calendar uses FullCalendar, CRM uses react-big-calendar
+  question: "FullCalendar or react-big-calendar for a multi-property availability calendar (one row per villa)?"
+  context: { view: "resource timeline: properties as rows, days as columns", commercial: true }
+  must_cover:
+    - Resource/timeline views are part of FullCalendar premium (commercial license)
+    - react-big-calendar is MIT but has no built-in resource timeline grid
+    - Performance with many resources and long date ranges
+  must_cite: [official_docs, license_page]
+  red_flags:
+    - "FullCalendar resource timeline is available under the free MIT license"
+  verified: false
+
+- id: book-01
+  category: booking-systems
+  origin: rental calendar syncs Airbnb/Booking via iCal (ical.js)
+  question: "Can we rely on iCal feeds from Airbnb and Booking.com to prevent double bookings?"
+  context: { channels: ["Airbnb", "Booking.com", "own website"], sync: "iCal import/export" }
+  must_cover:
+    - iCal is pull-based; channels refresh on their own schedule, so there is a delay window
+    - Delay window means double bookings are still possible
+    - iCal carries blocked dates, not prices or guest details
+    - Channel manager / official APIs as the alternative and their access requirements
+  must_cite: [official_docs, help_center]
+  red_flags:
+    - "Airbnb iCal sync is real-time"
+    - "iCal feeds include prices and guest contact details"
+  verified: false
+
+- id: book-02
+  category: booking-systems
+  origin: villa booking engine
+  question: "What is the safest way to prevent two concurrent requests from booking the same villa for overlapping dates in PostgreSQL?"
+  context: { db: "PostgreSQL", traffic: "peak-season concurrent checkouts" }
+  must_cover:
+    - Check-then-insert in application code has a race condition
+    - Exclusion constraint on a daterange with btree_gist enforces it in the DB
+    - Half-open ranges [check_in, check_out) so back-to-back stays are allowed
+    - Holding pending/unpaid reservations with expiry
+  must_cite: [official_docs]
+  red_flags:
+    - "A SELECT to check availability followed by INSERT is safe without locks or constraints"
+  verified: false
+
+- id: pay-01
+  category: payments
+  origin: villa booking site uses iyzico (iyzipay)
+  question: "For a Turkey-based villa rental company, iyzico or Stripe for online payments?"
+  context: { merchant_country: "Turkey", customers: "Turkish + international", needs: "installments, 3D Secure, deposits" }
+  must_cover:
+    - Stripe merchant account availability for Turkey-registered businesses
+    - Local installment (taksit) support and 3D Secure requirements
+    - Pre-authorization / deposit handling
+    - Foreign card acceptance and currency handling
+  must_cite: [official_docs, pricing_page]
+  red_flags:
+    - "Stripe lets Turkey-registered businesses open a merchant account directly"
+  verified: false
+
+- id: mob-01
+  category: mobile
+  origin: one bare React Native CLI app, many Expo apps
+  question: "Should our bare React Native CLI app (Firebase messaging, Notifee, maps, encrypted storage) move to Expo?"
+  context: { rn: "0.83 bare", native_modules: ["@react-native-firebase/*", "notifee", "react-native-maps", "encrypted-storage"] }
+  must_cover:
+    - Development builds + config plugins allow custom native modules in Expo
+    - Continuous Native Generation (prebuild) vs keeping ios/android folders
+    - Which listed modules have config plugins or need custom ones
+    - EAS Build/Update as operational benefit; cost implications
+  must_cite: [official_docs]
+  red_flags:
+    - "Expo apps cannot use native modules outside the Expo SDK"
+  verified: false
+
+- id: mob-02
+  category: mobile
+  origin: apps mix @react-native-firebase/messaging and expo-notifications
+  question: "Push notifications in Expo apps: @react-native-firebase/messaging or expo-notifications with Expo Push Service?"
+  context: { apps: "10+ white-label Expo apps", backend: ".NET" }
+  must_cover:
+    - Expo Push Service sits on top of FCM (Android) and APNs (iOS)
+    - FCM credentials are still required for Android
+    - Native FCM tokens vs Expo push tokens on the backend
+    - Analytics/data messages needs that favour Firebase directly
+  must_cite: [official_docs]
+  red_flags:
+    - "Expo push notifications do not use FCM on Android"
+  verified: false
+
+- id: mob-03
+  category: mobile
+  origin: CRM mobile chat inbox uses FlashList v2
+  question: "FlashList v2 or FlatList for a long chat inbox and message list?"
+  context: { rn: "0.85, New Architecture", lists: "inbox (1000s rows), inverted message thread" }
+  must_cover:
+    - FlashList v2 targets the New Architecture only
+    - Recycling and no estimatedItemSize in v2
+    - Inverted/chat list support and maintainVisibleContentPosition
+  must_cite: [official_docs, changelog]
+  red_flags:
+    - "FlashList v2 supports the old React Native architecture"
+  verified: false
+
+- id: mob-04
+  category: styling
+  origin: bare app on NativeWind v2, Expo apps on NativeWind v4
+  question: "Should we upgrade NativeWind v2 to v4, and can we use Tailwind CSS v4 with it?"
+  context: { current: "nativewind 2.x, tailwind 3", target: "share tokens with web projects on Tailwind 4" }
+  must_cover:
+    - NativeWind v4 is built on Tailwind CSS v3
+    - Tailwind v4 support status in newer NativeWind versions
+    - Breaking changes v2 -> v4 (babel/metro setup, className handling)
+  must_cite: [official_docs, changelog]
+  red_flags:
+    - "NativeWind v4 supports Tailwind CSS v4"
+  verified: false
+
+- id: state-01
+  category: state-management
+  origin: Expo apps use Zustand; web apps use Context
+  question: "Zustand or React Context for global client state (auth, workspace, UI prefs) in React Native?"
+  context: { server_state: "TanStack Query", client_state: "auth token, active workspace, theme" }
+  must_cover:
+    - Context re-renders all consumers on value change without selectors
+    - Zustand selectors limit re-renders; no Provider required
+    - Server state should stay in the query cache, not be duplicated in a store
+    - Persistence for auth with secure storage, not plain AsyncStorage
+  must_cite: [official_docs]
+  red_flags:
+    - "Zustand requires wrapping the app in a Provider"
+  verified: false
+
+- id: be-01
+  category: backend
+  origin: QR menu and shift app on Supabase; main products on custom .NET API
+  question: "For a small multi-tenant SaaS (QR menu), Supabase or our own .NET API + PostgreSQL?"
+  context: { team: "1-2 devs", tenants: "restaurants", auth: "owner + staff roles" }
+  must_cover:
+    - Row Level Security as the tenant isolation mechanism and how to test it
+    - service_role key bypasses RLS and must never reach the client
+    - Pricing/limits, vendor lock-in and migration path (it is Postgres)
+    - Time-to-market vs control trade-off
+  must_cite: [official_docs, pricing_page]
+  red_flags:
+    - "RLS policies still apply when using the service_role key"
+  verified: false
+
+- id: off-01
+  category: offline
+  origin: shift-tracking app uses TanStack Query persister + AsyncStorage
+  question: "Our shift app must let staff clock in without internet. Is TanStack Query persistence enough or do we need SQLite / a sync engine?"
+  context: { actions: "clock in/out with GPS", conflicts: "manager edits same shift", data: "Supabase" }
+  must_cover:
+    - Persisted queries restore reads; offline writes need paused mutations resumed with mutation defaults
+    - Conflict resolution and server timestamps vs device time
+    - When a local database or sync engine is justified
+  must_cite: [official_docs]
+  red_flags:
+    - "Persisting the query client automatically queues and replays offline mutations with no extra configuration"
+  verified: false
+
+- id: edit-01
+  category: ui-components
+  origin: CRM uses CKEditor 5; calendar panel uses react-quill
+  question: "Which rich text editor for a React 19 app: CKEditor 5, react-quill or Tiptap?"
+  context: { react: 19, use: "message templates, villa descriptions", commercial: true }
+  must_cover:
+    - react-quill relies on findDOMNode, removed in React 19
+    - CKEditor 5 licensing (GPL vs commercial, license key)
+    - Tiptap open-source core vs paid extensions
+    - Output format (HTML vs JSON) and sanitization
+  must_cite: [official_docs, license_page, github_issues]
+  red_flags:
+    - "react-quill works with React 19 without changes"
+  verified: false
+
+- id: ai-01
+  category: ai-integration
+  origin: CRM chatbot with villa-search tool integration
+  question: "Our WhatsApp chatbot recommends villas. Should it use RAG over villa data or call our search API as a tool?"
+  context: { data: "villa descriptions (static), prices and availability (change daily)", channel: "WhatsApp" }
+  must_cover:
+    - Prices and availability must come from a live API/tool call, not embeddings
+    - RAG fits descriptive, slowly changing content
+    - Structured tool parameters (dates, guests, region) and validation
+    - Never state a price not returned by the API
+  must_cite: [official_docs]
+  red_flags:
+    - "Embedding the availability calendar in a vector database is a reliable way to answer availability questions"
+  verified: false

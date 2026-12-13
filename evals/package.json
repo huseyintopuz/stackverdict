@@ -1,0 +1,19 @@
+{
+  "name": "@stackverdict/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:eval": "tsx --env-file-if-exists=../.env run.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "echo 'nothing to build'"
+  },
+  "dependencies": {
+    "@stackverdict/llm": "workspace:*",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

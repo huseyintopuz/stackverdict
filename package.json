@@ -1,0 +1,21 @@
+{
+  "name": "stackverdict",
+  "private": true,
+  "description": "Sourced, evaluated tech decisions as ADRs — a multi-agent research assistant.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter \"@stackverdict/api^...\" build && pnpm --parallel --filter @stackverdict/api --filter @stackverdict/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose up -d db",
+    "db:generate": "pnpm --filter @stackverdict/db generate",
+    "db:migrate": "pnpm --filter @stackverdict/db migrate",
+    "eval": "pnpm --filter @stackverdict/evals run:eval"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22"
+  }
+}
