@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { applyStreamEvent } from "./apply-stream-event";
-import { streamChat } from "./chat-api";
-import type { ChatMessageView } from "./types";
+import { openChatStream } from "./chat-api";
+import { FreeLimitError } from "./free-limit";
+import type { ChatMessageView, UsageState } from "./types";
 
 export interface ChatStream {
   messages: ChatMessageView[];
   busy: boolean;
+  usage: UsageState;
   send: (text: string) => Promise<void>;
   stop: () => void;
 }
 
 /** Chat history plus one streaming request at a time; aborts it on stop or unmount. */
-export function useChatStream(): ChatStream {
+export function useChatStream(apiKey: string): ChatStream {
   const [messages, setMessages] = useState<ChatMessageView[]>([]);
   const [busy, setBusy] = useState(false);
+  const [usage, setUsage] = useState<UsageState>({ remaining: null, limitReached: false });
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -25,6 +28,15 @@ export function useChatStream(): ChatStream {
     });
   }, []);
 
+  const run = useCallback(
+    async (history: ChatMessageView[], signal: AbortSignal) => {
+      const { remaining, events } = await openChatStream(history, signal, apiKey);
+      if (remaining !== null) setUsage({ remaining, limitReached: false });
+      for await (const event of events) patchLast((m) => applyStreamEvent(m, event));
+    },
+    [apiKey, patchLast],
+  );
+
   const send = useCallback(
     async (text: string) => {
       if (busy) return;
@@ -34,18 +46,19 @@ export function useChatStream(): ChatStream {
       const abort = new AbortController();
       abortRef.current = abort;
       try {
-        for await (const event of streamChat(history, abort.signal)) patchLast((m) => applyStreamEvent(m, event));
+        await run(history, abort.signal);
       } catch (err) {
-        if (!abort.signal.aborted) patchLast((m) => ({ ...m, error: String(err) }));
+        if (err instanceof FreeLimitError) setUsage({ remaining: 0, limitReached: true });
+        if (!abort.signal.aborted) patchLast((m) => ({ ...m, error: err instanceof Error ? err.message : String(err) }));
       } finally {
         setBusy(false);
         abortRef.current = null;
       }
     },
-    [busy, messages, patchLast],
+    [busy, messages, patchLast, run],
   );
 
   const stop = useCallback(() => abortRef.current?.abort(), []);
 
-  return { messages, busy, send, stop };
+  return { messages, busy, usage, send, stop };
 }

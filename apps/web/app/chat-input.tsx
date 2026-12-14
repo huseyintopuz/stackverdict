@@ -26,8 +26,8 @@ export function ChatInput({ busy, onSend, onStop }: ChatInputProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="fixed inset-x-0 bottom-0 border-t border-border bg-bg">
-      <div className="mx-auto flex max-w-190 gap-2 px-4 py-3">
+    <form onSubmit={handleSubmit}>
+      <div className="flex gap-2">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}

@@ -13,3 +13,10 @@ export interface SseMessage {
   event: string;
   data: string;
 }
+
+/** Free-answer status for the visitor, from the API's response header / 429 body. */
+export interface UsageState {
+  /** Free answers left in the current window; null until the API has told us. */
+  remaining: number | null;
+  limitReached: boolean;
+}

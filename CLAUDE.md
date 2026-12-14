@@ -64,6 +64,9 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - Streaming endpoints use `streamSSE`; event name = `StreamEvent.type`, data = `JSON.stringify(event)`.
 - CORS is restricted to `WEB_ORIGIN`. Do not use `origin: "*"`.
 - Responses return raw objects — no mapper/converter layers between the provider/DB result and the response.
+- **Spend guard (ADR 0003):** answers on the server's key go through `UsageLimiter` (per-visitor and per-day limits in `apps/api/src/constants.ts`). Never add a route that calls the provider on the server key without it.
+- **Visitor keys (`X-User-Api-Key`):** used for that request only — never log, store or echo them. Requests with a visitor key skip the free limit.
+- Test UI and limits with `LLM_PROVIDER=mock`, not the real API.
 
 ### Web Rules
 - **This is Next.js 16 — read `apps/web/AGENTS.md` and the guides in `apps/web/node_modules/next/dist/docs/` before writing Next.js code.** APIs differ from older versions.
@@ -177,10 +180,12 @@ pnpm eval --limit 3             # baseline eval run
 ### Environment
 | Variable | Used by | Required |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | `packages/llm` | Yes |
+| `LLM_PROVIDER` | `packages/llm` (`anthropic` default, `mock` = no API spend) | No |
+| `ANTHROPIC_API_KEY` | `packages/llm` | Yes (unless `LLM_PROVIDER=mock`) |
 | `LLM_MODEL` | `packages/llm` (default `claude-sonnet-5-5`) | No |
 | `DATABASE_URL` | `packages/db`, drizzle-kit | For DB work |
 | `API_PORT` / `WEB_ORIGIN` | `apps/api` | No (8787 / localhost:3000) |
+| `TRUST_PROXY` | `apps/api` — read client IP from `X-Forwarded-For` | No (false) |
 | `NEXT_PUBLIC_API_URL` | `apps/web` — read from `apps/web/.env.local`, not root `.env` | No |
 
 New env vars must be added to `.env.example` (with an empty/placeholder value) and this table.
