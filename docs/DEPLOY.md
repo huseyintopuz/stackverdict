@@ -9,8 +9,10 @@ the API's CORS setting.
 
 1. Sign in to [Vercel](https://vercel.com) with GitHub → **Add New → Project** → this repo.
 2. Name it e.g. `stackverdict-api` and set **Root Directory** to `apps/api`.
-   Vercel detects Hono from `src/index.ts`; `apps/api/vercel.json` builds the workspace
-   packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`) first.
+   `apps/api/vercel.json` pins the **Hono** framework (entry `src/index.ts`) and builds the
+   workspace packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`) first.
+   If a build fails with `No Output Directory named "public"`, the project is on the
+   "Other" preset: make sure that file is on `main` and redeploy.
 3. Add the environment variables:
 
    | Name | Value |
