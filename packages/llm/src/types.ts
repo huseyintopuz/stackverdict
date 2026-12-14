@@ -13,7 +13,14 @@ export interface Usage {
 /** Events a provider streams back. Kept provider-agnostic on purpose. */
 export type StreamEvent =
   | { type: "text"; delta: string }
-  | { type: "done"; usage: Usage; model: string; latencyMs: number }
+  | {
+      type: "done";
+      usage: Usage;
+      model: string;
+      latencyMs: number;
+      /** "end_turn", "max_tokens", ... — max_tokens means the answer was cut off. */
+      stopReason: string | null;
+    }
   | { type: "error"; message: string };
 
 export interface StreamChatInput {

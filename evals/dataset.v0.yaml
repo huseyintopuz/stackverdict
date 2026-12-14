@@ -53,7 +53,7 @@
   must_cover:
     - Islands architecture ships less client JS for mostly static pages
     - Astro supports SSR via adapters (e.g. Node)
-    - Migration cost: next/* APIs (Image, Link, router, metadata) need replacements or shims
+    - "Migration cost: next/* APIs (Image, Link, router, metadata) need replacements or shims"
     - Shared state across islands is harder than in a single React tree
   must_cite: [official_docs, migration_guide]
   red_flags:

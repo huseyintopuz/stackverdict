@@ -20,12 +20,13 @@ export class AnthropicProvider implements LLMProvider {
     const started = Date.now();
     let inputTokens = 0;
     let outputTokens = 0;
+    let stopReason: string | null = null;
 
     try {
       const stream = await this.client.messages.create(
         {
           model: this.model,
-          max_tokens: input.maxTokens ?? 2048,
+          max_tokens: input.maxTokens ?? 4096,
           ...(input.system ? { system: input.system } : {}),
           messages: input.messages,
           stream: true,
@@ -40,6 +41,7 @@ export class AnthropicProvider implements LLMProvider {
           yield { type: "text", delta: event.delta.text };
         } else if (event.type === "message_delta") {
           outputTokens = event.usage.output_tokens;
+          stopReason = event.delta.stop_reason ?? stopReason;
         }
       }
 
@@ -47,6 +49,7 @@ export class AnthropicProvider implements LLMProvider {
         type: "done",
         model: this.model,
         latencyMs: Date.now() - started,
+        stopReason,
         usage: { inputTokens, outputTokens },
       };
     } catch (err) {

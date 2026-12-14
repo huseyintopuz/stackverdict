@@ -37,11 +37,22 @@ production work: real-time messaging, booking concurrency, payments in Turkey,
 Next.js → Astro migration, Expo vs bare React Native, and more. Each item lists what a
 correct answer must cover and **red flags** — factually wrong claims that fail the item.
 
-| Variant | Coverage | Red-flag rate | Avg cost | Avg latency |
-|---|---|---|---|---|
-| baseline (no tools) | — | — | — | — |
+| Variant | Questions | Coverage | Red-flag rate | Avg output tokens | Avg latency | Unverifiable sources |
+|---|---|---|---|---|---|---|
+| v0.1 baseline (no tools) | 5 | graded in v0.6 | graded in v0.6 | 2,847 | 13.5 s | 4 / 5 answers |
 
-*Filled in as each layer lands.*
+*Unverifiable sources* = the model itself states it cannot check the URLs it cites.
+This is the gap v0.2 (web search + tool calling) is built to close. Filled in as each layer lands.
+
+**What the baseline showed, and what changed because of it.** Across 10 questions
+(the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in
+[`evals/baselines`](evals/baselines)) the raw model hit **zero red flags**. It does not
+err so much as hedge — "verify these URLs", "my information may be outdated". A
+red-flag rate alone therefore can't show what tools add. From v0.2 the comparison also
+includes time-sensitive questions with exact answers (current versions, recent
+changes) and a **verified-source rate**. To be clear: this metric change was made
+*after* seeing the baseline. These are n=10, single-run results, graded informally by
+hand — a direction, not a benchmark.
 
 ## Quick start
 
