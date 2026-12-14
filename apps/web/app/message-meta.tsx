@@ -4,5 +4,5 @@ interface MessageMetaProps {
 }
 
 export function MessageMeta({ text, isError = false }: MessageMetaProps) {
-  return <div className={isError ? "meta error" : "meta"}>{text}</div>;
+  return <div className={`mt-1.5 text-xs ${isError ? "text-danger" : "text-muted"}`}>{text}</div>;
 }

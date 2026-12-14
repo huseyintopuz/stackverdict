@@ -10,8 +10,8 @@ interface ChatMessageProps {
 export function ChatMessage({ message, isStreaming }: ChatMessageProps) {
   const { role, content, error, meta } = message;
   return (
-    <div className="msg">
-      <div className="role">{role}</div>
+    <div className="border-b border-border py-3 leading-[1.55] whitespace-pre-wrap">
+      <div className="mb-1 text-xs tracking-[.04em] text-muted uppercase">{role}</div>
       {content || (isStreaming ? PENDING_TEXT : "")}
       {error && <MessageMeta text={error} isError />}
       {meta && <MessageMeta text={meta} />}

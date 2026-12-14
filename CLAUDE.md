@@ -5,7 +5,7 @@ Current layer: **v0.1 — streaming chat** (see `docs/ROADMAP.md`).
 
 ## Stack
 - pnpm 10 workspaces monorepo · Node ≥ 22 (`.nvmrc`) · TypeScript 5.9 (`strict`, `noUncheckedIndexedAccess`)
-- **Web:** Next.js 16 (App Router, Turbopack) · React 19 · plain CSS with CSS variables (`app/globals.css`)
+- **Web:** Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS v4 (tokens in `app/globals.css`, ADR 0002)
 - **API:** Hono 5 on `@hono/node-server` · Zod 4 for request validation · SSE streaming
 - **LLM:** `@anthropic-ai/sdk` behind the `LLMProvider` interface (`packages/llm`)
 - **DB:** PostgreSQL 17 + pgvector (Docker) · Drizzle ORM + drizzle-kit
@@ -86,7 +86,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - **No sub-components inside another component's file.** Every function returning JSX lives in its own `.tsx` file.
 - Props interface above the component, named `[ComponentName]Props`.
 - Named exports only, except where Next.js requires a default export (`page.tsx`, `layout.tsx`, `next.config.ts`).
-- No inline `style={{}}` — use classes from `globals.css` and the CSS variables (`--bg`, `--fg`, `--muted`, `--border`, `--accent`). Never hardcode hex colors in components.
+- Style with Tailwind utility classes built on the theme tokens (`bg-bg`, `text-fg`, `text-muted`, `border-border`, `bg-accent`, `text-danger`). No inline `style={{}}`, no component-specific global classes, and never hardcode colors in components (no hex, no arbitrary `bg-[#…]`). New colors go into `@theme` in `globals.css`, with a dark-mode value.
 - Extract repeated JSX (message rows, meta lines, buttons) into a shared component the second time it appears.
 - Keep `page.tsx` a thin orchestrator: logic goes into hooks (`use-*.ts`), presentation into components.
 

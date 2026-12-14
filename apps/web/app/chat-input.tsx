@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { ChatButton } from "./chat-button";
 import { INPUT_PLACEHOLDER } from "./constants";
 
 interface ChatInputProps {
@@ -25,18 +26,21 @@ export function ChatInput({ busy, onSend, onStop }: ChatInputProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="bar">
+    <form onSubmit={handleSubmit} className="fixed inset-x-0 bottom-0 border-t border-border bg-bg">
+      <div className="mx-auto flex max-w-190 gap-2 px-4 py-3">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={INPUT_PLACEHOLDER}
+          className="min-h-12 flex-1 resize-none rounded-[10px] border border-border bg-transparent p-3 text-fg"
         />
         {busy ? (
-          <button type="button" onClick={onStop}>Stop</button>
+          <ChatButton onClick={onStop}>Stop</ChatButton>
         ) : (
-          <button type="submit" disabled={!text}>Ask</button>
+          <ChatButton type="submit" disabled={!text}>
+            Ask
+          </ChatButton>
         )}
       </div>
     </form>
