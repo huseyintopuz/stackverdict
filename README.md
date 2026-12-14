@@ -37,10 +37,12 @@ production work: real-time messaging, booking concurrency, payments in Turkey,
 Next.js → Astro migration, Expo vs bare React Native, and more. Each item lists what a
 correct answer must cover and **red flags** — factually wrong claims that fail the item.
 
-| Variant | Questions | Coverage | Red-flag rate | Avg output tokens | Avg latency | Unverifiable sources |
-|---|---|---|---|---|---|---|
-| v0.1 baseline (no tools) | 5 | graded in v0.6 | graded in v0.6 | 2,847 | 13.5 s | 4 / 5 answers |
+| Variant | Questions | Coverage | Red-flag rate | Avg output tokens | Avg latency | Cost / question | Unverifiable sources |
+|---|---|---|---|---|---|---|---|
+| v0.1 baseline (no tools) | 5 | graded in v0.6 | graded in v0.6 | 2,847 | 13.5 s | $0.0014 | 4 / 5 answers |
 
+Model: `claude-haiku-5-5`. *Cost* is computed from recorded token usage at list price
+($0.10 / $0.50 per million input / output tokens); all 10 baseline questions cost $0.014 in total.
 *Unverifiable sources* = the model itself states it cannot check the URLs it cites.
 This is the gap v0.2 (web search + tool calling) is built to close. Filled in as each layer lands.
 
