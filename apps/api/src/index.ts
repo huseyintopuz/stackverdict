@@ -1,4 +1,11 @@
-/** Vercel entry: Vercel detects `src/index.ts` and serves its default-exported Hono app. */
+/**
+ * Vercel entry. Vercel's Hono detection needs this file to import `hono` itself and to
+ * default-export the app, so the composed app is mounted on a Hono instance here.
+ */
+import { Hono } from "hono";
 import { composeApp } from "./compose.js";
 
-export default composeApp(process.env).app;
+const app = new Hono();
+app.route("/", composeApp(process.env).app);
+
+export default app;
