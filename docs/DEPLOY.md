@@ -1,49 +1,61 @@
 # Deploy
 
-The web app runs on **Vercel**, the API on **Render** (free plan). No database is
-needed until v0.3. Do these steps in order: the API URL goes into Vercel, and the
-Vercel URL goes back into the API's CORS setting.
+Both apps run on **Vercel** as two projects from this one repo; the free-answer
+counters live in **Upstash Redis** (ADR 0004). No database is needed until v0.3.
+Order matters: the API URL goes into the web project, and the web URL goes back into
+the API's CORS setting.
 
-## 1. API on Render
-
-1. Sign in to [Render](https://render.com) with GitHub and allow access to this repo.
-2. **New → Blueprint**, pick the repo. Render reads [`render.yaml`](../render.yaml) and
-   creates the `stackverdict-api` web service.
-3. When asked for the secret values:
-   - `ANTHROPIC_API_KEY` — your Anthropic key.
-   - `WEB_ORIGIN` — leave a placeholder for now (e.g. `https://example.com`); set it in step 3.
-4. Wait for the first deploy, then open `https://<your-service>.onrender.com/health`.
-   It should return `{"ok":true,"provider":"anthropic"}`.
-
-What `render.yaml` sets for you: Node 22, the build (`@stackverdict/api` and the
-packages it depends on), `TRUST_PROXY=true` so the free-answer limit sees real client
-IPs, `LLM_MODEL=claude-haiku-5-5`, and a health check on `/health`. Only changes under
-`apps/api`, `packages/llm` or the lockfile trigger a redeploy.
-
-## 2. Web on Vercel
+## 1. API project on Vercel
 
 1. Sign in to [Vercel](https://vercel.com) with GitHub → **Add New → Project** → this repo.
-2. Set **Root Directory** to `apps/web`. Vercel detects Next.js and pnpm.
-3. Add the environment variable `NEXT_PUBLIC_API_URL` = `https://<your-service>.onrender.com`
-   (no trailing slash).
+2. Name it e.g. `stackverdict-api` and set **Root Directory** to `apps/api`.
+   Vercel detects Hono from `src/index.ts`; `apps/api/vercel.json` builds the workspace
+   packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`) first.
+3. Add the environment variables:
+
+   | Name | Value |
+   |---|---|
+   | `ANTHROPIC_API_KEY` | your Anthropic key |
+   | `LLM_MODEL` | `claude-haiku-5-5` |
+   | `WEB_ORIGIN` | a placeholder for now, e.g. `https://example.com` (set in step 4) |
+
+4. **Add Redis:** in the project → **Storage** (or the Vercel Marketplace) → **Upstash →
+   Redis**, create a free database and connect it to this project. Vercel adds the
+   connection variables (`UPSTASH_REDIS_REST_URL` / `_TOKEN` or `KV_REST_API_URL` /
+   `_TOKEN` — both are accepted). If you create the database on upstash.com instead,
+   copy its REST URL and token into `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+5. Deploy, then open `https://<api-project>.vercel.app/health`. It should return
+   `{"ok":true,"provider":"anthropic"}`. Without Redis the API refuses to start on
+   purpose (so the free-answer limit can never silently stop working).
+
+## 2. Web project on Vercel
+
+1. **Add New → Project** → the same repo again. Name it e.g. `stackverdict`.
+2. Set **Root Directory** to `apps/web`.
+3. Add `NEXT_PUBLIC_API_URL` = `https://<api-project>.vercel.app` (no trailing slash).
 4. Deploy and note the production URL, e.g. `https://stackverdict.vercel.app`.
+
+`NEXT_PUBLIC_*` values are built into the page, so after changing one, **redeploy**
+(Deployments → latest → Redeploy) — saving it is not enough.
 
 ## 3. Connect them
 
-1. In Render → `stackverdict-api` → **Environment**, set `WEB_ORIGIN` to the Vercel
-   production URL exactly (with `https://`, no trailing slash). Save; Render redeploys.
-2. Open the Vercel URL and ask a question. The bottom bar should show
-   "4 free answers left." after the first answer.
+1. In the API project → **Settings → Environment Variables**, set `WEB_ORIGIN` to the web
+   production URL exactly (with `https://`, no trailing slash), then redeploy the API.
+2. Open the web URL and ask a question. After the first answer the bottom bar should show
+   "4 free answers left."
 
 ## Things to know
 
-- **Spend guard (ADR 0003):** 5 free answers per visitor per 24 h, 100 per day in total.
+- **Spend guard (ADR 0003, 0004):** 5 free answers per visitor per 24 h, 100 per UTC day.
   At ~$0.0014 per answer on Haiku 5.5 the worst case is ~$0.14/day. Visitors can add
   their own Anthropic key to keep going.
-- **Render free plan sleeps** after ~15 minutes without traffic. The first request after
-  that takes about a minute, and the in-memory limit counters start from zero again.
-- **Vercel preview deployments** have their own URLs, which CORS does not allow; only the
+- **Preview deployments** have their own URLs, which CORS does not allow; only the web
   production URL works against the API.
-- **Never commit keys.** They live only in the Render dashboard (and your local `.env`).
-- Changing the model: edit `LLM_MODEL` in Render. Re-check the cost note above and the
-  daily cap in `apps/api/src/constants.ts` if you move to a pricier model.
+- **Both projects redeploy on every push to `main`.** In each project you can limit this
+  under Settings → Git → Ignored Build Step if you want.
+- **Never commit keys.** They live only in Vercel's environment variables (and your local
+  `.env`).
+- Changing the model: edit `LLM_MODEL` in the API project. Re-check the cost note above
+  and the daily cap in `apps/api/src/constants.ts` if you move to a pricier model.
+- **Local dev** needs no Redis: without `UPSTASH_REDIS_REST_*` the API counts in memory.

@@ -23,7 +23,7 @@ export function createChatHandler({ llm, createUserProvider, limiter, getVisitor
       return streamAnswer(c, createUserProvider(key.data), messages);
     }
 
-    const quota = limiter.reserve(getVisitorId(c));
+    const quota = await limiter.reserve(getVisitorId(c));
     if (!quota.ok) {
       c.header("Retry-After", String(quota.retryAfterSeconds));
       return c.json({ error: "free_limit_reached", scope: quota.scope, retryAfterSeconds: quota.retryAfterSeconds }, 429);
@@ -34,7 +34,12 @@ export function createChatHandler({ llm, createUserProvider, limiter, getVisitor
 }
 
 /** Pipes provider events to SSE. `onFailure` runs if the provider errors before any text. */
-function streamAnswer(c: Context, provider: LLMProvider, messages: ChatMessage[], onFailure?: () => void): Response {
+function streamAnswer(
+  c: Context,
+  provider: LLMProvider,
+  messages: ChatMessage[],
+  onFailure?: () => Promise<void>,
+): Response {
   return streamSSE(c, async (stream) => {
     const abort = new AbortController();
     stream.onAbort(() => abort.abort());
@@ -42,7 +47,7 @@ function streamAnswer(c: Context, provider: LLMProvider, messages: ChatMessage[]
 
     for await (const event of provider.streamChat({ system: SYSTEM_PROMPT, messages, signal: abort.signal })) {
       if (event.type === "text") sentText = true;
-      if (event.type === "error" && !sentText && !abort.signal.aborted) onFailure?.();
+      if (event.type === "error" && !sentText && !abort.signal.aborted) await onFailure?.();
       await stream.writeSSE({ event: event.type, data: JSON.stringify(event) });
     }
   });

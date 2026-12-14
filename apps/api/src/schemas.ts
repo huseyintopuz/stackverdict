@@ -21,4 +21,12 @@ export const ApiEnv = z.object({
   WEB_ORIGIN: z.url().default("http://localhost:3000"),
   /** Behind a host proxy (Fly, Render, Railway…): take the client IP from X-Forwarded-For. */
   TRUST_PROXY: z.stringbool().default(false),
+  /** Set by Vercel on its builds and functions. */
+  VERCEL: z.string().optional(),
+  /** Upstash Redis for the shared free-answer counter (Vercel Marketplace may name them KV_REST_API_*). */
+  UPSTASH_REDIS_REST_URL: z.url().optional(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+  KV_REST_API_URL: z.url().optional(),
+  KV_REST_API_TOKEN: z.string().min(1).optional(),
 });
+export type ApiEnv = z.infer<typeof ApiEnv>;

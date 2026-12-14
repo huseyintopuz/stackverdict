@@ -16,6 +16,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @stackverdict/llm --filter @stackverdict/db build
+      - run: pnpm --filter @stackverdict/llm --filter @stackverdict/db --filter @stackverdict/limits build
       - run: pnpm typecheck
       - run: pnpm --filter @stackverdict/web build

@@ -1,6 +1,6 @@
 # ADR 0003 — Spend guard and bring-your-own-key for the public demo
 
-- Status: accepted
+- Status: accepted (counter storage and hosting superseded by ADR 0004)
 - Date: 2026-12-14
 
 ## Context

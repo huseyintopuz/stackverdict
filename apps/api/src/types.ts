@@ -1,8 +1,8 @@
-import type { Context } from "hono";
+import type { Context, Hono } from "hono";
 import type { LLMProvider } from "@stackverdict/llm";
-import type { UsageLimiter } from "./usage-limiter.js";
+import type { UsageLimiter } from "@stackverdict/limits";
 
-/** Everything createApp needs; built in index.ts. */
+/** Everything createApp needs; built in compose.ts. */
 export interface AppDeps {
   /** Provider on the server's own key — the free, rate-limited path. */
   llm: LLMProvider;
@@ -14,15 +14,7 @@ export interface AppDeps {
   webOrigin: string;
 }
 
-export type LimitScope = "visitor" | "daily";
-
-export type ReserveResult =
-  | { ok: true; remaining: number; release: () => void }
-  | { ok: false; scope: LimitScope; retryAfterSeconds: number };
-
-export interface UsageLimiterOptions {
-  perVisitor: number;
-  perDay: number;
-  windowMs: number;
-  now?: () => number;
+export interface ComposedApp {
+  app: Hono;
+  port: number;
 }

@@ -9,6 +9,8 @@ Current layer: **v0.1 — streaming chat** (see `docs/ROADMAP.md`).
 - **API:** Hono 5 on `@hono/node-server` · Zod 4 for request validation · SSE streaming
 - **LLM:** `@anthropic-ai/sdk` behind the `LLMProvider` interface (`packages/llm`)
 - **DB:** PostgreSQL 17 + pgvector (Docker) · Drizzle ORM + drizzle-kit
+- **Limits:** Upstash Redis for the free-answer counters (`packages/limits`, ADR 0004)
+- **Hosting:** Vercel — web (root `apps/web`) and API (root `apps/api`) as two projects
 - **Evals:** YAML dataset + `tsx` runner (`evals/`)
 
 ---
@@ -20,11 +22,14 @@ apps/
   web/                # Next.js UI — talks to the API only over HTTP/SSE
     app/              # Routes, layout, client components
   api/                # Hono server
-    src/index.ts      # Composition root: reads env, builds deps, starts server
-    src/app.ts        # createApp(deps) — routes only, deps injected
+    src/compose.ts    # Composition root: reads env (Zod), builds deps
+    src/index.ts      # Vercel entry: default-exports the composed app
+    src/node-server.ts# Local Node server (pnpm dev)
+    src/create-app.ts # createApp(deps) — routes only, deps injected
 packages/
   llm/                # LLMProvider interface + vendor implementations
   db/                 # Drizzle schema, migrations (drizzle/), createDb()
+  limits/             # UsageLimiter: Redis (prod) + in-memory (local dev)
 evals/                # dataset.v0.yaml + run.ts; results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
@@ -49,8 +54,8 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - `apps/web` never imports from `packages/llm` or `packages/db` — it only calls the API.
 - `packages/*` never import from `apps/*`. Packages do not import each other unless an ADR says so.
 - Routes in `app.ts` validate input, call injected deps and stream results — no vendor SDK calls, no SQL.
-- `createApp({ ... })` receives everything it needs as dependencies. Only `index.ts` reads `process.env` for the API.
-- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`.
+- `createApp({ ... })` receives everything it needs as dependencies. Only `compose.ts` reads `process.env` for the API.
+- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`; `@upstash/redis` only in `packages/limits/src/redis-limiter.ts`.
 
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
@@ -64,7 +69,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - Streaming endpoints use `streamSSE`; event name = `StreamEvent.type`, data = `JSON.stringify(event)`.
 - CORS is restricted to `WEB_ORIGIN`. Do not use `origin: "*"`.
 - Responses return raw objects — no mapper/converter layers between the provider/DB result and the response.
-- **Spend guard (ADR 0003):** answers on the server's key go through `UsageLimiter` (per-visitor and per-day limits in `apps/api/src/constants.ts`). Never add a route that calls the provider on the server key without it.
+- **Spend guard (ADR 0003, 0004):** answers on the server's key go through `UsageLimiter` (per-visitor and per-day limits in `apps/api/src/constants.ts`; Redis in production, required on Vercel). Never add a route that calls the provider on the server key without it.
 - **Visitor keys (`X-User-Api-Key`):** used for that request only — never log, store or echo them. Requests with a visitor key skip the free limit.
 - Test UI and limits with `LLM_PROVIDER=mock`, not the real API.
 
@@ -174,7 +179,7 @@ pnpm db:generate / db:migrate   # Drizzle migrations
 pnpm eval --limit 3             # baseline eval run
 ```
 
-- Deploy: web on Vercel (root `apps/web`), API on Render via `render.yaml` — see `docs/DEPLOY.md`. New API env vars must also be added to `render.yaml` (secrets as `sync: false`).
+- Deploy: two Vercel projects, web (root `apps/web`) and API (root `apps/api`, `vercel.json`) — see `docs/DEPLOY.md`. New API env vars must also be set in the API's Vercel project.
 
 - `packages/llm` and `packages/db` are consumed via `dist/`. After changing them, rebuild (`pnpm --filter @stackverdict/llm build`) or restart `pnpm dev`.
 - CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck` and builds the web app — run the same locally before pushing.
@@ -187,7 +192,8 @@ pnpm eval --limit 3             # baseline eval run
 | `LLM_MODEL` | `packages/llm` (default `claude-sonnet-5-5`) | No |
 | `DATABASE_URL` | `packages/db`, drizzle-kit | For DB work |
 | `API_PORT` / `WEB_ORIGIN` | `apps/api` | No (8787 / localhost:3000) |
-| `TRUST_PROXY` | `apps/api` — read client IP from `X-Forwarded-For` | No (false) |
+| `TRUST_PROXY` | `apps/api` (plain Node only) — read client IP from `X-Forwarded-For` | No (false) |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | `apps/api` → `packages/limits` (also accepts `KV_REST_API_*`) | On Vercel |
 | `NEXT_PUBLIC_API_URL` | `apps/web` — read from `apps/web/.env.local`, not root `.env` | No |
 
 New env vars must be added to `.env.example` (with an empty/placeholder value) and this table.
