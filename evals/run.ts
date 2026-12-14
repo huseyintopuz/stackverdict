@@ -9,18 +9,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { z } from "zod";
 import { createProviderFromEnv } from "@stackverdict/llm";
+import { buildEvalPrompt } from "./prompts.js";
+import { Question } from "./types.js";
 
-const Question = z.object({
-  id: z.string(),
-  category: z.string(),
-  question: z.string(),
-  context: z.record(z.string(), z.unknown()).optional(),
-  must_cover: z.array(z.string()),
-  must_cite: z.array(z.string()),
-  red_flags: z.array(z.string()),
-  verified: z.boolean(),
-});
-type Question = z.infer<typeof Question>;
+/** Eval answers are long; well above the provider default so none are cut off. */
+const EVAL_MAX_TOKENS = 8192;
 
 const args = process.argv.slice(2);
 const flag = (name: string) => {
@@ -34,11 +27,6 @@ const ids = flag("ids")?.split(",").map((s) => s.trim()).filter(Boolean);
 const dataset = z.array(Question).parse(parse(await readFile(new URL("./dataset.v0.yaml", import.meta.url), "utf8")));
 const llm = createProviderFromEnv();
 const runId = `${new Date().toISOString().replace(/[:.]/g, "-")}_${variant}`;
-
-function prompt(q: Question) {
-  const ctx = q.context ? `\n\nContext:\n${JSON.stringify(q.context, null, 2)}` : "";
-  return `${q.question}${ctx}\n\nGive a recommendation with trade-offs. Cite sources by URL where you can.`;
-}
 
 const results = [];
 const selected = ids ? dataset.filter((q) => ids.includes(q.id)) : dataset;
@@ -54,7 +42,7 @@ for (const q of selected.slice(0, limit)) {
   let stopReason: string | null = null;
   let error: string | undefined;
 
-  for await (const ev of llm.streamChat({ messages: [{ role: "user", content: prompt(q) }], maxTokens: 8192 })) {
+  for await (const ev of llm.streamChat({ messages: [{ role: "user", content: buildEvalPrompt(q) }], maxTokens: EVAL_MAX_TOKENS })) {
     if (ev.type === "text") answer += ev.delta;
     if (ev.type === "done") ({ usage, latencyMs, stopReason } = ev);
     if (ev.type === "error") error = ev.message;

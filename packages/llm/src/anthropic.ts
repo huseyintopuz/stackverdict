@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { DEFAULT_MAX_TOKENS } from "./constants.js";
 import type { LLMProvider, StreamChatInput, StreamEvent } from "./types.js";
 
 export interface AnthropicProviderOptions {
@@ -26,7 +27,7 @@ export class AnthropicProvider implements LLMProvider {
       const stream = await this.client.messages.create(
         {
           model: this.model,
-          max_tokens: input.maxTokens ?? 4096,
+          max_tokens: input.maxTokens ?? DEFAULT_MAX_TOKENS,
           ...(input.system ? { system: input.system } : {}),
           messages: input.messages,
           stream: true,

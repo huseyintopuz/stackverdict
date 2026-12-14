@@ -1,0 +1,13 @@
+import type { DoneEvent, StreamEvent } from "./stream-event";
+import type { ChatMessageView } from "./types";
+
+/** Folds one stream event into the assistant message being streamed. */
+export function applyStreamEvent(message: ChatMessageView, event: StreamEvent): ChatMessageView {
+  if (event.type === "text") return { ...message, content: message.content + event.delta };
+  if (event.type === "done") return { ...message, meta: formatMeta(event) };
+  return { ...message, error: event.message };
+}
+
+function formatMeta({ model, usage, latencyMs }: DoneEvent): string {
+  return `${model} · ${usage.inputTokens}→${usage.outputTokens} tokens · ${(latencyMs / 1000).toFixed(1)}s`;
+}

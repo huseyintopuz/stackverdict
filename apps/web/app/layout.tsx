@@ -7,7 +7,11 @@ export const metadata: Metadata = {
   description: "Sourced, evaluated tech decisions as ADRs.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body>{children}</body>

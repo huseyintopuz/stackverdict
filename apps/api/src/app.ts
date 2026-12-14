@@ -1,26 +1,16 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { streamSSE } from "hono/streaming";
-import { z } from "zod";
-import type { LLMProvider } from "@stackverdict/llm";
+import { SYSTEM_PROMPT } from "./prompts.js";
+import { ChatBody } from "./schemas.js";
+import type { AppDeps } from "./types.js";
 
-const SYSTEM_PROMPT = `You are StackVerdict, a research assistant for software engineering decisions.
-Answer with trade-offs, not hype. If you are not sure a fact is current, say so explicitly.
-Never invent version numbers, benchmarks or license terms.`;
-
-const ChatBody = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(20_000) }))
-    .min(1)
-    .max(50),
-});
-
-export function createApp(deps: { llm: LLMProvider; webOrigin: string }) {
+export function createApp({ llm, webOrigin }: AppDeps): Hono {
   const app = new Hono();
 
-  app.use("/chat", cors({ origin: deps.webOrigin }));
+  app.use("/chat", cors({ origin: webOrigin }));
 
-  app.get("/health", (c) => c.json({ ok: true, provider: deps.llm.name }));
+  app.get("/health", (c) => c.json({ ok: true, provider: llm.name }));
 
   /**
    * Week 1: streaming chat over SSE.
@@ -34,7 +24,7 @@ export function createApp(deps: { llm: LLMProvider; webOrigin: string }) {
       const abort = new AbortController();
       stream.onAbort(() => abort.abort());
 
-      for await (const event of deps.llm.streamChat({
+      for await (const event of llm.streamChat({
         system: SYSTEM_PROMPT,
         messages: parsed.data.messages,
         signal: abort.signal,
