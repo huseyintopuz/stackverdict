@@ -174,6 +174,8 @@ pnpm db:generate / db:migrate   # Drizzle migrations
 pnpm eval --limit 3             # baseline eval run
 ```
 
+- Deploy: web on Vercel (root `apps/web`), API on Render via `render.yaml` — see `docs/DEPLOY.md`. New API env vars must also be added to `render.yaml` (secrets as `sync: false`).
+
 - `packages/llm` and `packages/db` are consumed via `dist/`. After changing them, rebuild (`pnpm --filter @stackverdict/llm build`) or restart `pnpm dev`.
 - CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck` and builds the web app — run the same locally before pushing.
 

@@ -67,6 +67,11 @@ pnpm dev                      # web → :3000, api → :8787
 pnpm eval --limit 3           # baseline eval run
 ```
 
+## Deploy
+
+Web on Vercel, API on Render, with a free-answer limit so the public demo can't
+run up the API bill. Step by step: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## Decisions
 
 Architecture decisions for this repo live in [`docs/decisions`](docs/decisions) —
