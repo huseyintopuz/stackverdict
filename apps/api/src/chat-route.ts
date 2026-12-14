@@ -11,8 +11,8 @@ import type { AppDeps } from "./types.js";
  * With a visitor key: no limit. Without: one free answer is reserved first, or 429.
  */
 export function createChatHandler({ llm, createUserProvider, limiter, getVisitorId }: AppDeps): Handler {
-  return async (c) => {
-    const parsed = ChatBody.safeParse(await c.req.json().catch(() => null));
+  return async (c): Promise<Response> => {
+    const parsed = ChatBody.safeParse(await c.req.json().catch((): unknown => null));
     if (!parsed.success) return c.json({ error: "invalid_body", issues: parsed.error.issues }, 400);
     const { messages } = parsed.data;
 
@@ -24,7 +24,7 @@ export function createChatHandler({ llm, createUserProvider, limiter, getVisitor
     }
 
     const quota = await limiter.reserve(getVisitorId(c));
-    if (!quota.ok) {
+    if (quota.status === "limited") {
       c.header("Retry-After", String(quota.retryAfterSeconds));
       return c.json({ error: "free_limit_reached", scope: quota.scope, retryAfterSeconds: quota.retryAfterSeconds }, 429);
     }

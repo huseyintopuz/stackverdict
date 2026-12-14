@@ -1,8 +1,12 @@
 export type LimitScope = "visitor" | "daily";
 
+/**
+ * String discriminant on purpose: boolean discriminants only narrow under strictNullChecks,
+ * and Vercel compiles the API entry without it.
+ */
 export type ReserveResult =
-  | { ok: true; remaining: number; release: () => Promise<void> }
-  | { ok: false; scope: LimitScope; retryAfterSeconds: number };
+  | { status: "reserved"; remaining: number; release: () => Promise<void> }
+  | { status: "limited"; scope: LimitScope; retryAfterSeconds: number };
 
 /** Free-answer limits: per visitor per rolling window, plus a global cap per UTC day. */
 export interface UsageLimits {

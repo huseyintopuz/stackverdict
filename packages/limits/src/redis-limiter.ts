@@ -26,15 +26,15 @@ export class RedisUsageLimiter implements UsageLimiter {
     const keys = [`${KEY_PREFIX}:visitor:${visitorId}`, `${KEY_PREFIX}:day:${utcDay(now)}`];
     const member = `${now}-${randomUUID()}`;
     const args = [now, windowMs, perVisitor, perDay, member, DAY_KEY_TTL_SECONDS];
-    const [ok, value, oldest] = toNumbers(await this.redis.eval<typeof args, unknown>(RESERVE_SCRIPT, keys, args));
+    const [reserved, value, oldest] = toNumbers(await this.redis.eval<typeof args, unknown>(RESERVE_SCRIPT, keys, args));
 
-    if (ok === 1) {
-      return { ok: true, remaining: value ?? 0, release: async () => this.release(keys, member) };
+    if (reserved === 1) {
+      return { status: "reserved", remaining: value ?? 0, release: async () => this.release(keys, member) };
     }
     if (value === 1) {
-      return { ok: false, scope: "visitor", retryAfterSeconds: Math.ceil(((oldest ?? now) + windowMs - now) / 1000) };
+      return { status: "limited", scope: "visitor", retryAfterSeconds: Math.ceil(((oldest ?? now) + windowMs - now) / 1000) };
     }
-    return { ok: false, scope: "daily", retryAfterSeconds: secondsUntilUtcMidnight(now) };
+    return { status: "limited", scope: "daily", retryAfterSeconds: secondsUntilUtcMidnight(now) };
   }
 
   private async release(keys: string[], member: string): Promise<void> {

@@ -23,14 +23,14 @@ export class MemoryUsageLimiter implements UsageLimiter {
     const recent = (this.visits.get(visitorId) ?? []).filter((t) => now - t < windowMs);
 
     if (recent.length >= perVisitor) {
-      return { ok: false, scope: "visitor", retryAfterSeconds: Math.ceil(((recent[0] ?? now) + windowMs - now) / 1000) };
+      return { status: "limited", scope: "visitor", retryAfterSeconds: Math.ceil(((recent[0] ?? now) + windowMs - now) / 1000) };
     }
-    if (this.dayCount >= perDay) return { ok: false, scope: "daily", retryAfterSeconds: secondsUntilUtcMidnight(now) };
+    if (this.dayCount >= perDay) return { status: "limited", scope: "daily", retryAfterSeconds: secondsUntilUtcMidnight(now) };
 
     recent.push(now);
     this.visits.set(visitorId, recent);
     this.dayCount += 1;
-    return { ok: true, remaining: perVisitor - recent.length, release: async () => this.release(visitorId, now) };
+    return { status: "reserved", remaining: perVisitor - recent.length, release: async () => this.release(visitorId, now) };
   }
 
   private release(visitorId: string, at: number): void {
