@@ -1,7 +1,7 @@
 export * from "./types.js";
 export { AnthropicProvider } from "./anthropic.js";
 export { MockProvider } from "./mock.js";
-export { DEFAULT_LLM_MODEL, DEFAULT_MAX_TOKENS } from "./constants.js";
+export { DEFAULT_LLM_MODEL, DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
 
 import { AnthropicProvider } from "./anthropic.js";
 import { DEFAULT_LLM_MODEL } from "./constants.js";

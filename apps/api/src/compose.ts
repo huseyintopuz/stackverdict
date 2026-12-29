@@ -18,6 +18,8 @@ export function composeApp(env: NodeJS.ProcessEnv): ComposedApp {
   const app = createApp({
     llm: createProviderFromEnv(env),
     createUserProvider: (apiKey) => createProviderFromEnv(env, { apiKey }),
+    // npm and GitHub tools arrive with @stackverdict/tools (ADR 0005).
+    tools: [],
     limiter: createUsageLimiter(
       { perVisitor: FREE_ANSWERS_PER_VISITOR, perDay: FREE_ANSWERS_PER_DAY, windowMs: VISITOR_WINDOW_MS },
       redis,

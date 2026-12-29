@@ -59,7 +59,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
-- `StreamEvent` (`text` → `done` | `error`) is the contract between provider, API and UI. Changing it means updating `packages/llm/src/types.ts`, the SSE route and `apps/web` in the same change.
+- `StreamEvent` (`text` | `tool` → `done` | `error`) is the contract between provider, API and UI. Changing it means updating `packages/llm/src/types.ts`, the SSE route and `apps/web` in the same change.
 - Providers **never throw** during streaming — they yield `{ type: "error", message }`. Always pass `signal` through so the UI's stop button aborts the upstream request.
 - Model ids come from env (`LLM_MODEL`), never hardcoded in routes. Default lives in one place (`createProviderFromEnv`).
 - **No agent framework before week 5** (ADR 0001). Weeks 1–4 use the raw SDK.
@@ -174,6 +174,7 @@ cp .env.example .env            # set ANTHROPIC_API_KEY
 pnpm db:up                      # Postgres + pgvector (Docker)
 pnpm dev                        # builds API deps, then web :3000 + api :8787
 pnpm typecheck                  # all workspaces
+pnpm test                       # unit tests (no API spend)
 pnpm build                      # all workspaces
 pnpm db:generate / db:migrate   # Drizzle migrations
 pnpm eval --limit 3             # baseline eval run
@@ -182,7 +183,7 @@ pnpm eval --limit 3             # baseline eval run
 - Deploy: two Vercel projects, web (root `apps/web`) and API (root `apps/api`, `vercel.json`) — see `docs/DEPLOY.md`. New API env vars must also be set in the API's Vercel project.
 
 - `packages/llm` and `packages/db` are consumed via `dist/`. After changing them, rebuild (`pnpm --filter @stackverdict/llm build`) or restart `pnpm dev`.
-- CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck` and builds the web app — run the same locally before pushing.
+- CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck` and `pnpm test`, and builds the web app — run the same locally before pushing.
 
 ### Environment
 | Variable | Used by | Required |

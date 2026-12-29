@@ -3,3 +3,9 @@ export const DEFAULT_LLM_MODEL = "claude-sonnet-5-5";
 
 /** Used when a caller does not pass maxTokens. */
 export const DEFAULT_MAX_TOKENS = 4096;
+
+/** Follow-up requests allowed after the first; tools are switched off on the last one. */
+export const MAX_TOOL_ROUNDS = 4;
+
+/** A tool that takes longer is reported to the model as failed. */
+export const TOOL_TIMEOUT_MS = 10_000;

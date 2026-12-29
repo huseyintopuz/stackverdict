@@ -9,6 +9,7 @@
     "dev": "pnpm --filter \"@stackverdict/api^...\" build && pnpm --parallel --filter @stackverdict/api --filter @stackverdict/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
     "db:up": "docker compose up -d db",
     "db:generate": "pnpm --filter @stackverdict/db generate",
     "db:migrate": "pnpm --filter @stackverdict/db migrate",

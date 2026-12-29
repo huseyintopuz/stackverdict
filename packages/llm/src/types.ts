@@ -10,11 +10,36 @@ export interface Usage {
   outputTokens: number;
 }
 
+/**
+ * A read-only function the model may call. Packages that define tools match this shape
+ * structurally, so they do not need to import this package.
+ */
+export interface LLMTool {
+  name: string;
+  description: string;
+  /** JSON Schema of the input object. */
+  inputSchema: LLMToolSchema;
+  /** Must validate `input` itself: it is model output. May throw; the model sees the error. */
+  run: (input: unknown, signal: AbortSignal) => Promise<string>;
+}
+
+export interface LLMToolSchema {
+  type: "object";
+  properties?: Record<string, unknown>;
+  required?: string[];
+  [key: string]: unknown;
+}
+
+export type ToolStatus = "running" | "done" | "failed";
+
 /** Events a provider streams back. Kept provider-agnostic on purpose. */
 export type StreamEvent =
   | { type: "text"; delta: string }
+  /** `id` is the same for the running event and its done/failed event. */
+  | { type: "tool"; id: string; name: string; status: ToolStatus }
   | {
       type: "done";
+      /** Summed over every request the answer needed (one per tool round). */
       usage: Usage;
       model: string;
       latencyMs: number;
@@ -26,7 +51,9 @@ export type StreamEvent =
 export interface StreamChatInput {
   system?: string;
   messages: ChatMessage[];
+  /** Per request, not per answer. */
   maxTokens?: number;
+  tools?: LLMTool[];
   signal?: AbortSignal;
 }
 

@@ -1,0 +1,62 @@
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+
+export interface FakeReply {
+  stopReason: string;
+  blocks: FakeBlock[];
+}
+
+export type FakeBlock = { text: string } | { toolId: string; toolName: string; input: unknown };
+
+export interface FakeAnthropic {
+  url: string;
+  /** Parsed request bodies, in order. */
+  requests: Record<string, unknown>[];
+  close: () => void;
+}
+
+/** Local stand-in for the Messages API: answers request N with `replies[N]` (the last one repeats). */
+export async function startFakeAnthropic(replies: FakeReply[]): Promise<FakeAnthropic> {
+  const requests: Record<string, unknown>[] = [];
+  const server: Server = createServer((req, res) => {
+    let body = "";
+    req.on("data", (chunk: Buffer) => (body += chunk.toString()));
+    req.on("end", () => {
+      const reply = replies[Math.min(requests.length, replies.length - 1)];
+      requests.push(JSON.parse(body) as Record<string, unknown>);
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      for (const event of reply ? toEvents(reply) : []) {
+        res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
+      }
+      res.end();
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return { url: `http://127.0.0.1:${port}`, requests, close: () => void server.close() };
+}
+
+/** Every reply reports 10 input and 5 output tokens. */
+function toEvents({ stopReason, blocks }: FakeReply): { type: string; [key: string]: unknown }[] {
+  const message = { id: "msg_1", type: "message", role: "assistant", model: "fake", content: [], stop_reason: null, stop_sequence: null };
+  return [
+    { type: "message_start", message: { ...message, usage: { input_tokens: 10, output_tokens: 0 } } },
+    ...blocks.flatMap((block, index) => [
+      { type: "content_block_start", index, content_block: startOf(block) },
+      { type: "content_block_delta", index, delta: deltaOf(block) },
+      { type: "content_block_stop", index },
+    ]),
+    { type: "message_delta", delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 5 } },
+    { type: "message_stop" },
+  ];
+}
+
+function startOf(block: FakeBlock): unknown {
+  if ("text" in block) return { type: "text", text: "" };
+  return { type: "tool_use", id: block.toolId, name: block.toolName, input: {} };
+}
+
+function deltaOf(block: FakeBlock): unknown {
+  if ("text" in block) return { type: "text_delta", text: block.text };
+  return { type: "input_json_delta", partial_json: JSON.stringify(block.input) };
+}

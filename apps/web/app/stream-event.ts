@@ -7,6 +7,12 @@ import { z } from "zod";
 export const StreamEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), delta: z.string() }),
   z.object({
+    type: z.literal("tool"),
+    id: z.string(),
+    name: z.string(),
+    status: z.enum(["running", "done", "failed"]),
+  }),
+  z.object({
     type: z.literal("done"),
     model: z.string(),
     latencyMs: z.number(),
