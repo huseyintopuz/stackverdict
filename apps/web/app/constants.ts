@@ -4,6 +4,11 @@ export const INTRO_TEXT = "Ask a technical decision. Week 1: streaming chat — 
 export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for a Next.js + ASP.NET chat?";
 export const PENDING_TEXT = "…";
 export const TOOL_ACTIVITY_TEXT = "Looking up current data…";
+/** Keys are the tool names the API sends; unknown tools use TOOL_ACTIVITY_TEXT. */
+export const TOOL_ACTIVITY_BY_NAME: Record<string, string> = {
+  npm_package: "Checking npm…",
+  github_repo: "Checking GitHub…",
+};
 /** `stopReason` value meaning the model ran out of output tokens. */
 export const TRUNCATED_STOP_REASON = "max_tokens";
 export const TRUNCATED_TEXT = "This answer was cut off at the length limit. Ask StackVerdict to continue to get the rest.";

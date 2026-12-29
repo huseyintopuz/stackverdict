@@ -1,5 +1,6 @@
 import { createProviderFromEnv } from "@stackverdict/llm";
 import { createUsageLimiter, type RedisConnection } from "@stackverdict/limits";
+import { createTools } from "@stackverdict/tools";
 import { FREE_ANSWERS_PER_DAY, FREE_ANSWERS_PER_VISITOR, VISITOR_WINDOW_MS } from "./constants.js";
 import { createApp } from "./create-app.js";
 import { ApiEnv } from "./schemas.js";
@@ -18,8 +19,7 @@ export function composeApp(env: NodeJS.ProcessEnv): ComposedApp {
   const app = createApp({
     llm: createProviderFromEnv(env),
     createUserProvider: (apiKey) => createProviderFromEnv(env, { apiKey }),
-    // npm and GitHub tools arrive with @stackverdict/tools (ADR 0005).
-    tools: [],
+    tools: createTools({ githubToken: config.GITHUB_TOKEN }),
     limiter: createUsageLimiter(
       { perVisitor: FREE_ANSWERS_PER_VISITOR, perDay: FREE_ANSWERS_PER_DAY, windowMs: VISITOR_WINDOW_MS },
       redis,

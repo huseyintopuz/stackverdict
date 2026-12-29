@@ -10,7 +10,7 @@ the API's CORS setting.
 1. Sign in to [Vercel](https://vercel.com) with GitHub → **Add New → Project** → this repo.
 2. Name it e.g. `stackverdict-api` and set **Root Directory** to `apps/api`.
    `apps/api/vercel.json` pins the **Hono** framework (entry `src/index.ts`) and builds the
-   workspace packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`) first.
+   workspace packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`, `@stackverdict/tools`) first.
    If a build fails with `No Output Directory named "public"`, the project is on the
    "Other" preset: make sure that file is on `main` and redeploy.
 3. Add the environment variables:
@@ -20,6 +20,7 @@ the API's CORS setting.
    | `ANTHROPIC_API_KEY` | your Anthropic key |
    | `LLM_MODEL` | `claude-haiku-5-5` |
    | `WEB_ORIGIN` | a placeholder for now, e.g. `https://example.com` (set in step 4) |
+   | `GITHUB_TOKEN` | fine-grained token, *Public repositories* only, no extra permissions |
 
 4. **Add Redis:** in the project → **Storage** (or the Vercel Marketplace) → **Upstash →
    Redis**, create a free database and connect it to this project. Vercel adds the

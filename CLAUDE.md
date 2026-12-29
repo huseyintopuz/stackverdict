@@ -30,6 +30,7 @@ packages/
   llm/                # LLMProvider interface + vendor implementations
   db/                 # Drizzle schema, migrations (drizzle/), createDb()
   limits/             # UsageLimiter: Redis (prod) + in-memory (local dev)
+  tools/              # Read-only lookups for the model: npm, GitHub (ADR 0005)
 evals/                # dataset.v0.yaml + run.ts; results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
@@ -195,6 +196,7 @@ pnpm eval --limit 3             # baseline eval run
 | `API_PORT` / `WEB_ORIGIN` | `apps/api` | No (8787 / localhost:3000) |
 | `TRUST_PROXY` | `apps/api` (plain Node only) — read client IP from `X-Forwarded-For` | No (false) |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | `apps/api` → `packages/limits` (also accepts `KV_REST_API_*`) | On Vercel |
+| `GITHUB_TOKEN` | `apps/api` → `packages/tools` (read-only; without it 60 requests/hour) | Recommended on Vercel |
 | `NEXT_PUBLIC_API_URL` | `apps/web` — read from `apps/web/.env.local`, not root `.env` | No |
 
 New env vars must be added to `.env.example` (with an empty/placeholder value) and this table.

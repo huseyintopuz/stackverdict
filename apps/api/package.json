@@ -13,6 +13,7 @@
     "@hono/node-server": "^2.1.11",
     "@stackverdict/limits": "workspace:*",
     "@stackverdict/llm": "workspace:*",
+    "@stackverdict/tools": "workspace:*",
     "hono": "^5.0.1",
     "zod": "^4.6.7"
   },

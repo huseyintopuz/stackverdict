@@ -21,6 +21,8 @@ export const ApiEnv = z.object({
   WEB_ORIGIN: z.url().default("http://localhost:3000"),
   /** Behind a host proxy (Fly, Render, Railway…): take the client IP from X-Forwarded-For. */
   TRUST_PROXY: z.stringbool().default(false),
+  /** Read-only GitHub token for the github_repo tool; without it GitHub allows 60 requests/hour. */
+  GITHUB_TOKEN: z.string().trim().optional(),
   /** Set by Vercel on its builds and functions. */
   VERCEL: z.string().optional(),
   /** Upstash Redis for the shared free-answer counter (Vercel Marketplace may name them KV_REST_API_*). */
