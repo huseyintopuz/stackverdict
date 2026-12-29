@@ -1,7 +1,7 @@
 # StackVerdict — Project Intelligence
 
 Sourced, evaluated tech decisions as ADRs — a multi-agent research assistant, built in weekly layers.
-Current layer: **v0.1 — streaming chat** (see `docs/ROADMAP.md`).
+Current layer: **v0.2 — tool calling** (see `docs/ROADMAP.md`).
 
 ## Stack
 - pnpm 10 workspaces monorepo · Node ≥ 22 (`.nvmrc`) · TypeScript 5.9 (`strict`, `noUncheckedIndexedAccess`)

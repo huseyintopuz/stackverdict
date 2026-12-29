@@ -1,0 +1,133 @@
+{
+  "runId": "2026-12-29T20-48-23-015Z_fresh-tools",
+  "variant": "fresh-tools",
+  "results": [
+    {
+      "id": "fresh-04",
+      "category": "end-of-life",
+      "variant": "fresh-tools",
+      "answer": "**PostgreSQL 14 reached end of life on November 12, 2026.** That was about seven weeks ago, so the version is already unsupported. The official [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) lists 14's final release as November 12, 2026. The cached copy I saw showed 14.25 as the last minor, and the [Radix Trie write-up](https://www.radixtrie.com/blog/postgresql-14-end-of-life) describes 14.25 as the final release. Several secondary sources say 14.24 was the last, so treat 14.25 as the point to verify against the official page.\n\n**Recommendation: upgrade to PostgreSQL 18, and move to 19 only if you can accept a newer release.**\n\n- **PostgreSQL 18** is the conservative choice for most production systems. Secondary sources put its end of support at November 14, 2030 (e.g. [wz-it](https://wz-it.com/en/blog/postgresql-14-end-of-life-upgrade-guide/) and [osseva](https://www.osseva.io/eol/postgresql)). It has been out since September 2025, so it has had time to shake out bugs.\n- **PostgreSQL 19** gives the longest runway, with end of life reported as November 2031 ([jd-bots](https://jd-bots.com/2026/11/21/postgresql-versioning-policy-explained/amp/)). It was released only in November 2026, so expect more early-life patch releases and check that your extensions and managed-service images support it yet.\n- **PostgreSQL 17** is a fallback with support to November 2029, per [wz-it](https://wz-it.com/en/blog/postgresql-14-end-of-life-upgrade-guide/). It is a reasonable choice if your tooling is pinned to it, but it gives less runway than 18 or 19.\n\n**Trade-offs of staying on 14 for now:**\n- You get no further security or bug fixes from the community. Running an older 14.x minor also leaves known fixes unapplied ([hostry](https://hostry.com/blog/postgresql-14-end-of-life-upgrade/?d=1)).\n- Managed providers can extend support on their own schedules, but the dates conflict. One source reports Azure standard support ending January 31, 2027, with extended support to November 2029 ([adiom](https://adiom.io/post/postgresql-14-end-of-life)). Another reports Microsoft's version policy listing standard support ending December 11, 2026 ([digitalmatters](https://digitalmatters.me/it-infrastructure/postgresql-14-end-of-life/)). I could not check Microsoft's pages directly, so confirm with your provider before relying on either date.\n- Extended paid support, where offered, is a bridge with an end date, not a long-term plan.\n\n**Upgrade path:** Take a verified backup first. Choose between `pg_upgrade` (faster, but harder to roll back) and dump/restore (slower, simpler rollback). Test your extensions, drivers, and query plans on the target version before cutover.\n\nI did not look up any npm packages or GitHub repositories for this answer, and I did not verify the 18 and 19 support dates against the official page; those figures come from secondary sources.",
+      "usage": {
+        "inputTokens": 16417,
+        "outputTokens": 2217,
+        "webSearches": 1
+      },
+      "latencyMs": 11737,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "web_search:done"
+      ],
+      "returnedUrls": [
+        "https://www.postgresql.org/support/versioning/",
+        "https://www.radixtrie.com/blog/postgresql-14-end-of-life",
+        "https://wz-it.com/en/blog/postgresql-14-end-of-life-upgrade-guide/",
+        "https://www.osseva.io/eol/postgresql",
+        "https://jd-bots.com/2026/11/21/postgresql-versioning-policy-explained/amp/",
+        "https://hostry.com/blog/postgresql-14-end-of-life-upgrade/?d=1",
+        "https://adiom.io/post/postgresql-14-end-of-life",
+        "https://digitalmatters.me/it-infrastructure/postgresql-14-end-of-life/"
+      ],
+      "truncated": false,
+      "links": [
+        {
+          "url": "https://www.postgresql.org/support/versioning/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.radixtrie.com/blog/postgresql-14-end-of-life",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://wz-it.com/en/blog/postgresql-14-end-of-life-upgrade-guide/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.osseva.io/eol/postgresql",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://jd-bots.com/2026/11/21/postgresql-versioning-policy-explained/amp/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://hostry.com/blog/postgresql-14-end-of-life-upgrade/?d=1",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://adiom.io/post/postgresql-14-end-of-life",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://digitalmatters.me/it-infrastructure/postgresql-14-end-of-life/",
+          "status": "live",
+          "returned": true
+        }
+      ],
+      "accepted": [
+        "November 12, 2026",
+        "12 November 2026",
+        "2026-11-12"
+      ],
+      "correct": true
+    },
+    {
+      "id": "fresh-05",
+      "category": "end-of-life",
+      "variant": "fresh-tools",
+      "answer": "**Node.js 24 reaches end of life on 30 April 2028.** Several independent sites give that date. Node.js 24 reaches end of life on 30 April 2028, according to the Node.js release schedule. ([osseva.io](https://www.osseva.io/eol/nodejs-24)) I could not open the official schedule itself to confirm it, so this rests on secondary sources that cite it. The GitHub repo that holds the schedule, [nodejs/Release](https://github.com/nodejs/Release), is not archived and was last pushed on 15 December 2026, so it is actively maintained.\n\n**Current status (as of 29 December 2026):** Node 24 entered maintenance on October 20, 2026 and stays supported until April 30, 2028. ([PkgPulse](https://www.pkgpulse.com/guides/nodejs-22-vs-nodejs-24-2026)) Node 22 ends earlier, on 30 April 2027, and Node.js 26 (Active LTS since 28 October 2026, end of life 30 April 2029) ([acemq.com](https://acemq.com/blogs/nodejs-end-of-life/)).\n\n**Recommendation**\n- **New projects:** start on Node.js 26. It is the Active LTS line, and it gets about a year more support than 24.\n- **Existing Node 24 services:** stay on 24 for now. It is still receiving maintenance updates, so there is no urgent reason to move. Plan the upgrade to 26 well before April 2028, and aim to finish in 2027 rather than leaving it to the last months.\n- **Existing Node 22 services:** plan the move now. Upgrading to 24 buys one more year, but 24 is no longer the Active LTS line, so going directly to 26 is probably the better target.\n\n**Trade-offs**\n- Staying on 24 avoids upgrade work now, but security fixes stop after April 2028 and you then depend on third-party or extended support.\n- Moving to 26 gets the longest runway, but it is newer, so check that your dependencies and native modules support it before you switch.\n- Some cloud platforms set their own deprecation dates, which can come earlier than Node's. One source notes that Microsoft's supported versions are Node.js 24 (end of support 30 April 2028) and Node.js 22 (30 April 2027). ([acemq.com](https://acemq.com/blogs/nodejs-end-of-life/)) Check your own hosting provider's dates.",
+      "usage": {
+        "inputTokens": 30511,
+        "outputTokens": 1974,
+        "webSearches": 1
+      },
+      "latencyMs": 11558,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "web_search:done",
+        "github_repo:done"
+      ],
+      "returnedUrls": [
+        "https://github.com/nodejs/Release",
+        "https://www.osseva.io/eol/nodejs-24",
+        "https://www.pkgpulse.com/guides/nodejs-22-vs-nodejs-24-2026",
+        "https://acemq.com/blogs/nodejs-end-of-life/"
+      ],
+      "truncated": false,
+      "links": [
+        {
+          "url": "https://www.osseva.io/eol/nodejs-24",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/nodejs/Release",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.pkgpulse.com/guides/nodejs-22-vs-nodejs-24-2026",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://acemq.com/blogs/nodejs-end-of-life/",
+          "status": "live",
+          "returned": true
+        }
+      ],
+      "accepted": [
+        "April 30, 2028",
+        "30 April 2028",
+        "2028-04-30"
+      ],
+      "correct": true
+    }
+  ]
+}

@@ -8,11 +8,13 @@ documents, then writes an [Architecture Decision Record](https://adr.github.io/)
 every claim links to a source. Answers are checked by a verifier and the whole system
 is measured against a public eval set.
 
-> 🚧 Built in public, one layer per week. Current: **v0.1 — streaming chat**. See [ROADMAP](docs/ROADMAP.md).
+> 🚧 Built in public, one layer per week. Current: **v0.2 — tool calling**. See [ROADMAP](docs/ROADMAP.md).
 
 **[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
 
-![StackVerdict v0.1 streaming an answer](docs/demo/v0.1.gif)
+Before answering, the model looks up npm, GitHub and the web, and links what it found:
+
+![StackVerdict v0.2 checking npm, GitHub and the web before it answers](docs/demo/v0.2.gif)
 
 ## Why
 
@@ -26,10 +28,11 @@ for your context, a verifier for claims, and evals to prove it.
 ```
 apps/web  (Next.js)  ──SSE──▶  apps/api  (Hono, Node)
                                    │
-                ┌──────────────────┼──────────────────┐
-          packages/llm       packages/db           evals/
-          LLMProvider        Postgres + pgvector   dataset + runner
-          (Anthropic)        (Drizzle)
+          ┌───────────────┬────────┴───────┬────────────────┐
+    packages/llm    packages/tools   packages/limits   packages/db
+    LLMProvider     npm + GitHub     free answers      Postgres + pgvector
+    tool loop,      lookups          (Upstash Redis)   (Drizzle, from v0.3)
+    web search
 ```
 
 Planned agent graph (week 5+): `planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
@@ -50,6 +53,22 @@ Model: `claude-haiku-5-5`. *Cost* is computed from recorded token usage at list 
 *Unverifiable sources* = the model itself states it cannot check the URLs it cites.
 This is the gap v0.2 (web search + tool calling) is built to close. Filled in as each layer lands.
 
+**What tools changed (v0.2).** Five questions with one exact, time-sensitive answer, such as
+"What is the latest stable version of zustand?" or "When does PostgreSQL 14 reach end of
+life?" ([dataset](evals/dataset.fresh.v0.yaml), graded automatically):
+
+| Variant | Correct | Links that open | Links from a lookup | Avg latency | Cost / question |
+|---|---|---|---|---|---|
+| Raw model | 2 / 5 | 13 / 14 | 0 | 5.7 s | $0.0005 |
+| With tools (v0.2) | **5 / 5** | 22 / 22 | 20 / 22 | 9.1 s | $0.0063 |
+
+The gain is in the three version questions; the raw model already knew both end-of-life dates,
+and said so when it could not check something. Its links mostly work too: 56 of the 59 in the
+v0.1 baseline open. What tools add is current facts and links the model really looked up, for
+about 3 seconds and half a cent more. This is n=5, one run each, on questions chosen to need
+fresh data. It does not show better answers to architecture questions; that needs the v0.6
+judge. An open link is also not proof that the page supports the claim.
+
 **What the baseline showed, and what changed because of it.** Across 10 questions
 (the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in
 [`evals/baselines`](evals/baselines)) the raw model hit **zero red flags**. It does not
@@ -66,9 +85,9 @@ hand — a direction, not a benchmark.
 cp .env.example .env          # add ANTHROPIC_API_KEY
 pnpm install
 pnpm db:up                    # Postgres + pgvector in Docker
-pnpm --filter @stackverdict/llm build
 pnpm dev                      # web → :3000, api → :8787
-pnpm eval --limit 3           # baseline eval run
+pnpm test                     # unit tests, no API spend
+pnpm eval --limit 3           # baseline eval run (add --tools for v0.2)
 ```
 
 ## Deploy

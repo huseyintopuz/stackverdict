@@ -18,3 +18,16 @@ Excluded runs:
   cut off. This run led to stop-reason tracking and the higher token limit in `run.ts`.
 - `2026-12-14T18-08-14-880Z` — valid, but the same five questions as `18-13-43`;
   kept out so each question appears once. A repeat run, not a second sample set.
+
+## v0.2 — fresh facts, raw model vs tools (2026-12-29)
+
+Model `claude-haiku-5-5`, `dataset.fresh.v0.yaml`, one run per question.
+
+| File | Variant | Questions |
+|---|---|---|
+| `2026-12-29T20-39-07-681Z_fresh-baseline.json` | raw model | fresh-01 to fresh-05 |
+| `2026-12-29T20-47-41-232Z_fresh-tools.json` | `--tools` | fresh-01 to fresh-03 |
+| `2026-12-29T20-48-23-015Z_fresh-tools.json` | `--tools` | fresh-04, fresh-05 |
+
+An earlier `--tools` run stopped on a GitHub rate limit in the grader and saved no results. The
+runner now reads expected values before the first model call.
