@@ -179,3 +179,24 @@ test("a search next to our own tool: only our result is sent back", async () => 
     { type: "tool_result", tool_use_id: "a", content: "ok" },
   ]);
 });
+
+test("web search: pages linked in the text become sources, made-up links do not", async () => {
+  const events = await ask(
+    [
+      {
+        stopReason: "end_turn",
+        blocks: [
+          { searchId: "s1" },
+          { searchResultFor: "s1", ok: true, urls: ["https://a.example/x", "https://unused.example"] },
+          { text: "See [a](https://a.exam" },
+          { text: "ple/x), again [a](https://a.example/x) and [b](https://invented.example)." },
+        ],
+      },
+    ],
+    { webSearch: { maxUses: 2 } },
+  );
+  assert.deepEqual(
+    events.flatMap((e) => (e.type === "source" ? [`${e.title} ${e.url}`] : [])),
+    ["Title of https://a.example/x https://a.example/x"],
+  );
+});

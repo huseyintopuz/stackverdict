@@ -12,9 +12,11 @@ type ToolEvent = Extract<StreamEvent, { type: "tool" }>;
 
 /** What has been shown so far in one answer, across all of its requests. */
 interface AnswerState {
-  hasText: boolean;
+  text: string;
   /** A tool ran since the last text, so the next text starts a new paragraph. */
   needsBreak: boolean;
+  /** Title by URL of every page the searches returned. */
+  foundPages: Map<string, string>;
   citedUrls: Set<string>;
 }
 
@@ -44,7 +46,7 @@ export class AnthropicProvider implements LLMProvider {
   ): AsyncGenerator<StreamEvent, { usage: Usage; stopReason: string | null }> {
     const messages: Anthropic.MessageParam[] = [...input.messages];
     const usage: Usage = { inputTokens: 0, outputTokens: 0, webSearches: 0 };
-    const state: AnswerState = { hasText: false, needsBreak: false, citedUrls: new Set() };
+    const state: AnswerState = { text: "", needsBreak: false, foundPages: new Map(), citedUrls: new Set() };
 
     for (let round = 0; ; round++) {
       const isLast = round === MAX_TOOL_ROUNDS;
@@ -55,7 +57,10 @@ export class AnthropicProvider implements LLMProvider {
 
       const { stop_reason: stopReason, content } = reply;
       // Any other stop (max_tokens, refusal, ...) can leave a half-written call: never run it.
-      if (isLast || (stopReason !== "tool_use" && stopReason !== "pause_turn")) return { usage, stopReason };
+      if (isLast || (stopReason !== "tool_use" && stopReason !== "pause_turn")) {
+        yield* linkedSources(state);
+        return { usage, stopReason };
+      }
 
       // Sent back unchanged: the API needs the thinking and tool blocks as they were.
       messages.push({ role: "assistant", content });
@@ -112,22 +117,38 @@ function* searchEvents(block: Anthropic.ContentBlock, state: AnswerState): Gener
   if (block.type !== "web_search_tool_result") return;
   state.needsBreak = true;
   // A failed search is a normal reply whose content is an error object instead of a list.
-  const status = Array.isArray(block.content) ? "done" : "failed";
-  yield { type: "tool", id: block.tool_use_id, name: "web_search", status };
+  const pages = Array.isArray(block.content) ? block.content : null;
+  for (const { url, title } of pages ?? []) state.foundPages.set(url, title);
+  yield { type: "tool", id: block.tool_use_id, name: "web_search", status: pages ? "done" : "failed" };
 }
 
 function* deltaEvents(delta: Anthropic.RawContentBlockDelta, state: AnswerState): Generator<StreamEvent> {
   if (delta.type === "text_delta") {
-    const prefix = state.needsBreak && state.hasText ? "\n\n" : "";
-    Object.assign(state, { hasText: true, needsBreak: false });
+    const prefix = state.needsBreak && state.text ? "\n\n" : "";
+    state.needsBreak = false;
+    state.text += prefix + delta.text;
     yield { type: "text", delta: prefix + delta.text };
   }
   if (delta.type === "citations_delta" && delta.citation.type === "web_search_result_location") {
-    const { url, title } = delta.citation;
-    if (state.citedUrls.has(url) || !/^https?:\/\//i.test(url)) return;
-    state.citedUrls.add(url);
-    yield { type: "source", url, title: title || url };
+    yield* sourceEvent(delta.citation.url, delta.citation.title, state);
   }
+}
+
+/**
+ * The model often links pages in its text instead of sending citations. Only pages a search
+ * really returned count, so a URL the model made up never becomes a source.
+ */
+function* linkedSources(state: AnswerState): Generator<StreamEvent> {
+  for (const [url] of state.text.matchAll(/https?:\/\/[^\s<>()[\]"]+/g)) {
+    const title = state.foundPages.get(url);
+    if (title !== undefined) yield* sourceEvent(url, title, state);
+  }
+}
+
+function* sourceEvent(url: string, title: string | null, { citedUrls }: AnswerState): Generator<StreamEvent> {
+  if (citedUrls.has(url) || !/^https?:\/\//i.test(url)) return;
+  citedUrls.add(url);
+  yield { type: "source", url, title: title || url };
 }
 
 /** Runs one round's calls in parallel. All results go back in a single user message. */

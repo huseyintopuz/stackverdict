@@ -10,7 +10,7 @@ export type FakeBlock =
   | { text: string; citeUrls?: string[] }
   | { searchId: string }
   /** `ok: false` is a search that failed. */
-  | { searchResultFor: string; ok: boolean }
+  | { searchResultFor: string; ok: boolean; urls?: string[] }
   | { toolId: string; toolName: string; input: unknown };
 
 export interface FakeAnthropic {
@@ -60,7 +60,8 @@ function startOf(block: FakeBlock): unknown {
   if ("text" in block) return { type: "text", text: "" };
   if ("searchId" in block) return { type: "server_tool_use", id: block.searchId, name: "web_search", input: {} };
   if ("searchResultFor" in block) {
-    const content = block.ok ? [] : { type: "web_search_tool_result_error", error_code: "unavailable" };
+    const pages = (block.urls ?? []).map((url) => ({ type: "web_search_result", url, title: `Title of ${url}`, encrypted_content: "x" }));
+    const content = block.ok ? pages : { type: "web_search_tool_result_error", error_code: "unavailable" };
     return { type: "web_search_tool_result", tool_use_id: block.searchResultFor, content };
   }
   return { type: "tool_use", id: block.toolId, name: block.toolName, input: {} };
