@@ -3,6 +3,9 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787
 export const INTRO_TEXT = "Ask a technical decision. Week 1: streaming chat — tools, RAG and agents come next.";
 export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for a Next.js + ASP.NET chat?";
 export const PENDING_TEXT = "…";
+/** `stopReason` value meaning the model ran out of output tokens. */
+export const TRUNCATED_STOP_REASON = "max_tokens";
+export const TRUNCATED_TEXT = "This answer was cut off at the length limit. Ask StackVerdict to continue to get the rest.";
 
 export const USER_KEY_HEADER = "X-User-Api-Key";
 export const REMAINING_HEADER = "X-Free-Answers-Remaining";

@@ -5,6 +5,8 @@ export interface ChatMessageView {
   role: ChatRole;
   content: string;
   meta?: string;
+  /** The model hit its token limit, so the answer is incomplete. */
+  truncated?: boolean;
   error?: string;
 }
 
