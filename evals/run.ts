@@ -27,11 +27,16 @@ const llm = createProviderFromEnv();
 const tools = createTools({ githubToken: process.env.GITHUB_TOKEN });
 const runId = `${new Date().toISOString().replace(/[:.]/g, "-")}_${variant}`;
 
+const selected = dataset.filter(({ id }) => !ids || ids.includes(id)).slice(0, limit);
+// Before any model call: a failed lookup must stop the run while it is still free.
+const acceptedById = new Map<string, string[]>();
+for (const { id, expected } of selected) if (expected) acceptedById.set(id, await resolveExpected(expected, tools));
+
 const results = [];
-for (const q of dataset.filter(({ id }) => !ids || ids.includes(id)).slice(0, limit)) {
+for (const q of selected) {
   const { text, ...answer } = await answerQuestion(llm, q, useTools ? tools : undefined);
   const links = await checkLinks(text, useTools ? answer.returnedUrls : undefined);
-  const accepted = q.expected ? await resolveExpected(q.expected, tools) : null;
+  const accepted = acceptedById.get(q.id) ?? null;
   const correct = accepted && matchesExpected(text, accepted);
   const truncated = answer.stopReason === "max_tokens";
   results.push({ id: q.id, category: q.category, variant, answer: text, ...answer, truncated, links, accepted, correct });

@@ -2,6 +2,8 @@ import type { Tool } from "@stackverdict/tools";
 import { z } from "zod";
 import type { Expected } from "./types.js";
 
+const LOOKUP_TIMEOUT_MS = 15_000;
+
 const NpmFacts = z.object({ latestVersion: z.string() });
 const GithubFacts = z.object({ latestRelease: z.object({ tag: z.string() }) });
 
@@ -19,7 +21,13 @@ export async function resolveExpected(expected: Expected, tools: Tool[]): Promis
 async function lookup(tools: Tool[], name: string, input: unknown): Promise<unknown> {
   const tool = tools.find((t) => t.name === name);
   if (!tool) throw new Error(`No tool named ${name}`);
-  return JSON.parse(await tool.run(input, AbortSignal.timeout(15_000)));
+  return JSON.parse(await runWithRetry(tool, input));
+}
+
+/** Retries once: npm and GitHub fail now and then, and nothing has been paid for yet. */
+async function runWithRetry(tool: Tool, input: unknown): Promise<string> {
+  const attempt = (): Promise<string> => tool.run(input, AbortSignal.timeout(LOOKUP_TIMEOUT_MS));
+  return attempt().catch(attempt);
 }
 
 /** True when the answer contains one accepted value as a whole: 5.1.1 does not match 15.1.1 or 5.1.10. */
