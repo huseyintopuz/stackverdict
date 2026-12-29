@@ -2,7 +2,7 @@ import type { Context, Handler } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { LLMProvider, StreamChatInput } from "@stackverdict/llm";
 import { REMAINING_HEADER, USER_KEY_HEADER } from "./constants.js";
-import { SYSTEM_PROMPT } from "./prompts.js";
+import { buildSystemPrompt } from "./prompts.js";
 import { ChatBody, UserApiKey } from "./schemas.js";
 import type { AppDeps } from "./types.js";
 
@@ -47,7 +47,7 @@ function streamAnswer(
     stream.onAbort(() => abort.abort());
     let hasOutput = false;
 
-    for await (const event of provider.streamChat({ system: SYSTEM_PROMPT, ...input, signal: abort.signal })) {
+    for await (const event of provider.streamChat({ system: buildSystemPrompt(new Date()), ...input, signal: abort.signal })) {
       // A tool call counts too: the tokens for it are already spent.
       if (event.type === "text" || event.type === "tool") hasOutput = true;
       if (event.type === "error" && !hasOutput && !abort.signal.aborted) await onFailure?.();
