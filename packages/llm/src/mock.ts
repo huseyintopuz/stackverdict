@@ -2,7 +2,8 @@ import type { LLMProvider, StreamChatInput, StreamEvent } from "./types.js";
 
 const MOCK_ANSWER =
   "**Mock answer.** This reply comes from the mock provider (`LLM_PROVIDER=mock`), " +
-  "so no API call was made and nothing was billed.\n\n- Use it to test the UI, limits and streaming.\n- Set `LLM_PROVIDER=anthropic` for real answers.";
+  "so no API call was made and nothing was billed.\n\n- Use it to test the UI, limits and streaming.\n- Set `LLM_PROVIDER=anthropic` for real answers.\n\n" +
+  "| Package | Source |\n|---|---|\n| zustand | [npm](https://www.npmjs.com/package/zustand) |";
 const MOCK_DELAY_MS = 30;
 const MOCK_TOOL = { type: "tool", id: "mock_tool_1", name: "mock_lookup" } as const;
 const MOCK_TOOL_MS = 800;
