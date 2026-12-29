@@ -10,6 +10,10 @@ is measured against a public eval set.
 
 > 🚧 Built in public, one layer per week. Current: **v0.1 — streaming chat**. See [ROADMAP](docs/ROADMAP.md).
 
+**[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
+
+![StackVerdict v0.1 streaming an answer](docs/demo/v0.1.gif)
+
 ## Why
 
 Picking a library is a research task: docs, issues, release cadence, licenses, your
