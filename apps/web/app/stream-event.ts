@@ -12,12 +12,13 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
     name: z.string(),
     status: z.enum(["running", "done", "failed"]),
   }),
+  z.object({ type: z.literal("source"), url: z.url({ protocol: /^https?$/ }), title: z.string() }),
   z.object({
     type: z.literal("done"),
     model: z.string(),
     latencyMs: z.number(),
     stopReason: z.string().nullable().optional(),
-    usage: z.object({ inputTokens: z.number(), outputTokens: z.number() }),
+    usage: z.object({ inputTokens: z.number(), outputTokens: z.number(), webSearches: z.number().default(0) }),
   }),
   z.object({ type: z.literal("error"), message: z.string() }),
 ]);
@@ -25,7 +26,17 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
 export type StreamEvent = z.infer<typeof StreamEventSchema>;
 export type DoneEvent = Extract<StreamEvent, { type: "done" }>;
 
-export function parseStreamEvent(data: string): StreamEvent {
-  const parsed = StreamEventSchema.safeParse(JSON.parse(data) as unknown);
+const KNOWN_TYPES: ReadonlySet<string> = new Set(StreamEventSchema.options.map((o) => o.shape.type.value));
+const TypedEvent = z.object({ type: z.string() });
+
+/**
+ * Returns null for an event type this page does not know: a tab opened before a deploy
+ * keeps running the old code against the new API, and the answer itself is still fine.
+ */
+export function parseStreamEvent(data: string): StreamEvent | null {
+  const raw = JSON.parse(data) as unknown;
+  const typed = TypedEvent.safeParse(raw);
+  if (typed.success && !KNOWN_TYPES.has(typed.data.type)) return null;
+  const parsed = StreamEventSchema.safeParse(raw);
   return parsed.success ? parsed.data : { type: "error", message: "Malformed stream event from the API" };
 }

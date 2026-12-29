@@ -30,7 +30,10 @@ export async function openChatStream(
 }
 
 async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<StreamEvent> {
-  for await (const { data } of readSSE(body)) yield parseStreamEvent(data);
+  for await (const { data } of readSSE(body)) {
+    const event = parseStreamEvent(data);
+    if (event) yield event;
+  }
 }
 
 /** Drops empty or errored turns — the API rejects empty `content`. */

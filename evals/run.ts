@@ -37,7 +37,7 @@ if (ids) {
 
 for (const q of selected.slice(0, limit)) {
   let answer = "";
-  let usage = { inputTokens: 0, outputTokens: 0 };
+  let usage = { inputTokens: 0, outputTokens: 0, webSearches: 0 };
   let latencyMs = 0;
   let stopReason: string | null = null;
   let error: string | undefined;

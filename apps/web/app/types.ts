@@ -1,5 +1,10 @@
 export type ChatRole = "user" | "assistant";
 
+export interface MessageSource {
+  url: string;
+  title: string;
+}
+
 /** One chat turn as the UI renders it. */
 export interface ChatMessageView {
   role: ChatRole;
@@ -7,6 +12,8 @@ export interface ChatMessageView {
   meta?: string;
   /** What the assistant is doing between text; shown only while it streams. */
   activity?: string;
+  /** Web pages the answer cites. */
+  sources?: MessageSource[];
   /** The model hit its token limit, so the answer is incomplete. */
   truncated?: boolean;
   error?: string;

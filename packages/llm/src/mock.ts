@@ -27,12 +27,13 @@ export class MockProvider implements LLMProvider {
       await new Promise((resolve) => setTimeout(resolve, MOCK_DELAY_MS));
       yield { type: "text", delta };
     }
+    yield { type: "source", url: "https://example.com/mock-source", title: "Mock source" };
     yield {
       type: "done",
       model: "mock",
       latencyMs: Date.now() - started,
       stopReason: "end_turn",
-      usage: { inputTokens: 0, outputTokens: words.length },
+      usage: { inputTokens: 0, outputTokens: words.length, webSearches: 0 },
     };
   }
 }

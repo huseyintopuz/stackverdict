@@ -60,7 +60,7 @@ test("runs parallel calls and sends every result back in one message", async () 
   });
   const done = events.at(-1);
   assert.ok(done?.type === "done");
-  assert.deepEqual(done.usage, { inputTokens: 20, outputTokens: 10 });
+  assert.deepEqual(done.usage, { inputTokens: 20, outputTokens: 10, webSearches: 0 });
 });
 
 test("a failing tool is reported to the model, not thrown", async () => {
@@ -127,4 +127,55 @@ test("a tool that hangs times out", async () => {
   const outcome = await runTool(tool(() => new Promise(() => {})), {}, undefined, 20);
   clearTimeout(keepAlive);
   assert.equal(outcome.failed, true);
+});
+
+test("web search: shows progress, lists each cited page once and counts searches", async () => {
+  const events = await ask(
+    [
+      {
+        stopReason: "end_turn",
+        blocks: [
+          { text: "Let me check." },
+          { searchId: "s1" },
+          { searchResultFor: "s1", ok: true },
+          { text: "It costs ", citeUrls: ["https://a.example"] },
+          { text: "$5.", citeUrls: ["https://a.example", "https://b.example", "javascript:alert(1)"] },
+        ],
+      },
+    ],
+    { webSearch: { maxUses: 2 } },
+  );
+  assert.equal(textOf(events), "Let me check.\n\nIt costs $5.");
+  assert.deepEqual(
+    events.flatMap((e) => (e.type === "tool" ? [`${e.name}:${e.status}`] : e.type === "source" ? [e.url] : [])),
+    ["web_search:running", "web_search:done", "https://a.example", "https://b.example"],
+  );
+  assert.deepEqual(fake?.requests[0]?.tools, [
+    { type: "web_search_20260318", name: "web_search", max_uses: 2, allowed_callers: ["direct"] },
+  ]);
+  const done = events.at(-1);
+  assert.ok(done?.type === "done");
+  assert.equal(done.usage.webSearches, 1);
+});
+
+test("web search: a failed search is shown as failed and the answer goes on", async () => {
+  const events = await ask(
+    [{ stopReason: "end_turn", blocks: [{ searchId: "s1" }, { searchResultFor: "s1", ok: false }, { text: "Not checked." }] }],
+    { webSearch: { maxUses: 2 } },
+  );
+  assert.ok(events.some((e) => e.type === "tool" && e.status === "failed"));
+  assert.equal(textOf(events), "Not checked.");
+});
+
+test("a search next to our own tool: only our result is sent back", async () => {
+  await ask(
+    [
+      { stopReason: "tool_use", blocks: [{ searchId: "s1" }, callEcho("a", {})] },
+      { stopReason: "end_turn", blocks: [{ searchResultFor: "s1", ok: true }, { text: "Done." }] },
+    ],
+    { tools: [tool(async () => "ok")], webSearch: { maxUses: 2 } },
+  );
+  assert.deepEqual((sentMessages(1)[2] as { content: unknown[] }).content, [
+    { type: "tool_result", tool_use_id: "a", content: "ok" },
+  ]);
 });

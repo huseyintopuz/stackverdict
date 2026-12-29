@@ -6,7 +6,12 @@ export interface FakeReply {
   blocks: FakeBlock[];
 }
 
-export type FakeBlock = { text: string } | { toolId: string; toolName: string; input: unknown };
+export type FakeBlock =
+  | { text: string; citeUrls?: string[] }
+  | { searchId: string }
+  /** `ok: false` is a search that failed. */
+  | { searchResultFor: string; ok: boolean }
+  | { toolId: string; toolName: string; input: unknown };
 
 export interface FakeAnthropic {
   url: string;
@@ -43,20 +48,35 @@ function toEvents({ stopReason, blocks }: FakeReply): { type: string; [key: stri
     { type: "message_start", message: { ...message, usage: { input_tokens: 10, output_tokens: 0 } } },
     ...blocks.flatMap((block, index) => [
       { type: "content_block_start", index, content_block: startOf(block) },
-      { type: "content_block_delta", index, delta: deltaOf(block) },
+      ...deltasOf(block).map((delta) => ({ type: "content_block_delta", index, delta })),
       { type: "content_block_stop", index },
     ]),
-    { type: "message_delta", delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 5 } },
+    { type: "message_delta", delta: { stop_reason: stopReason, stop_sequence: null }, usage: { output_tokens: 5, server_tool_use: { web_search_requests: countSearches(blocks) } } },
     { type: "message_stop" },
   ];
 }
 
 function startOf(block: FakeBlock): unknown {
   if ("text" in block) return { type: "text", text: "" };
+  if ("searchId" in block) return { type: "server_tool_use", id: block.searchId, name: "web_search", input: {} };
+  if ("searchResultFor" in block) {
+    const content = block.ok ? [] : { type: "web_search_tool_result_error", error_code: "unavailable" };
+    return { type: "web_search_tool_result", tool_use_id: block.searchResultFor, content };
+  }
   return { type: "tool_use", id: block.toolId, name: block.toolName, input: {} };
 }
 
-function deltaOf(block: FakeBlock): unknown {
-  if ("text" in block) return { type: "text_delta", text: block.text };
-  return { type: "input_json_delta", partial_json: JSON.stringify(block.input) };
+function deltasOf(block: FakeBlock): unknown[] {
+  if ("searchId" in block) return [{ type: "input_json_delta", partial_json: '{"query":"q"}' }];
+  if ("searchResultFor" in block) return [];
+  if ("toolId" in block) return [{ type: "input_json_delta", partial_json: JSON.stringify(block.input) }];
+  const citations = (block.citeUrls ?? []).map((url) => ({
+    type: "citations_delta",
+    citation: { type: "web_search_result_location", url, title: `Title of ${url}`, cited_text: "", encrypted_index: "x" },
+  }));
+  return [{ type: "text_delta", text: block.text }, ...citations];
+}
+
+function countSearches(blocks: FakeBlock[]): number {
+  return blocks.filter((block) => "searchResultFor" in block && block.ok).length;
 }

@@ -8,6 +8,8 @@ export interface ChatMessage {
 export interface Usage {
   inputTokens: number;
   outputTokens: number;
+  /** Web searches billed on top of the tokens. */
+  webSearches: number;
 }
 
 /**
@@ -37,6 +39,8 @@ export type StreamEvent =
   | { type: "text"; delta: string }
   /** `id` is the same for the running event and its done/failed event. */
   | { type: "tool"; id: string; name: string; status: ToolStatus }
+  /** A web page the answer cites. Sent once per URL, always http(s). */
+  | { type: "source"; url: string; title: string }
   | {
       type: "done";
       /** Summed over every request the answer needed (one per tool round). */
@@ -48,12 +52,19 @@ export type StreamEvent =
     }
   | { type: "error"; message: string };
 
+export interface WebSearchOptions {
+  /** Most searches per answer. Each one is billed. */
+  maxUses: number;
+}
+
 export interface StreamChatInput {
   system?: string;
   messages: ChatMessage[];
   /** Per request, not per answer. */
   maxTokens?: number;
   tools?: LLMTool[];
+  /** Lets the model search the web with the vendor's own search. Off when omitted. */
+  webSearch?: WebSearchOptions;
   signal?: AbortSignal;
 }
 

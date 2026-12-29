@@ -1,20 +1,20 @@
 import type { Context, Handler } from "hono";
 import { streamSSE } from "hono/streaming";
 import type { LLMProvider, StreamChatInput } from "@stackverdict/llm";
-import { REMAINING_HEADER, USER_KEY_HEADER } from "./constants.js";
+import { MAX_WEB_SEARCHES_PER_ANSWER, REMAINING_HEADER, USER_KEY_HEADER } from "./constants.js";
 import { buildSystemPrompt } from "./prompts.js";
 import { ChatBody, UserApiKey } from "./schemas.js";
 import type { AppDeps } from "./types.js";
 
 /**
- * POST /chat — streams one answer over SSE (`text` | `tool` → `done` | `error`).
+ * POST /chat — streams one answer over SSE (`text` | `tool` | `source` → `done` | `error`).
  * With a visitor key: no limit. Without: one free answer is reserved first, or 429.
  */
 export function createChatHandler({ llm, createUserProvider, tools, limiter, getVisitorId }: AppDeps): Handler {
   return async (c): Promise<Response> => {
     const parsed = ChatBody.safeParse(await c.req.json().catch((): unknown => null));
     if (!parsed.success) return c.json({ error: "invalid_body", issues: parsed.error.issues }, 400);
-    const input: AnswerInput = { messages: parsed.data.messages, tools };
+    const input: AnswerInput = { messages: parsed.data.messages, tools, webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER } };
 
     const rawKey = c.req.header(USER_KEY_HEADER);
     if (rawKey !== undefined) {
@@ -33,7 +33,7 @@ export function createChatHandler({ llm, createUserProvider, tools, limiter, get
   };
 }
 
-type AnswerInput = Pick<StreamChatInput, "messages" | "tools">;
+type AnswerInput = Pick<StreamChatInput, "messages" | "tools" | "webSearch">;
 
 /** Pipes provider events to SSE. `onFailure` runs if the provider errors before any output. */
 function streamAnswer(

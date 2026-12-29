@@ -1,15 +1,22 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
 import { runTool, type ToolOutcome } from "./run-tool.js";
-import type { LLMProvider, LLMTool, StreamChatInput, StreamEvent, Usage } from "./types.js";
+import type { LLMProvider, LLMTool, StreamChatInput, StreamEvent, Usage, WebSearchOptions } from "./types.js";
 
 export interface AnthropicProviderOptions {
   apiKey: string;
   model: string;
 }
 
-type TextEvent = Extract<StreamEvent, { type: "text" }>;
 type ToolEvent = Extract<StreamEvent, { type: "tool" }>;
+
+/** What has been shown so far in one answer, across all of its requests. */
+interface AnswerState {
+  hasText: boolean;
+  /** A tool ran since the last text, so the next text starts a new paragraph. */
+  needsBreak: boolean;
+  citedUrls: Set<string>;
+}
 
 export class AnthropicProvider implements LLMProvider {
   readonly name = "anthropic";
@@ -36,14 +43,15 @@ export class AnthropicProvider implements LLMProvider {
     input: StreamChatInput,
   ): AsyncGenerator<StreamEvent, { usage: Usage; stopReason: string | null }> {
     const messages: Anthropic.MessageParam[] = [...input.messages];
-    const usage: Usage = { inputTokens: 0, outputTokens: 0 };
-    let separator = "";
+    const usage: Usage = { inputTokens: 0, outputTokens: 0, webSearches: 0 };
+    const state: AnswerState = { hasText: false, needsBreak: false, citedUrls: new Set() };
 
     for (let round = 0; ; round++) {
       const isLast = round === MAX_TOOL_ROUNDS;
-      const reply = yield* this.streamRound(input, messages, isLast, separator);
+      const reply = yield* this.streamRound(input, messages, isLast, state);
       usage.inputTokens += reply.usage.input_tokens;
       usage.outputTokens += reply.usage.output_tokens;
+      usage.webSearches += reply.usage.server_tool_use?.web_search_requests ?? 0;
 
       const { stop_reason: stopReason, content } = reply;
       // Any other stop (max_tokens, refusal, ...) can leave a half-written call: never run it.
@@ -53,35 +61,34 @@ export class AnthropicProvider implements LLMProvider {
       messages.push({ role: "assistant", content });
       if (stopReason === "tool_use") {
         messages.push({ role: "user", content: yield* runToolCalls(content, input) });
-        separator = content.some((block) => block.type === "text") ? "\n\n" : separator;
+        state.needsBreak = true;
       }
     }
   }
 
-  /** One request. Streams its text (after `separator`, if any) and returns the full message. */
+  /** One request. Streams its events and returns the full message. */
   private async *streamRound(
-    { system, maxTokens = DEFAULT_MAX_TOKENS, tools = [], signal }: StreamChatInput,
+    { system, maxTokens = DEFAULT_MAX_TOKENS, tools: ownTools = [], webSearch, signal }: StreamChatInput,
     messages: Anthropic.MessageParam[],
     isLast: boolean,
-    separator: string,
-  ): AsyncGenerator<TextEvent, Anthropic.Message> {
+    state: AnswerState,
+  ): AsyncGenerator<StreamEvent, Anthropic.Message> {
+    const tools = [...ownTools.map(toAnthropicTool), ...(webSearch ? [toSearchTool(webSearch)] : [])];
     const stream = this.client.messages.stream(
       {
         model: this.model,
         max_tokens: maxTokens,
         ...(system ? { system } : {}),
-        ...(tools.length ? { tools: tools.map(toAnthropicTool) } : {}),
+        ...(tools.length ? { tools } : {}),
         ...(tools.length && isLast ? { tool_choice: { type: "none" as const } } : {}),
         messages,
       },
       { signal },
     );
 
-    let prefix = separator;
     for await (const event of stream) {
-      if (event.type !== "content_block_delta" || event.delta.type !== "text_delta") continue;
-      yield { type: "text", delta: prefix + event.delta.text };
-      prefix = "";
+      if (event.type === "content_block_start") yield* searchEvents(event.content_block, state);
+      if (event.type === "content_block_delta") yield* deltaEvents(event.delta, state);
     }
     return stream.finalMessage();
   }
@@ -89,6 +96,38 @@ export class AnthropicProvider implements LLMProvider {
 
 function toAnthropicTool({ name, description, inputSchema }: LLMTool): Anthropic.Tool {
   return { name, description, input_schema: inputSchema };
+}
+
+/**
+ * Called directly, not through code execution: `max_uses` then also counts searches made
+ * before a paused turn was continued (ADR 0005).
+ */
+function toSearchTool({ maxUses }: WebSearchOptions): Anthropic.WebSearchTool20260318 {
+  return { type: "web_search_20260318", name: "web_search", max_uses: maxUses, allowed_callers: ["direct"] };
+}
+
+/** Anthropic runs the search itself; these events only show its progress. */
+function* searchEvents(block: Anthropic.ContentBlock, state: AnswerState): Generator<ToolEvent> {
+  if (block.type === "server_tool_use") yield { type: "tool", id: block.id, name: block.name, status: "running" };
+  if (block.type !== "web_search_tool_result") return;
+  state.needsBreak = true;
+  // A failed search is a normal reply whose content is an error object instead of a list.
+  const status = Array.isArray(block.content) ? "done" : "failed";
+  yield { type: "tool", id: block.tool_use_id, name: "web_search", status };
+}
+
+function* deltaEvents(delta: Anthropic.RawContentBlockDelta, state: AnswerState): Generator<StreamEvent> {
+  if (delta.type === "text_delta") {
+    const prefix = state.needsBreak && state.hasText ? "\n\n" : "";
+    Object.assign(state, { hasText: true, needsBreak: false });
+    yield { type: "text", delta: prefix + delta.text };
+  }
+  if (delta.type === "citations_delta" && delta.citation.type === "web_search_result_location") {
+    const { url, title } = delta.citation;
+    if (state.citedUrls.has(url) || !/^https?:\/\//i.test(url)) return;
+    state.citedUrls.add(url);
+    yield { type: "source", url, title: title || url };
+  }
 }
 
 /** Runs one round's calls in parallel. All results go back in a single user message. */
