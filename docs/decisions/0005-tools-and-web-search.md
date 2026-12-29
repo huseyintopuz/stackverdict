@@ -12,8 +12,8 @@ fresh data: web search, npm and GitHub.
 
 Search costs far more than the answer itself. A v0.1 answer costs ~$0.0014 on
 `claude-haiku-5-5`; one Anthropic web search costs $0.01 plus the tokens of its results.
-The Anthropic account has a $5/month spend limit (ADR 0003). The demo is a portfolio
-piece, so expected traffic is a few visitors who come from GitHub, but its URL is public
+The Anthropic account runs on a one-time $5 prepaid credit, not a monthly allowance
+(ADR 0003 called it a $5/month limit). The demo is a portfolio piece, so expected traffic is a few visitors who come from GitHub, but its URL is public
 and still needs a cap.
 
 Options for search (list prices, December 2026):
@@ -49,10 +49,10 @@ Options for search (list prices, December 2026):
 ## Consequences
 
 - Searches cost at most $0.02 per answer and $0.40 per day on the server key. If the daily
-  cap were hit every day, the $5 account limit would be used up in under two weeks and the
-  demo would stop until the next month; the bill stays within the account limit. If that
-  happens, lower the cap or move search to Tavily's free allowance.
-- A full eval run (20 questions) can cost up to $0.40 in searches, from the same $5.
+  cap were hit every day, the $5 credit would be used up in under two weeks and the demo
+  would stop until credit is added. With auto-reload off, that is also the most it can
+  cost. If that happens, lower the cap or move search to Tavily's free allowance.
+- A full eval run (20 questions) can cost up to $0.40 in searches, from the same credit.
 - Web search is tied to Anthropic. Another `LLMProvider` would need its own search, for
   example Tavily as a tool in `@stackverdict/tools`.
 - GitHub allows 60 unauthenticated requests per hour per IP, so production needs a
