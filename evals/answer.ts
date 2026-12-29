@@ -1,0 +1,53 @@
+import type { LLMProvider, StreamChatInput } from "@stackverdict/llm";
+import type { Tool } from "@stackverdict/tools";
+import { MAX_WEB_SEARCHES_PER_ANSWER } from "../apps/api/src/constants.js";
+import { buildSystemPrompt } from "../apps/api/src/prompts.js";
+import { extractUrls } from "./links.js";
+import { buildEvalPrompt } from "./prompts.js";
+import type { Answer, Question } from "./types.js";
+
+/** Eval answers are long; well above the provider default so none are cut off. */
+const EVAL_MAX_TOKENS = 8192;
+
+/** Asks one question. With `tools` it gets the same prompt, tools and search limit as the live API. */
+export async function answerQuestion(llm: LLMProvider, question: Question, tools?: Tool[]): Promise<Answer> {
+  const returned = new Set<string>();
+  const input: StreamChatInput = {
+    messages: [{ role: "user", content: buildEvalPrompt(question) }],
+    maxTokens: EVAL_MAX_TOKENS,
+    ...(tools && {
+      system: buildSystemPrompt(new Date()),
+      tools: tools.map((tool) => recordUrls(tool, returned)),
+      webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
+    }),
+  };
+  const answer: Omit<Answer, "returnedUrls"> = {
+    text: "",
+    usage: { inputTokens: 0, outputTokens: 0, webSearches: 0 },
+    latencyMs: 0,
+    stopReason: null,
+    toolCalls: [],
+  };
+
+  for await (const event of llm.streamChat(input)) {
+    if (event.type === "text") answer.text += event.delta;
+    if (event.type === "tool" && event.status !== "running") answer.toolCalls.push(`${event.name}:${event.status}`);
+    if (event.type === "source") returned.add(event.url);
+    if (event.type === "error") answer.error = event.message;
+    if (event.type === "done") {
+      Object.assign(answer, { usage: event.usage, latencyMs: event.latencyMs, stopReason: event.stopReason });
+    }
+  }
+  return { ...answer, returnedUrls: [...returned] };
+}
+
+function recordUrls(tool: Tool, returned: Set<string>): Tool {
+  return {
+    ...tool,
+    run: async (input, signal) => {
+      const output = await tool.run(input, signal);
+      for (const url of extractUrls(output)) returned.add(url);
+      return output;
+    },
+  };
+}

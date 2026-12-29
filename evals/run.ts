@@ -1,65 +1,57 @@
 /**
- * Eval runner — v0.
- * Week 1: asks every question, records answer + tokens + latency, and does a naive
- * red-flag check. Week 6 replaces the naive check with an LLM judge + citation checks.
+ * Eval runner. Asks every question, then checks what can be checked without a judge:
+ * links that open, links that really came from a tool, and fresh facts with a known answer.
+ * Week 6 adds an LLM judge for coverage and red flags.
  *
- * Usage: pnpm eval [--limit 5] [--ids mob-03,pay-01] [--variant baseline]
+ * Usage: pnpm eval [--limit 5] [--ids mob-03,pay-01] [--dataset v0|fresh] [--tools] [--variant name]
+ * `LLM_PROVIDER=mock pnpm eval ...` tests the runner without API spend.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createProviderFromEnv } from "@stackverdict/llm";
+import { createTools } from "@stackverdict/tools";
 import { parse } from "yaml";
 import { z } from "zod";
-import { createProviderFromEnv } from "@stackverdict/llm";
-import { buildEvalPrompt } from "./prompts.js";
+import { answerQuestion } from "./answer.js";
+import { parseEvalArgs } from "./args.js";
+import { matchesExpected, resolveExpected } from "./expected.js";
+import { checkLinks } from "./links.js";
+import { formatLinks, formatUsage, summarizeLinks } from "./summary.js";
 import { Question } from "./types.js";
 
-/** Eval answers are long; well above the provider default so none are cut off. */
-const EVAL_MAX_TOKENS = 8192;
+const { limit, ids, datasetPath, useTools, variant } = parseEvalArgs(process.argv.slice(2));
+const dataset = z.array(Question).parse(parse(await readFile(new URL(datasetPath, import.meta.url), "utf8")));
+const missing = ids?.filter((id) => !dataset.some((q) => q.id === id)) ?? [];
+if (missing.length) throw new Error(`Unknown question id(s): ${missing.join(", ")}`);
 
-const args = process.argv.slice(2);
-const flag = (name: string) => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 ? args[i + 1] : undefined;
-};
-const limit = Number(flag("limit") ?? Infinity);
-const variant = flag("variant") ?? "baseline";
-const ids = flag("ids")?.split(",").map((s) => s.trim()).filter(Boolean);
-
-const dataset = z.array(Question).parse(parse(await readFile(new URL("./dataset.v0.yaml", import.meta.url), "utf8")));
 const llm = createProviderFromEnv();
+const tools = createTools({ githubToken: process.env.GITHUB_TOKEN });
 const runId = `${new Date().toISOString().replace(/[:.]/g, "-")}_${variant}`;
 
 const results = [];
-const selected = ids ? dataset.filter((q) => ids.includes(q.id)) : dataset;
-if (ids) {
-  const missing = ids.filter((id) => !dataset.some((q) => q.id === id));
-  if (missing.length) throw new Error(`Unknown question id(s): ${missing.join(", ")}`);
-}
+for (const q of dataset.filter(({ id }) => !ids || ids.includes(id)).slice(0, limit)) {
+  const { text, ...answer } = await answerQuestion(llm, q, useTools ? tools : undefined);
+  const links = await checkLinks(text, useTools ? answer.returnedUrls : undefined);
+  const accepted = q.expected ? await resolveExpected(q.expected, tools) : null;
+  const correct = accepted && matchesExpected(text, accepted);
+  const truncated = answer.stopReason === "max_tokens";
+  results.push({ id: q.id, category: q.category, variant, answer: text, ...answer, truncated, links, accepted, correct });
 
-for (const q of selected.slice(0, limit)) {
-  let answer = "";
-  let usage = { inputTokens: 0, outputTokens: 0, webSearches: 0 };
-  let latencyMs = 0;
-  let stopReason: string | null = null;
-  let error: string | undefined;
-
-  for await (const ev of llm.streamChat({ messages: [{ role: "user", content: buildEvalPrompt(q) }], maxTokens: EVAL_MAX_TOKENS })) {
-    if (ev.type === "text") answer += ev.delta;
-    if (ev.type === "done") ({ usage, latencyMs, stopReason } = ev);
-    if (ev.type === "error") error = ev.message;
-  }
-
-  const truncated = stopReason === "max_tokens";
-  results.push({ id: q.id, category: q.category, variant, answer, usage, latencyMs, stopReason, truncated, error });
-  console.log(`${q.id.padEnd(10)} ${error ? "ERROR " + error : `${usage.outputTokens} tok  ${(latencyMs / 1000).toFixed(1)}s${truncated ? "  ⚠ TRUNCATED" : ""}`}`);
+  const notes = [
+    answer.error ? `ERROR ${answer.error}` : formatUsage(answer.usage),
+    `${(answer.latencyMs / 1000).toFixed(1)}s`,
+    formatLinks(summarizeLinks(links)),
+    ...(correct === null ? [] : [correct ? "CORRECT" : `WRONG (expected ${accepted?.join(" / ")})`]),
+    ...(truncated ? ["⚠ TRUNCATED"] : []),
+  ];
+  console.log(`${q.id.padEnd(10)} ${notes.join(" · ")}`);
 }
 
 await mkdir(new URL("./results/", import.meta.url), { recursive: true });
 const out = new URL(`./results/${runId}.json`, import.meta.url);
 await writeFile(out, JSON.stringify({ runId, variant, results }, null, 2));
 
-const tokens = results.reduce((s, r) => s + r.usage.inputTokens + r.usage.outputTokens, 0);
-const avgLatency = results.reduce((s, r) => s + r.latencyMs, 0) / Math.max(results.length, 1);
-const truncatedCount = results.filter((r) => r.truncated).length;
-console.log(`\n${results.length} questions · ${tokens} tokens · avg ${(avgLatency / 1000).toFixed(1)}s → ${out.pathname}`);
-if (truncatedCount) console.log(`⚠ ${truncatedCount} answer(s) hit max_tokens — scores for these are not valid.`);
-console.log("Grading (coverage, red flags, citations) arrives in week 6.");
+const facts = results.filter((r) => r.correct !== null);
+const searches = results.reduce((sum, r) => sum + r.usage.webSearches, 0);
+console.log(`\n${results.length} questions · ${searches} web searches → ${out.pathname}`);
+console.log(formatLinks(summarizeLinks(results.flatMap((r) => r.links))));
+if (facts.length) console.log(`Fresh facts: ${facts.filter((r) => r.correct).length} / ${facts.length} correct`);

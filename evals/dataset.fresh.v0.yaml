@@ -1,0 +1,39 @@
+# StackVerdict — Fresh Facts v0
+# Short questions with one exact, time-sensitive answer. The raw model cannot know most of
+# these, so they show what tools add (README, "What the baseline showed").
+#
+# expected
+#   npm / github   the true value is read from npm or GitHub when the eval runs
+#   any_of         accepted spellings of a fixed fact, checked by hand at the URL in the comment
+
+- id: fresh-01
+  category: version
+  question: "What is the latest stable version of the npm package zustand?"
+  expected: { npm: zustand }
+  verified: true
+
+- id: fresh-02
+  category: version
+  question: "What is the latest stable version of the npm package hono, and is it deprecated?"
+  expected: { npm: hono }
+  verified: true
+
+- id: fresh-03
+  category: release
+  question: "What is the latest release of the GitHub repository tailwindlabs/tailwindcss?"
+  expected: { github: tailwindlabs/tailwindcss }
+  verified: true
+
+# https://www.postgresql.org/support/versioning/ (checked 2026-12-29)
+- id: fresh-04
+  category: end-of-life
+  question: "On what exact date did or does PostgreSQL 14 reach end of life?"
+  expected: { any_of: ["November 12, 2026", "12 November 2026", "2026-11-12"] }
+  verified: true
+
+# https://github.com/nodejs/Release/blob/main/schedule.json (checked 2026-12-29)
+- id: fresh-05
+  category: end-of-life
+  question: "On what exact date does Node.js 24 reach end of life?"
+  expected: { any_of: ["April 30, 2028", "30 April 2028", "2028-04-30"] }
+  verified: true

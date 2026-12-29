@@ -82,6 +82,9 @@ importers:
       '@stackverdict/llm':
         specifier: workspace:*
         version: link:../packages/llm
+      '@stackverdict/tools':
+        specifier: workspace:*
+        version: link:../packages/tools
       yaml:
         specifier: ^2.9.1
         version: 2.9.1

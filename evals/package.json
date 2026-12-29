@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "run:eval": "tsx --env-file-if-exists=../.env run.ts",
+    "check:links": "tsx check-links.ts",
+    "test": "node --import tsx --test \"test/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "echo 'nothing to build'"
   },
   "dependencies": {
     "@stackverdict/llm": "workspace:*",
+    "@stackverdict/tools": "workspace:*",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
