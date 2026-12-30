@@ -1,17 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { after, before, test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { PGlite } from "@electric-sql/pglite";
-import { vector } from "@electric-sql/pglite-pgvector";
+import { after, test } from "node:test";
 import { cosineDistance, eq, sql } from "drizzle-orm";
-import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
 import { chunks, documents, EMBEDDING_DIMENSIONS } from "../src/schema.js";
+import { createTestDb } from "./test-db.js";
 
-/** Embedded Postgres with pgvector: no Docker, so this also runs in CI. */
-const client = new PGlite({ extensions: { vector } });
-const db: PgliteDatabase = drizzle(client);
+const { client, db } = await createTestDb();
 const expiresAt = new Date(Date.now() + 60_000);
 
 /** A unit vector `angle` radians away from `embed(0)`. */
@@ -27,10 +20,6 @@ async function addDocument(ownerHash: string, angles: number[]): Promise<string>
   return doc.id;
 }
 
-before(async () => {
-  await client.exec(await readFile(new URL("../../../docker/init.sql", import.meta.url), "utf8"));
-  await migrate(db, { migrationsFolder: fileURLToPath(new URL("../drizzle", import.meta.url)) });
-});
 after(() => client.close());
 
 test("a vector of another size is refused", async () => {

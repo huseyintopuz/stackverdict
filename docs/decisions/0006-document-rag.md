@@ -27,8 +27,13 @@ has to fit a free plan without a card.
 - **Only text and page numbers are stored**, not the original file.
 - **Vector search uses `hnsw.iterative_scan`.** A plain HNSW scan picks the nearest chunks of
   all visitors first and filters by owner afterwards, so it can miss the visitor's own.
-- **Limits:** 4 MB and about 15 pages per file, and a cap on uploads per visitor. Without a
-  card Voyage allows 3 requests and 10,000 tokens per minute, and Vercel accepts 4.5 MB.
+- **Limits:** 4 MB, 15 pages and 20,000 characters per file; 10 uploads per visitor per
+  24 hours and 50 per UTC day in total. Without a card Voyage allows 3 requests and 10,000
+  tokens per minute, and Vercel accepts 4.5 MB.
+- **A new package, `@stackverdict/documents`,** reads files (`unpdf`, no AI involved), splits
+  them into chunks and calls Voyage over HTTP. It does not import other packages; the API
+  passes it the vector size and saves the result through `@stackverdict/db`.
+- **Expired rows are deleted on the next upload**, so no scheduled job is needed.
 - Scanned PDFs (images without text) are refused with a clear message. No OCR in v0.3.
 
 ## Consequences
@@ -41,4 +46,6 @@ has to fit a free plan without a card.
 - Clearing the browser's storage loses access to the documents; they expire on their own.
 - Uploaded text is untrusted input to the model, like web pages (ADR 0005). The tools stay
   read-only, so instructions hidden in a document cannot change anything through them.
+- After the last upload, expired text stays in the database, unreadable through the API,
+  until someone uploads again.
 - Neon starts without the `vector` extension; it has to be enabled before the first migration.

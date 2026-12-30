@@ -15,6 +15,11 @@ export type ChatBody = z.infer<typeof ChatBody>;
 /** A visitor's own provider key: shape check only, the provider validates it. */
 export const UserApiKey = z.string().trim().min(20).max(300);
 
+/** Random secret made by the browser: long enough that it cannot be guessed. */
+export const DocumentKey = z.string().regex(/^[A-Za-z0-9_-]{32,128}$/);
+
+export const DocumentId = z.uuid();
+
 /** Env read by the composition root (index.ts). Defaults live here only. */
 export const ApiEnv = z.object({
   API_PORT: z.coerce.number().int().positive().default(8787),
@@ -23,6 +28,10 @@ export const ApiEnv = z.object({
   TRUST_PROXY: z.stringbool().default(false),
   /** Read-only GitHub token for the github_repo tool; without it GitHub allows 60 requests/hour. */
   GITHUB_TOKEN: z.string().trim().optional(),
+  /** Postgres for uploaded documents; uploads are off without it. */
+  DATABASE_URL: z.string().optional(),
+  /** Voyage key for embeddings. Without it: mock vectors locally, uploads off on Vercel. */
+  VOYAGE_API_KEY: z.string().trim().optional(),
   /** Set by Vercel on its builds and functions. */
   VERCEL: z.string().optional(),
   /** Upstash Redis for the shared free-answer counter (Vercel Marketplace may name them KV_REST_API_*). */

@@ -11,3 +11,16 @@ export const MAX_WEB_SEARCHES_PER_ANSWER = 2;
 export const USER_KEY_HEADER = "X-User-Api-Key";
 /** Response header telling the UI how many free answers the visitor has left. */
 export const REMAINING_HEADER = "X-Free-Answers-Remaining";
+
+/** Vercel accepts request bodies up to 4.5 MB (ADR 0006). */
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+/** The multipart wrapper around the file: boundaries, field and file name. */
+export const UPLOAD_OVERHEAD_BYTES = 16 * 1024;
+export const UPLOADS_PER_VISITOR = 10;
+/** Across all visitors per UTC day; keeps Voyage and Neon inside their free plans. */
+export const UPLOADS_PER_DAY = 50;
+export const DOCUMENT_LIFETIME_MS = 24 * 60 * 60 * 1000;
+export const MAX_TITLE_CHARS = 200;
+
+/** Request header with the random secret a browser keeps for its own documents. */
+export const DOCUMENT_KEY_HEADER = "X-Document-Key";

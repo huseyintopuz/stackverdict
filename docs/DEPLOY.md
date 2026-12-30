@@ -1,7 +1,7 @@
 # Deploy
 
 Both apps run on **Vercel** as two projects from this one repo; the free-answer
-counters live in **Upstash Redis** (ADR 0004). No database is needed until v0.3.
+counters live in **Upstash Redis** (ADR 0004). Uploaded documents live in **Neon** (ADR 0006); without it only uploads are off.
 Order matters: the API URL goes into the web project, and the web URL goes back into
 the API's CORS setting.
 
@@ -10,7 +10,8 @@ the API's CORS setting.
 1. Sign in to [Vercel](https://vercel.com) with GitHub → **Add New → Project** → this repo.
 2. Name it e.g. `stackverdict-api` and set **Root Directory** to `apps/api`.
    `apps/api/vercel.json` pins the **Hono** framework (entry `src/index.ts`) and builds the
-   workspace packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`, `@stackverdict/tools`) first.
+   workspace packages the API needs (`@stackverdict/llm`, `@stackverdict/limits`, `@stackverdict/tools`,
+   `@stackverdict/db`, `@stackverdict/documents`) first.
    If a build fails with `No Output Directory named "public"`, the project is on the
    "Other" preset: make sure that file is on `main` and redeploy.
 3. Add the environment variables:
@@ -21,6 +22,8 @@ the API's CORS setting.
    | `LLM_MODEL` | `claude-haiku-5-5` |
    | `WEB_ORIGIN` | a placeholder for now, e.g. `https://example.com` (set in step 4) |
    | `GITHUB_TOKEN` | fine-grained token, *Public repositories* only, no extra permissions |
+   | `DATABASE_URL` | Neon connection string, **pooled** (host contains `-pooler`) |
+   | `VOYAGE_API_KEY` | model API key from MongoDB Atlas → AI Model APIs |
 
 4. **Add Redis:** in the project → **Storage** (or the Vercel Marketplace) → **Upstash →
    Redis**, create a free database and connect it to this project. Vercel adds the
@@ -47,6 +50,15 @@ the API's CORS setting.
    production URL exactly (with `https://`, no trailing slash), then redeploy the API.
 2. Open the web URL and ask a question. After the first answer the bottom bar should show
    "4 free answers left."
+
+## Database (Neon)
+
+1. Create a project in **AWS US East 1**, next to the API's Vercel region.
+2. Put the **direct** (not pooled) connection string in `.env.neon.local` as `DATABASE_URL`.
+   The file is git-ignored; keep `.env` on the local database.
+3. Once, before the first migration, run `CREATE EXTENSION vector;` in Neon's SQL editor.
+4. Apply migrations now and after every schema change, before deploying the code that needs them:
+   `DATABASE_URL=$(sed -n 's/^DATABASE_URL=//p' .env.neon.local) pnpm db:migrate`
 
 ## Things to know
 

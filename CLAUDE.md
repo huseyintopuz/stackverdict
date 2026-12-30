@@ -31,6 +31,7 @@ packages/
   db/                 # Drizzle schema, migrations (drizzle/), createDb()
   limits/             # UsageLimiter: Redis (prod) + in-memory (local dev)
   tools/              # Read-only lookups for the model: npm, GitHub (ADR 0005)
+  documents/          # Uploaded files: text, chunks, embeddings (ADR 0006)
 evals/                # dataset.v0.yaml + run.ts; results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
@@ -56,7 +57,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - `packages/*` never import from `apps/*`. Packages do not import each other unless an ADR says so.
 - Routes in `app.ts` validate input, call injected deps and stream results — no vendor SDK calls, no SQL.
 - `createApp({ ... })` receives everything it needs as dependencies. Only `compose.ts` reads `process.env` for the API.
-- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`; `@upstash/redis` only in `packages/limits/src/redis-limiter.ts`.
+- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`; `@upstash/redis` only in `packages/limits/src/redis-limiter.ts`; `unpdf` and the Voyage API only in `packages/documents`.
 
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
@@ -72,6 +73,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - Responses return raw objects — no mapper/converter layers between the provider/DB result and the response.
 - **Spend guard (ADR 0003, 0004, 0005):** answers on the server's key go through `UsageLimiter` (per-visitor and per-day limits in `apps/api/src/constants.ts`; Redis in production, required on Vercel). Never add a route that calls the provider on the server key without it.
 - **Visitor keys (`X-User-Api-Key`):** used for that request only — never log, store or echo them. Requests with a visitor key skip the free limit.
+- **Uploads (`X-Document-Key`, ADR 0006):** the browser's secret is hashed on arrival and never logged or stored. Uploads have their own `UsageLimiter`. Never log document text; database errors contain it.
 - Test UI and limits with `LLM_PROVIDER=mock`, not the real API.
 
 ### Web Rules
@@ -193,7 +195,8 @@ pnpm eval --limit 3             # baseline eval run
 | `LLM_PROVIDER` | `packages/llm` (`anthropic` default, `mock` = no API spend) | No |
 | `ANTHROPIC_API_KEY` | `packages/llm` | Yes (unless `LLM_PROVIDER=mock`) |
 | `LLM_MODEL` | `packages/llm` (default `claude-sonnet-5-5`) | No |
-| `DATABASE_URL` | `packages/db`, drizzle-kit | For DB work |
+| `DATABASE_URL` | `apps/api` → `packages/db`, drizzle-kit | For uploads (off without it) |
+| `VOYAGE_API_KEY` | `apps/api` → `packages/documents` (mock vectors locally without it) | For uploads on Vercel |
 | `API_PORT` / `WEB_ORIGIN` | `apps/api` | No (8787 / localhost:3000) |
 | `TRUST_PROXY` | `apps/api` (plain Node only) — read client IP from `X-Forwarded-For` | No (false) |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | `apps/api` → `packages/limits` (also accepts `KV_REST_API_*`) | On Vercel |

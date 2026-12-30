@@ -1,6 +1,16 @@
 import type { Context, Hono } from "hono";
+import type { DocumentStore } from "@stackverdict/db";
+import type { Embedder } from "@stackverdict/documents";
 import type { LLMProvider, LLMTool } from "@stackverdict/llm";
 import type { UsageLimiter } from "@stackverdict/limits";
+
+/** What document uploads need; built in compose.ts. */
+export interface DocumentDeps {
+  store: DocumentStore;
+  embedder: Embedder;
+  /** Uploads have their own limit, apart from free answers. */
+  limiter: UsageLimiter;
+}
 
 /** Everything createApp needs; built in compose.ts. */
 export interface AppDeps {
@@ -14,6 +24,8 @@ export interface AppDeps {
   /** Stable id for the caller (client IP), used for the free-answer limit. */
   getVisitorId: (c: Context) => string;
   webOrigin: string;
+  /** Undefined turns document uploads off (no database or embedding key). */
+  documents: DocumentDeps | undefined;
 }
 
 export interface ComposedApp {

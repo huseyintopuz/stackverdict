@@ -22,7 +22,7 @@ async function ask(replies: FakeReply[], answerTimeoutMs: number, input: Partial
 const stuck: FakeReply = { stopReason: "end_turn", blocks: [{ text: "Half an ans" }], hangs: true };
 
 test("an answer that never finishes is stopped, keeping the text so far", { timeout: 5_000 }, async () => {
-  const events = await ask([stuck], 200);
+  const events = await ask([stuck], 1_500);
   assert.deepEqual(events.map((e) => e.type), ["text", "error"]);
   const last = events.at(-1);
   assert.match(last?.type === "error" ? last.message : "", /took too long/);
