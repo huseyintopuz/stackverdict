@@ -13,7 +13,8 @@ export function toErrorResponse(err: Error, c: Context): Response {
   return c.json({ error: "internal_error", message: "Something went wrong. Please try again." }, 500);
 }
 
-function errorCode({ message, cause }: Error): string {
+/** `cause` is spelled out because Vercel type-checks this file with an older `Error` type. */
+function errorCode({ message, cause }: { message: string; cause?: unknown }): string {
   if (typeof cause === "object" && cause !== null && "code" in cause) return String(cause.code);
   return cause === undefined ? message : "";
 }
