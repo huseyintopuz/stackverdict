@@ -11,8 +11,15 @@ interface UsageNoticeProps {
 }
 
 export function UsageNotice({ usage, hasKey, onSaveKey, onClearKey }: UsageNoticeProps) {
-  const [formOpen, setFormOpen] = useState(false);
+  /** Null until the visitor opens or closes the form; it then opens by itself at the limit. */
+  const [formChoice, setFormChoice] = useState<boolean | null>(null);
   const { remaining, limitReached } = usage;
+  const isFormOpen = formChoice ?? limitReached;
+
+  function handleSave(key: string) {
+    setFormChoice(null);
+    onSaveKey(key);
+  }
 
   if (hasKey) {
     return (
@@ -25,8 +32,11 @@ export function UsageNotice({ usage, hasKey, onSaveKey, onClearKey }: UsageNotic
   const status = limitReached ? "No free answers left." : formatRemaining(remaining);
   return (
     <div className="mb-2 text-xs text-muted">
-      {status} <LinkButton onClick={() => setFormOpen(true)}>Use your own API key</LinkButton>
-      {(formOpen || limitReached) && <ApiKeyForm onSave={onSaveKey} />}
+      {status}{" "}
+      <LinkButton onClick={() => setFormChoice(!isFormOpen)} isExpanded={isFormOpen}>
+        {isFormOpen ? "Close" : "Use your own API key"}
+      </LinkButton>
+      {isFormOpen && <ApiKeyForm onSave={handleSave} onClose={() => setFormChoice(false)} />}
     </div>
   );
 }

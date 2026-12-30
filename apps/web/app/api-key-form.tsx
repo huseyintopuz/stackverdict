@@ -1,12 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { ChatButton } from "./chat-button";
 import { API_KEY_HELP, API_KEY_PLACEHOLDER } from "./constants";
 
 interface ApiKeyFormProps {
   onSave: (key: string) => void;
+  onClose: () => void;
 }
 
-export function ApiKeyForm({ onSave }: ApiKeyFormProps) {
+export function ApiKeyForm({ onSave, onClose }: ApiKeyFormProps) {
   const [draft, setDraft] = useState("");
 
   function handleSubmit(e: FormEvent) {
@@ -14,8 +15,12 @@ export function ApiKeyForm({ onSave }: ApiKeyFormProps) {
     if (draft.trim()) onSave(draft);
   }
 
+  function handleKeyDown(e: KeyboardEvent) {
+    if (e.key === "Escape") onClose();
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-2">
+    <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className="mt-2 flex flex-col gap-2">
       <div className="flex gap-2">
         <input
           type="password"
