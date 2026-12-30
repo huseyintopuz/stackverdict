@@ -9,3 +9,6 @@ export const MAX_TOOL_ROUNDS = 4;
 
 /** A tool that takes longer is reported to the model as failed. */
 export const TOOL_TIMEOUT_MS = 10_000;
+
+/** A whole answer, all rounds and tools included, that takes longer is stopped with an error. */
+export const ANSWER_TIMEOUT_MS = 120_000;

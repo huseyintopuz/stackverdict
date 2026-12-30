@@ -1,4 +1,5 @@
 import { TOOL_TIMEOUT_MS } from "./constants.js";
+import { withTimeout } from "./signals.js";
 import type { LLMTool } from "./types.js";
 
 export interface ToolOutcome {
@@ -14,8 +15,7 @@ export async function runTool(
   timeoutMs: number = TOOL_TIMEOUT_MS,
 ): Promise<ToolOutcome> {
   if (!tool) return { content: "Unknown tool", failed: true };
-  const timeout = AbortSignal.timeout(timeoutMs);
-  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  const combined = withTimeout(signal, AbortSignal.timeout(timeoutMs));
   try {
     // The race also covers tools that ignore the signal.
     const content = await Promise.race([tool.run(input, combined), rejectOnAbort(combined)]);

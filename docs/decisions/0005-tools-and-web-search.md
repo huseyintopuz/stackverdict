@@ -33,7 +33,7 @@ Options for search (list prices, December 2026):
   bring one.
 - **At most 2 searches per answer** (`max_uses`), called directly by the model
   (`allowed_callers: ["direct"]`, no dynamic filtering) so the search cap also holds when
-  a paused turn is continued.
+  a paused turn is continued or one of our own tools ran in between.
 - **npm and GitHub are our own tools** in a new package, `@stackverdict/tools`. It does not
   import other packages; the API's composition root passes the tools to the provider.
   Tool inputs and external responses are parsed with Zod.

@@ -4,6 +4,8 @@ import type { AddressInfo } from "node:net";
 export interface FakeReply {
   stopReason: string;
   blocks: FakeBlock[];
+  /** Sends the first events, then never finishes. */
+  hangs?: boolean;
 }
 
 export type FakeBlock =
@@ -30,15 +32,23 @@ export async function startFakeAnthropic(replies: FakeReply[]): Promise<FakeAnth
       const reply = replies[Math.min(requests.length, replies.length - 1)];
       requests.push(JSON.parse(body) as Record<string, unknown>);
       res.writeHead(200, { "content-type": "text/event-stream" });
-      for (const event of reply ? toEvents(reply) : []) {
+      const events = reply ? toEvents(reply) : [];
+      for (const event of reply?.hangs ? events.slice(0, -2) : events) {
         res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
       }
-      res.end();
+      if (!reply?.hangs) res.end();
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}`, requests, close: () => void server.close() };
+  return {
+    url: `http://127.0.0.1:${port}`,
+    requests,
+    close: () => {
+      server.close();
+      server.closeAllConnections();
+    },
+  };
 }
 
 /** Every reply reports 10 input and 5 output tokens. */

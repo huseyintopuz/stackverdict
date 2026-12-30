@@ -1,11 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
+import { ANSWER_TIMEOUT_MS, DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
 import { runTool, type ToolOutcome } from "./run-tool.js";
+import { withTimeout } from "./signals.js";
 import type { LLMProvider, LLMTool, StreamChatInput, StreamEvent, Usage, WebSearchOptions } from "./types.js";
 
 export interface AnthropicProviderOptions {
   apiKey: string;
   model: string;
+  answerTimeoutMs?: number;
 }
 
 type ToolEvent = Extract<StreamEvent, { type: "tool" }>;
@@ -24,18 +26,25 @@ export class AnthropicProvider implements LLMProvider {
   readonly name = "anthropic";
   private readonly client: Anthropic;
   private readonly model: string;
+  private readonly answerTimeoutMs: number;
 
-  constructor(opts: AnthropicProviderOptions) {
-    this.client = new Anthropic({ apiKey: opts.apiKey });
-    this.model = opts.model;
+  constructor({ apiKey, model, answerTimeoutMs = ANSWER_TIMEOUT_MS }: AnthropicProviderOptions) {
+    this.client = new Anthropic({ apiKey });
+    this.model = model;
+    this.answerTimeoutMs = answerTimeoutMs;
   }
 
   async *streamChat(input: StreamChatInput): AsyncIterable<StreamEvent> {
     const started = Date.now();
+    const timeout = AbortSignal.timeout(this.answerTimeoutMs);
     try {
-      const { usage, stopReason } = yield* this.runRounds(input);
+      const { usage, stopReason } = yield* this.runRounds({ ...input, signal: withTimeout(input.signal, timeout) });
       yield { type: "done", model: this.model, latencyMs: Date.now() - started, stopReason, usage };
     } catch (err) {
+      if (timeout.aborted && !input.signal?.aborted) {
+        yield { type: "error", message: "The answer took too long and was stopped. Please try again." };
+        return;
+      }
       yield { type: "error", message: err instanceof Error ? err.message : String(err) };
     }
   }
@@ -104,8 +113,8 @@ function toAnthropicTool({ name, description, inputSchema }: LLMTool): Anthropic
 }
 
 /**
- * Called directly, not through code execution: `max_uses` then also counts searches made
- * before a paused turn was continued (ADR 0005).
+ * `max_uses` covers the whole answer, not each request: the API also counts searches from
+ * before a paused turn or a tool result, but only for direct calls (ADR 0005).
  */
 function toSearchTool({ maxUses }: WebSearchOptions): Anthropic.WebSearchTool20260318 {
   return { type: "web_search_20260318", name: "web_search", max_uses: maxUses, allowed_callers: ["direct"] };
