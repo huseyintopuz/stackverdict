@@ -19,7 +19,7 @@ export async function answerQuestion(llm: LLMProvider, question: Question, tools
     messages: [{ role: "user", content: buildEvalPrompt(question) }],
     maxTokens: EVAL_MAX_TOKENS,
     ...(tools && {
-      system: buildSystemPrompt(new Date(), Boolean(documentTool)),
+      system: buildSystemPrompt(new Date(), { hasDocuments: Boolean(documentTool) }),
       tools: [...tools.map((tool) => recordUrls(tool, returned)), ...(documentTool ? [documentTool] : [])],
       webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
     }),

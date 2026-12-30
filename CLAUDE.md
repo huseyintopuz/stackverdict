@@ -62,6 +62,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
 - `StreamEvent` (`text` | `tool` | `source` | `passage` → `done` | `error`) is the contract between provider, API and UI. Changing it means updating `packages/llm/src/types.ts`, the SSE route and `apps/web` in the same change.
+- The chat stream carries one more event, `fact` (`FactEvent` in `apps/api/src/types.ts`), added by the route when the model remembers something (ADR 0007).
 - Providers **never throw** during streaming — they yield `{ type: "error", message }`. Always pass `signal` through so the UI's stop button aborts the upstream request.
 - Model ids come from env (`LLM_MODEL`), never hardcoded in routes. Default lives in one place (`createProviderFromEnv`).
 - **No agent framework before week 5** (ADR 0001). Weeks 1–4 use the raw SDK.
@@ -74,6 +75,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - **Spend guard (ADR 0003, 0004, 0005):** answers on the server's key go through `UsageLimiter` (per-visitor and per-day limits in `apps/api/src/constants.ts`; Redis in production, required on Vercel). Never add a route that calls the provider on the server key without it.
 - **Visitor keys (`X-User-Api-Key`):** used for that request only — never log, store or echo them. Requests with a visitor key skip the free limit.
 - **Uploads (`X-Document-Key`, ADR 0006):** the browser's secret is hashed on arrival and never logged or stored. Uploads have their own `UsageLimiter`. Never log document text; database errors contain it.
+- **Project memory (`facts`, ADR 0007):** the browser stores the facts and sends them with each question; the server never stores or logs them. Only the user's own words may be saved — keep the quote check in `memory-tool.ts`.
 - Test UI and limits with `LLM_PROVIDER=mock`, not the real API.
 
 ### Web Rules

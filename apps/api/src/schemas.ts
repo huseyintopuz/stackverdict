@@ -1,13 +1,20 @@
 import { z } from "zod";
+import { MAX_FACT_CHARS, MAX_FACTS } from "./constants.js";
 
 export const MAX_MESSAGE_CHARS = 20_000;
 export const MAX_MESSAGES = 50;
+
+/** Something the visitor said about their project. The browser stores it and sends it along. */
+export const ProjectFact = z.object({ id: z.uuid(), text: z.string().trim().min(1).max(MAX_FACT_CHARS) });
+export type ProjectFact = z.infer<typeof ProjectFact>;
 
 export const ChatBody = z.object({
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(MAX_MESSAGE_CHARS) }))
     .min(1)
     .max(MAX_MESSAGES),
+  /** Missing means the client cannot remember facts, so the model is not offered the tool. */
+  facts: z.array(ProjectFact).max(MAX_FACTS).optional(),
 });
 
 export type ChatBody = z.infer<typeof ChatBody>;

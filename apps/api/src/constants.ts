@@ -33,3 +33,10 @@ export const PASSAGES_PER_QUERY = 4;
 export const MAX_PASSAGES = 8;
 /** With Voyage's limit used up, a visitor's whole text is sent if it is this small: about one full document. */
 export const MAX_FALLBACK_PASSAGES = 24;
+
+export const MEMORY_TOOL_NAME = "remember_project";
+/** Facts about the visitor's project, sent with every question (ADR 0007). */
+export const MAX_FACTS = 20;
+export const MAX_FACT_CHARS = 200;
+/** Shorter quotes, like "ok", say nothing on their own. */
+export const MIN_FACT_CHARS = 3;

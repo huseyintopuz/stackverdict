@@ -4,6 +4,17 @@ import type { Embedder } from "@stackverdict/documents";
 import type { LLMProvider, LLMTool } from "@stackverdict/llm";
 import type { UsageLimiter } from "@stackverdict/limits";
 
+/**
+ * Sent on the chat stream next to the provider's events: the browser should store this fact.
+ * `replacesId` is the stored fact it makes outdated.
+ */
+export interface FactEvent {
+  type: "fact";
+  id: string;
+  text: string;
+  replacesId: string | null;
+}
+
 /** What document uploads need; built in compose.ts. */
 export interface DocumentDeps {
   store: DocumentStore;
