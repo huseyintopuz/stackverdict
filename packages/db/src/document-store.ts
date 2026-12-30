@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, lte } from "drizzle-orm";
+import { and, asc, cosineDistance, desc, eq, gt, lte, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as schema from "./schema.js";
 
@@ -21,14 +21,28 @@ export interface DocumentSummary {
   expiresAt: Date;
 }
 
+/** A chunk that matches a search. */
+export interface DocumentHit {
+  chunkId: string;
+  title: string;
+  page: number | null;
+  content: string;
+}
+
 /** Every method except `deleteExpired` works on one owner's unexpired documents (ADR 0006). */
 export interface DocumentStore {
   save(document: NewDocument): Promise<DocumentSummary>;
   list(ownerHash: string): Promise<DocumentSummary[]>;
+  /** The closest chunks for each query vector, best first; a chunk can match several queries. */
+  search(ownerHash: string, queries: number[][], limitPerQuery: number): Promise<DocumentHit[][]>;
+  /** The first chunks in reading order, newest document first. */
+  listChunks(ownerHash: string, limit: number): Promise<DocumentHit[]>;
   /** False when this owner has no such document. */
   remove(ownerHash: string, id: string): Promise<boolean>;
   deleteExpired(): Promise<void>;
 }
+
+const hit = { chunkId: chunks.id, title: documents.title, page: chunks.page, content: chunks.content };
 
 const summary = {
   id: documents.id,
@@ -54,6 +68,34 @@ export function createDocumentStore(db: PgDatabase<PgQueryResultHKT, typeof sche
         .from(documents)
         .where(and(eq(documents.ownerHash, ownerHash), gt(documents.expiresAt, new Date())))
         .orderBy(desc(documents.createdAt)),
+
+    search: (ownerHash, queries, limitPerQuery) =>
+      db.transaction(async (tx) => {
+        // Without it the index looks at the nearest chunks of all visitors and may miss this one's.
+        await tx.execute(sql`SELECT set_config('hnsw.iterative_scan', 'strict_order', true)`);
+        const results: DocumentHit[][] = [];
+        for (const query of queries) {
+          results.push(
+            await tx
+              .select(hit)
+              .from(chunks)
+              .innerJoin(documents, eq(chunks.documentId, documents.id))
+              .where(and(eq(documents.ownerHash, ownerHash), gt(documents.expiresAt, new Date())))
+              .orderBy(asc(cosineDistance(chunks.embedding, query)))
+              .limit(limitPerQuery),
+          );
+        }
+        return results;
+      }),
+
+    listChunks: async (ownerHash, limit) =>
+      db
+        .select(hit)
+        .from(chunks)
+        .innerJoin(documents, eq(chunks.documentId, documents.id))
+        .where(and(eq(documents.ownerHash, ownerHash), gt(documents.expiresAt, new Date())))
+        .orderBy(desc(documents.createdAt), asc(documents.id), asc(chunks.ordinal))
+        .limit(limit),
 
     remove: async (ownerHash, id) => {
       const removed = await db

@@ -21,10 +21,9 @@ export class VoyageEmbedder implements Embedder {
     return texts.length ? this.embed(texts, "document", signal) : [];
   }
 
-  async embedQuery(text: string, signal?: AbortSignal): Promise<number[]> {
-    const [vector] = await this.embed([text], "query", signal);
-    if (!vector) throw new EmbeddingError("Voyage returned no vector");
-    return vector;
+  /** All queries in one request: the free tier allows only 3 requests per minute. */
+  async embedQueries(texts: string[], signal?: AbortSignal): Promise<number[][]> {
+    return texts.length ? this.embed(texts, "query", signal) : [];
   }
 
   private async embed(input: string[], inputType: InputType, signal?: AbortSignal): Promise<number[][]> {

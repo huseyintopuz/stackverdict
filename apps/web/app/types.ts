@@ -5,6 +5,14 @@ export interface MessageSource {
   title: string;
 }
 
+/** A page of an uploaded document that an answer cites. */
+export interface MessagePassage {
+  title: string;
+  /** Null for files without pages. */
+  page: number | null;
+  quote: string;
+}
+
 /** One chat turn as the UI renders it. */
 export interface ChatMessageView {
   role: ChatRole;
@@ -14,6 +22,8 @@ export interface ChatMessageView {
   activity?: string;
   /** Web pages the answer cites. */
   sources?: MessageSource[];
+  /** Pages of the visitor's documents the answer cites. */
+  passages?: MessagePassage[];
   /** The model hit its token limit, so the answer is incomplete. */
   truncated?: boolean;
   error?: string;

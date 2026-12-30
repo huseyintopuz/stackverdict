@@ -22,7 +22,18 @@ export interface LLMTool {
   /** JSON Schema of the input object. */
   inputSchema: LLMToolSchema;
   /** Must validate `input` itself: it is model output. May throw; the model sees the error. */
-  run: (input: unknown, signal: AbortSignal) => Promise<string>;
+  run: (input: unknown, signal: AbortSignal) => Promise<string | Passage[]>;
+}
+
+/** Part of a document found by a tool. The model can cite it, and the citation keeps its page. */
+export interface Passage {
+  /** Unique within the document store. */
+  id: string;
+  title: string;
+  /** 1-based; null for files without pages. */
+  page: number | null;
+  /** The text in citable pieces (e.g. sentences), in order. A citation covers whole pieces. */
+  pieces: string[];
 }
 
 export interface LLMToolSchema {
@@ -41,6 +52,8 @@ export type StreamEvent =
   | { type: "tool"; id: string; name: string; status: ToolStatus }
   /** A web page the answer cites. Sent once per URL, always http(s). */
   | { type: "source"; url: string; title: string }
+  /** A page of an uploaded document the answer cites. Sent once per page. */
+  | { type: "passage"; title: string; page: number | null; quote: string }
   | {
       type: "done";
       /** Summed over every request the answer needed (one per tool round). */

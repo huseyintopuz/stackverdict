@@ -10,8 +10,8 @@ export class MockEmbedder implements Embedder {
     return texts.map((text) => this.embed(text));
   }
 
-  async embedQuery(text: string): Promise<number[]> {
-    return this.embed(text);
+  async embedQueries(texts: string[]): Promise<number[][]> {
+    return texts.map((text) => this.embed(text));
   }
 
   private embed(text: string): number[] {

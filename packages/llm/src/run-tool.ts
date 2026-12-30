@@ -1,9 +1,9 @@
 import { TOOL_TIMEOUT_MS } from "./constants.js";
 import { withTimeout } from "./signals.js";
-import type { LLMTool } from "./types.js";
+import type { LLMTool, Passage } from "./types.js";
 
 export interface ToolOutcome {
-  content: string;
+  content: string | Passage[];
   failed: boolean;
 }
 

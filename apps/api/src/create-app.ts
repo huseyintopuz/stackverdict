@@ -11,7 +11,7 @@ export function createApp(deps: AppDeps): Hono {
 
   app.use(
     "/chat",
-    cors({ origin: deps.webOrigin, allowHeaders: ["Content-Type", USER_KEY_HEADER], exposeHeaders: [REMAINING_HEADER] }),
+    cors({ origin: deps.webOrigin, allowHeaders: ["Content-Type", USER_KEY_HEADER, DOCUMENT_KEY_HEADER], exposeHeaders: [REMAINING_HEADER] }),
   );
 
   app.use("/documents/*", cors({ origin: deps.webOrigin, allowHeaders: ["Content-Type", DOCUMENT_KEY_HEADER] }));

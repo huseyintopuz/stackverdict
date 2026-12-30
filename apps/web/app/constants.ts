@@ -5,12 +5,14 @@ export const INTRO_TEXT =
 export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for a Next.js + ASP.NET chat?";
 export const PENDING_TEXT = "…";
 export const SOURCES_LABEL = "Sources";
+export const PASSAGES_LABEL = "From your documents";
 export const TOOL_ACTIVITY_TEXT = "Looking up current data…";
 /** Keys are the tool names the API sends; unknown tools use TOOL_ACTIVITY_TEXT. */
 export const TOOL_ACTIVITY_BY_NAME: Record<string, string> = {
   npm_package: "Checking npm…",
   github_repo: "Checking GitHub…",
   web_search: "Searching the web…",
+  search_documents: "Reading your documents…",
 };
 /** `stopReason` value meaning the model ran out of output tokens. */
 export const TRUNCATED_STOP_REASON = "max_tokens";

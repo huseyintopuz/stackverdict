@@ -1,10 +1,10 @@
-import { createHash } from "node:crypto";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { createMiddleware } from "hono/factory";
 import { DocumentError } from "@stackverdict/documents";
 import { DOCUMENT_KEY_HEADER, MAX_UPLOAD_BYTES, UPLOAD_OVERHEAD_BYTES } from "./constants.js";
-import { DocumentId, DocumentKey } from "./schemas.js";
+import { toOwnerHash } from "./owner-hash.js";
+import { DocumentId } from "./schemas.js";
 import type { AppDeps, DocumentDeps } from "./types.js";
 import { uploadDocument } from "./upload-document.js";
 
@@ -33,9 +33,9 @@ export function createDocumentRoutes({ documents, getVisitorId }: Pick<AppDeps, 
 
 /** The secret stays in the browser; from here on only its hash is used. */
 const requireOwner = createMiddleware<DocumentEnv>(async (c, next) => {
-  const key = DocumentKey.safeParse(c.req.header(DOCUMENT_KEY_HEADER));
-  if (!key.success) return c.json({ error: "invalid_document_key" }, 400);
-  c.set("ownerHash", createHash("sha256").update(key.data).digest("hex"));
+  const ownerHash = toOwnerHash(c.req.header(DOCUMENT_KEY_HEADER));
+  if (!ownerHash) return c.json({ error: "invalid_document_key" }, 400);
+  c.set("ownerHash", ownerHash);
   return next();
 });
 

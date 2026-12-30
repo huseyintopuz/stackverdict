@@ -16,7 +16,7 @@ export interface DocumentChunk {
 export interface Embedder {
   readonly name: string;
   embedDocuments(texts: string[], signal?: AbortSignal): Promise<number[][]>;
-  embedQuery(text: string, signal?: AbortSignal): Promise<number[]>;
+  embedQueries(texts: string[], signal?: AbortSignal): Promise<number[][]>;
 }
 
 export interface EmbedderConfig {

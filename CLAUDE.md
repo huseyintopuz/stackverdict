@@ -61,7 +61,7 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
-- `StreamEvent` (`text` | `tool` | `source` → `done` | `error`) is the contract between provider, API and UI. Changing it means updating `packages/llm/src/types.ts`, the SSE route and `apps/web` in the same change.
+- `StreamEvent` (`text` | `tool` | `source` | `passage` → `done` | `error`) is the contract between provider, API and UI. Changing it means updating `packages/llm/src/types.ts`, the SSE route and `apps/web` in the same change.
 - Providers **never throw** during streaming — they yield `{ type: "error", message }`. Always pass `signal` through so the UI's stop button aborts the upstream request.
 - Model ids come from env (`LLM_MODEL`), never hardcoded in routes. Default lives in one place (`createProviderFromEnv`).
 - **No agent framework before week 5** (ADR 0001). Weeks 1–4 use the raw SDK.

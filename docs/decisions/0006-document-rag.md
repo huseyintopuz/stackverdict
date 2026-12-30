@@ -20,6 +20,12 @@ has to fit a free plan without a card.
 - **Search is a tool** next to npm and GitHub, offered only when the visitor has documents.
   Results go to the model as Anthropic `search_result` blocks, so citations point at a
   passage we stored, with its page number.
+- **`StreamEvent` gains `passage`** (title, page, quote) for cited document pages. An older
+  web page skips it, as it does every unknown event.
+- **When Voyage's limit is used up**, the tool returns the visitor's whole text if it is at
+  most 24 chunks (about one full document), otherwise the model says to try again in a minute.
+  A keyword search was not used: it misses text in another language and would make the
+  model claim that something is not in the document.
 - **Documents belong to one browser.** The browser keeps a random secret; the database keeps
   only its hash (`owner_hash`). Every read, search and delete filters by it.
 - **Documents expire after 24 hours** (`expires_at`). Expired rows are never returned, even

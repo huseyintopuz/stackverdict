@@ -1,8 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { createAnswerState, linkedSources, passageEvent, sourceEvent, type AnswerState } from "./answer-sources.js";
 import { ANSWER_TIMEOUT_MS, DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
 import { runTool, type ToolOutcome } from "./run-tool.js";
 import { withTimeout } from "./signals.js";
-import type { LLMProvider, LLMTool, StreamChatInput, StreamEvent, Usage, WebSearchOptions } from "./types.js";
+import type { LLMProvider, LLMTool, Passage, StreamChatInput, StreamEvent, Usage, WebSearchOptions } from "./types.js";
 
 export interface AnthropicProviderOptions {
   apiKey: string;
@@ -11,16 +12,6 @@ export interface AnthropicProviderOptions {
 }
 
 type ToolEvent = Extract<StreamEvent, { type: "tool" }>;
-
-/** What has been shown so far in one answer, across all of its requests. */
-interface AnswerState {
-  text: string;
-  /** A tool ran since the last text, so the next text starts a new paragraph. */
-  needsBreak: boolean;
-  /** Title by URL of every page the searches returned. */
-  foundPages: Map<string, string>;
-  citedUrls: Set<string>;
-}
 
 export class AnthropicProvider implements LLMProvider {
   readonly name = "anthropic";
@@ -55,7 +46,7 @@ export class AnthropicProvider implements LLMProvider {
   ): AsyncGenerator<StreamEvent, { usage: Usage; stopReason: string | null }> {
     const messages: Anthropic.MessageParam[] = [...input.messages];
     const usage: Usage = { inputTokens: 0, outputTokens: 0, webSearches: 0 };
-    const state: AnswerState = { text: "", needsBreak: false, foundPages: new Map(), citedUrls: new Set() };
+    const state = createAnswerState();
 
     for (let round = 0; ; round++) {
       const isLast = round === MAX_TOOL_ROUNDS;
@@ -74,7 +65,7 @@ export class AnthropicProvider implements LLMProvider {
       // Sent back unchanged: the API needs the thinking and tool blocks as they were.
       messages.push({ role: "assistant", content });
       if (stopReason === "tool_use") {
-        messages.push({ role: "user", content: yield* runToolCalls(content, input) });
+        messages.push({ role: "user", content: yield* runToolCalls(content, input, state) });
         state.needsBreak = true;
       }
     }
@@ -141,29 +132,16 @@ function* deltaEvents(delta: Anthropic.RawContentBlockDelta, state: AnswerState)
   if (delta.type === "citations_delta" && delta.citation.type === "web_search_result_location") {
     yield* sourceEvent(delta.citation.url, delta.citation.title, state);
   }
-}
-
-/**
- * The model often links pages in its text instead of sending citations. Only pages a search
- * really returned count, so a URL the model made up never becomes a source.
- */
-function* linkedSources(state: AnswerState): Generator<StreamEvent> {
-  for (const [url] of state.text.matchAll(/https?:\/\/[^\s<>()[\]"]+/g)) {
-    const title = state.foundPages.get(url);
-    if (title !== undefined) yield* sourceEvent(url, title, state);
+  if (delta.type === "citations_delta" && delta.citation.type === "search_result_location") {
+    yield* passageEvent(delta.citation.source, delta.citation.cited_text, state);
   }
-}
-
-function* sourceEvent(url: string, title: string | null, { citedUrls }: AnswerState): Generator<StreamEvent> {
-  if (citedUrls.has(url) || !/^https?:\/\//i.test(url)) return;
-  citedUrls.add(url);
-  yield { type: "source", url, title: title || url };
 }
 
 /** Runs one round's calls in parallel. All results go back in a single user message. */
 async function* runToolCalls(
   content: Anthropic.ContentBlock[],
   { tools = [], signal }: StreamChatInput,
+  state: AnswerState,
 ): AsyncGenerator<ToolEvent, Anthropic.ToolResultBlockParam[]> {
   const calls = content.filter((block): block is Anthropic.ToolUseBlock => block.type === "tool_use");
   for (const { id, name } of calls) yield { type: "tool", id, name, status: "running" };
@@ -177,9 +155,29 @@ async function* runToolCalls(
   for (const { call, outcome } of outcomes) {
     yield { type: "tool", id: call.id, name: call.name, status: outcome.failed ? "failed" : "done" };
   }
+  for (const { content } of outcomes.map(({ outcome }) => outcome)) {
+    if (typeof content !== "string") for (const passage of content) state.foundPassages.set(passage.id, passage);
+  }
   return outcomes.map(({ call, outcome }) => toToolResult(call.id, outcome));
 }
 
 function toToolResult(id: string, { content, failed }: ToolOutcome): Anthropic.ToolResultBlockParam {
-  return { type: "tool_result", tool_use_id: id, content, ...(failed ? { is_error: true } : {}) };
+  const blocks = typeof content === "string" ? content : content.map(toSearchResult);
+  return {
+    type: "tool_result",
+    tool_use_id: id,
+    content: blocks.length ? blocks : "Nothing found.",
+    ...(failed ? { is_error: true } : {}),
+  };
+}
+
+/** As a search result the model cites the passage itself, so the page is never the model's guess. */
+function toSearchResult({ id, title, page, pieces }: Passage): Anthropic.SearchResultBlockParam {
+  return {
+    type: "search_result",
+    source: id,
+    title: page === null ? title : `${title}, page ${page}`,
+    content: pieces.map((text) => ({ type: "text", text })),
+    citations: { enabled: true },
+  };
 }

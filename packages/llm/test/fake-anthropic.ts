@@ -9,7 +9,7 @@ export interface FakeReply {
 }
 
 export type FakeBlock =
-  | { text: string; citeUrls?: string[] }
+  | { text: string; citeUrls?: string[]; citePassages?: { id: string; quote: string }[] }
   | { searchId: string }
   /** `ok: false` is a search that failed. */
   | { searchResultFor: string; ok: boolean; urls?: string[] }
@@ -85,7 +85,11 @@ function deltasOf(block: FakeBlock): unknown[] {
     type: "citations_delta",
     citation: { type: "web_search_result_location", url, title: `Title of ${url}`, cited_text: "", encrypted_index: "x" },
   }));
-  return [{ type: "text_delta", text: block.text }, ...citations];
+  const passages = (block.citePassages ?? []).map(({ id, quote }) => ({
+    type: "citations_delta",
+    citation: { type: "search_result_location", source: id, title: "t", cited_text: quote, search_result_index: 0, start_block_index: 0, end_block_index: 1 },
+  }));
+  return [{ type: "text_delta", text: block.text }, ...citations, ...passages];
 }
 
 function countSearches(blocks: FakeBlock[]): number {

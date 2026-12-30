@@ -9,6 +9,10 @@ export function applyStreamEvent(message: ChatMessageView, event: StreamEvent): 
   if (event.type === "source") {
     return { ...message, sources: [...(message.sources ?? []), { url: event.url, title: event.title }] };
   }
+  if (event.type === "passage") {
+    const { title, page, quote } = event;
+    return { ...message, passages: [...(message.passages ?? []), { title, page, quote }] };
+  }
   if (event.type === "done") {
     return { ...message, meta: formatMeta(event), truncated: event.stopReason === TRUNCATED_STOP_REASON };
   }

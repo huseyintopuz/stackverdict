@@ -24,3 +24,12 @@ export const MAX_TITLE_CHARS = 200;
 
 /** Request header with the random secret a browser keeps for its own documents. */
 export const DOCUMENT_KEY_HEADER = "X-Document-Key";
+
+export const DOCUMENT_TOOL_NAME = "search_documents";
+/** All queries of one call share one Voyage request (3 per minute without a card, ADR 0006). */
+export const MAX_DOCUMENT_QUERIES = 3;
+export const PASSAGES_PER_QUERY = 4;
+/** Across all queries of one call; about 300 tokens each. */
+export const MAX_PASSAGES = 8;
+/** With Voyage's limit used up, a visitor's whole text is sent if it is this small: about one full document. */
+export const MAX_FALLBACK_PASSAGES = 24;

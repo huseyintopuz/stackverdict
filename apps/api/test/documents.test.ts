@@ -75,7 +75,7 @@ test("a busy embedding service gives the upload back and saves nothing", async (
   const busy = async (): Promise<never> => {
     throw new EmbeddingError("busy", true);
   };
-  const { app, store } = setup({ name: "busy", embedDocuments: busy, embedQuery: busy });
+  const { app, store } = setup({ name: "busy", embedDocuments: busy, embedQueries: busy });
   for (let i = 0; i < 3; i++) assert.equal((await upload(app, "text")).status, 503);
   assert.equal(store.saved.length, 0);
 });

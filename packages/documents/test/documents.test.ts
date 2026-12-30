@@ -52,7 +52,7 @@ test("text without any space is still split and ends", () => {
 test("mock vectors: shared words are closer, and length is 1", async () => {
   const mock = createEmbedder({ dimensions: 64 });
   const [near, far] = await mock.embedDocuments(["refund policy is thirty days", "kubernetes cluster nodes"]);
-  const query = await mock.embedQuery("refund policy");
+  const [query] = await mock.embedQueries(["refund policy"]);
   const dot = (a: number[] = [], b: number[] = []): number => a.reduce((sum, value, i) => sum + value * (b[i] ?? 0), 0);
   assert.ok(dot(query, near) > dot(query, far));
   assert.ok(Math.abs(dot(query, query) - 1) < 1e-9);
@@ -68,6 +68,8 @@ test("Voyage: sends the input type and restores the order of the results", async
   assert.deepEqual(await voyage.embedDocuments(["a", "b"]), [[1, 0], [0, 1]]);
   assert.equal(body.input_type, "document");
   assert.equal(body.output_dimension, 2);
+  await voyage.embedQueries(["a", "b"]);
+  assert.equal(body.input_type, "query");
 });
 
 test("Voyage: rate limit is marked as busy, bad replies are errors, the key never leaks", async () => {
