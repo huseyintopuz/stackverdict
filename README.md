@@ -8,13 +8,17 @@ documents, then writes an [Architecture Decision Record](https://adr.github.io/)
 every claim links to a source. Answers are checked by a verifier and the whole system
 is measured against a public eval set.
 
-> 🚧 Built in public, one layer per week. Current: **v0.2 — tool calling**. See [ROADMAP](docs/ROADMAP.md).
+> 🚧 Built in public, one layer per week. Current: **v0.3 — answers from your documents**. See [ROADMAP](docs/ROADMAP.md).
 
 **[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
 
-Before answering, the model looks up npm, GitHub and the web, and links what it found:
+Add a PDF or text file and ask about it. The answer names the page it used, even when the document
+is in another language (this sample handbook page is in Turkish):
 
-![StackVerdict v0.2 checking npm, GitHub and the web before it answers](docs/demo/v0.2.gif)
+![StackVerdict v0.3 reading an uploaded PDF and answering with the page number](docs/demo/v0.3.gif)
+
+For everything else it looks up npm, GitHub and the web first, and links what it found
+([v0.2 demo](docs/demo/v0.2.gif)).
 
 ## Why
 
@@ -28,12 +32,16 @@ for your context, a verifier for claims, and evals to prove it.
 ```
 apps/web  (Next.js)  ──SSE──▶  apps/api  (Hono, Node)
                                    │
-          ┌───────────────┬────────┴───────┬────────────────┐
-    packages/llm    packages/tools   packages/limits   packages/db
-    LLMProvider     npm + GitHub     free answers      Postgres + pgvector
-    tool loop,      lookups          (Upstash Redis)   (Drizzle, from v0.3)
-    web search
+       ┌──────────────┬────────────┴──┬────────────────┬───────────────────┐
+ packages/llm   packages/tools  packages/limits  packages/documents   packages/db
+ LLMProvider    npm + GitHub    free answers     PDF text, chunks,    Postgres + pgvector
+ tool loop,     lookups         and uploads      embeddings           (Drizzle)
+ web search                     (Upstash Redis)  (Voyage AI)
 ```
+
+An uploaded file is split into pages and passages, and each passage is stored with its embedding.
+The model searches them with a tool, and only pages a search returned can be listed as a source. Files
+belong to one browser and stop being used after 24 hours ([ADR 0006](docs/decisions/0006-document-rag.md)).
 
 Planned agent graph (week 5+): `planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
 
@@ -101,11 +109,14 @@ hand — a direction, not a benchmark.
 ```bash
 cp .env.example .env          # add ANTHROPIC_API_KEY
 pnpm install
-pnpm db:up                    # Postgres + pgvector in Docker
+pnpm db:up                    # Postgres + pgvector in Docker (for document uploads)
+pnpm db:migrate               # create the tables
 pnpm dev                      # web → :3000, api → :8787
 pnpm test                     # unit tests, no API spend
 pnpm eval --limit 3           # baseline eval run (add --tools for v0.2)
 ```
+
+Without `VOYAGE_API_KEY`, local uploads work but use mock embeddings, so search results mean little.
 
 ## Deploy
 
