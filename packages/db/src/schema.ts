@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, timestamp, integer, jsonb, vector, index, pgEnum, real,
+  pgTable, uuid, text, timestamp, integer, jsonb, vector, index, uniqueIndex, pgEnum, real,
 } from "drizzle-orm/pg-core";
 
 export const messageRole = pgEnum("message_role", ["user", "assistant"]);
@@ -23,25 +23,38 @@ export const messages = pgTable("messages", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("messages_conversation_idx").on(t.conversationId, t.createdAt)]);
 
-/** Week 3 (RAG): uploaded PDFs/docs and their chunks. */
+/** Uploaded documents. Only their text is kept, for a limited time (ADR 0006). */
 export const documents = pgTable("documents", {
   id: uuid("id").primaryKey().defaultRandom(),
+  /** Hash of the secret kept in the visitor's browser. Every query must filter by it. */
+  ownerHash: text("owner_hash").notNull(),
   title: text("title").notNull(),
   sourceUrl: text("source_url"),
   mimeType: text("mime_type"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+  /** Never return a document after this time, even if it is not deleted yet. */
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+}, (t) => [
+  index("documents_owner_idx").on(t.ownerHash, t.expiresAt),
+  index("documents_expires_idx").on(t.expiresAt),
+]);
 
-export const EMBEDDING_DIMENSIONS = 1536;
+/** Output size of the embedding model. Changing it means embedding every chunk again. */
+export const EMBEDDING_DIMENSIONS = 1024;
 
 export const chunks = pgTable("chunks", {
   id: uuid("id").primaryKey().defaultRandom(),
   documentId: uuid("document_id").notNull().references(() => documents.id, { onDelete: "cascade" }),
   ordinal: integer("ordinal").notNull(),
+  /** 1-based page the chunk starts on; null for files without pages. */
+  page: integer("page"),
   content: text("content").notNull(),
   metadata: jsonb("metadata").$type<Record<string, unknown>>(),
-  embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
-}, (t) => [index("chunks_embedding_hnsw").using("hnsw", t.embedding.op("vector_cosine_ops"))]);
+  embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }).notNull(),
+}, (t) => [
+  uniqueIndex("chunks_document_ordinal_idx").on(t.documentId, t.ordinal),
+  index("chunks_embedding_hnsw").using("hnsw", t.embedding.op("vector_cosine_ops")),
+]);
 
 /** Week 6 (evals): one row per question per run, so scores are queryable over time. */
 export const evalResults = pgTable("eval_results", {

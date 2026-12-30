@@ -83,7 +83,8 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 
 ### Database Rules
 - Schema changes go in `packages/db/src/schema.ts`, then `pnpm db:generate` → commit the generated SQL in `packages/db/drizzle/`. Never edit a generated migration that has already been applied.
-- Embedding size is `EMBEDDING_DIMENSIONS` — never hardcode `1536` elsewhere.
+- Embedding size is `EMBEDDING_DIMENSIONS` — never hardcode the number elsewhere.
+- **Every document query filters by `owner_hash` and `expires_at`**, and vector search sets `hnsw.iterative_scan`; without it a visitor's own chunks can be missed (ADR 0006).
 - Vector search uses the HNSW cosine index (`vector_cosine_ops`). If pgvector becomes a bottleneck, measure first and record a new ADR.
 
 ---

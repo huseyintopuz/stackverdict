@@ -100,14 +100,23 @@ importers:
     dependencies:
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@3.4.11)
+        version: 0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@3.4.11)
       postgres:
         specifier: ^3.4.7
         version: 3.4.11
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.6.4
+        version: 0.6.4
+      '@electric-sql/pglite-pgvector':
+        specifier: ^0.2.0
+        version: 0.2.0(@electric-sql/pglite@0.6.4)
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
   packages/limits:
     dependencies:
@@ -156,6 +165,14 @@ packages:
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
+
+  '@electric-sql/pglite-pgvector@0.2.0':
+    resolution: {integrity: sha512-hxe3TALnZek72lDKIeCstM1PJ+/8Jv/rhRYwhO+P4hBJELJzBGqkbOipgZNxfGhEqu46uRHLl2dmVydl1xhLlQ==}
+    peerDependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite@0.6.4':
+    resolution: {integrity: sha512-iRuBmkwJ0/vjJ9YQDJC1kk5s1eZI+hiNE9bvLXF7FaO0nvLyYc31l4sek+oDmBkBYz8rJp/XK6gg3SnTdNs0vQ==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1700,6 +1717,12 @@ snapshots:
 
   '@drizzle-team/brocli@0.10.2': {}
 
+  '@electric-sql/pglite-pgvector@0.2.0(@electric-sql/pglite@0.6.4)':
+    dependencies:
+      '@electric-sql/pglite': 0.6.4
+
+  '@electric-sql/pglite@0.6.4': {}
+
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.9.1
@@ -2303,8 +2326,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.45.4(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@3.4.11):
+  drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@3.4.11):
     optionalDependencies:
+      '@electric-sql/pglite': 0.6.4
       '@opentelemetry/api': 1.10.0
       '@upstash/redis': 1.41.1
       postgres: 3.4.11
