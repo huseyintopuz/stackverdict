@@ -8,7 +8,7 @@ Current layer: **v0.2 — tool calling** (see `docs/ROADMAP.md`).
 - **Web:** Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS v4 (tokens in `app/globals.css`, ADR 0002)
 - **API:** Hono 5 on `@hono/node-server` · Zod 4 for request validation · SSE streaming
 - **LLM:** `@anthropic-ai/sdk` behind the `LLMProvider` interface (`packages/llm`)
-- **DB:** PostgreSQL 17 + pgvector (Docker) · Drizzle ORM + drizzle-kit
+- **DB:** PostgreSQL 18 + pgvector (Docker locally, Neon in production) · Drizzle ORM + drizzle-kit
 - **Limits:** Upstash Redis for the free-answer counters (`packages/limits`, ADR 0004)
 - **Hosting:** Vercel — web (root `apps/web`) and API (root `apps/api`) as two projects
 - **Evals:** YAML dataset + `tsx` runner (`evals/`)
