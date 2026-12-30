@@ -37,6 +37,7 @@ export const UPLOAD_ACCEPT = ".pdf,.txt,.md,application/pdf,text/plain,text/mark
 export const UPLOAD_HINT = "Add a PDF or text file (up to 4 MB and 15 pages)";
 export const DOCUMENTS_HELP =
   "Only this browser can use these files, for 24 hours. Their text is sent to Voyage AI and Anthropic, so do not add confidential files.";
+export const DELETING_TEXT = "Deleting…";
 export const FILE_EMPTY_TEXT = "This file is empty.";
 export const FILE_TOO_LARGE_TEXT = "This file is larger than 4 MB.";
 export const DOCUMENT_ERROR_TEXT = "Something went wrong with your document. Please try again.";

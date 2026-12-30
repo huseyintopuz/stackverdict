@@ -19,7 +19,7 @@ export function ChatPanel() {
       <div className="fixed inset-x-0 bottom-0 border-t border-border bg-bg">
         <div className="mx-auto max-w-190 px-4 py-3">
           <UsageNotice usage={usage} hasKey={apiKey !== ""} onSaveKey={saveKey} onClearKey={clearKey} />
-          <DocumentList documents={documents} uploading={uploading} error={error} onRemove={(id) => void remove(id)} />
+          <DocumentList documents={documents} uploading={uploading} error={error} onRemove={remove} />
           <ChatInput busy={busy} canSend={!uploading} onSend={(text) => void send(text)} onStop={stop}>
             <UploadButton disabled={uploading !== null} onSelect={(file) => void upload(file)} />
           </ChatInput>

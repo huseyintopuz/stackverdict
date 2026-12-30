@@ -57,9 +57,12 @@ function mergeHits(results: DocumentHit[][]): DocumentHit[] {
   return [...new Map(byRank.flat().map((hit) => [hit.chunkId, hit])).values()].slice(0, MAX_PASSAGES);
 }
 
-/** Split into sentences and lines, so a citation quotes a sentence instead of the whole chunk. */
+/**
+ * Split into sentences and lines, so a citation quotes a sentence instead of the whole chunk. A line
+ * that goes on in lower case is a sentence the PDF wrapped. Spaces stay, because quotes join pieces.
+ */
 function toPassage({ chunkId, title, page, content }: DocumentHit): Passage {
-  const pieces = content.split(/(?<=[.!?])\s+|\n+/).filter((piece) => piece.trim());
+  const pieces = content.split(/(?<=[.!?]\s+)(?=\S)|(?<=\n)(?=[^\s\p{Ll}])/u);
   return { id: chunkId, title, page, pieces };
 }
 

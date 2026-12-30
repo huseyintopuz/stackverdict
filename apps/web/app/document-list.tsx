@@ -4,7 +4,7 @@ import { MessageMeta } from "./message-meta";
 import type { DocumentsState } from "./use-documents";
 
 type DocumentListProps = Pick<DocumentsState, "documents" | "uploading" | "error"> & {
-  onRemove: (id: string) => void;
+  onRemove: (id: string) => Promise<void>;
 };
 
 /** The visitor's documents and the state of an upload; nothing until there is something to show. */

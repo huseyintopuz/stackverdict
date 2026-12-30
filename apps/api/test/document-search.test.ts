@@ -61,7 +61,19 @@ test("passages keep their page, are split into sentences and come from the owner
   assert.ok(typeof passages !== "string");
   assert.equal(passages.length, 1, "a chunk found by two queries is sent once");
   assert.equal(passages[0]?.page, 1);
-  assert.deepEqual(passages[0]?.pieces, ["Refunds take 30 days.", "Shipping is free.", "No cash."]);
+  assert.deepEqual(passages[0]?.pieces, ["Refunds take 30 days. ", "Shipping is free.\n", "No cash."]);
+});
+
+test("a sentence wrapped by a PDF stays whole, and joined pieces give back the text", async () => {
+  const lines = ["Cancellation", "The guest gets a similar", "villa. Up to 4.000 lira is paid. Above that", "Finance decides.", "", "1. Call the owner"];
+  const store = createFakeStore();
+  await addDocument(store, KEY, "policy.pdf", [lines.join("\n")]);
+  const passages = await createDocumentTool(createDocumentDeps(store), ownerOf(KEY), []).run({ queries: ["villa"] }, signal);
+  const pieces = typeof passages === "string" ? [] : (passages[0]?.pieces ?? []);
+  assert.equal(pieces.join(""), lines.join("\n"));
+  assert.ok(pieces.includes("The guest gets a similar\nvilla. "));
+  assert.ok(pieces.includes("Cancellation\n"));
+  assert.ok(pieces.every((piece) => piece.trim()));
 });
 
 test("the number of passages is capped, and bad input is refused", async () => {

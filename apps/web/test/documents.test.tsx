@@ -73,7 +73,7 @@ test("a question carries the document key only when there are documents", async 
 
 test("the list shows each document with its own delete button, and nothing when empty", () => {
   const render = (documents: { id: string; title: string }[]): string =>
-    renderToStaticMarkup(<DocumentList documents={documents} uploading={null} error={null} onRemove={() => {}} />);
+    renderToStaticMarkup(<DocumentList documents={documents} uploading={null} error={null} onRemove={async () => {}} />);
   assert.equal(render([]), "");
   assert.match(render([{ id: "1", title: "policy.pdf" }]), /aria-label="Delete policy\.pdf"/);
 });
