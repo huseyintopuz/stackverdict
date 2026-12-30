@@ -27,8 +27,10 @@ export function* namedSources(state: AnswerState): Generator<StreamEvent> {
     const title = state.foundPages.get(url);
     if (title !== undefined) yield* sourceEvent(url, title, state);
   }
+  const isOnlyDocument = new Set([...state.foundPassages.values()].map(({ title }) => title)).size === 1;
   for (const [id, passage] of state.foundPassages) {
-    if (namesPage(state.text, passage)) yield* passageEvent(id, null, state);
+    const isNamed = namesPage(state.text, passage) || (isOnlyDocument && namesBarePage(state.text, passage));
+    if (isNamed) yield* passageEvent(id, null, state);
   }
 }
 
@@ -37,6 +39,11 @@ function namesPage(text: string, { title, page }: Passage): boolean {
   if (page === null) return text.includes(title);
   const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`${escaped}[\`"*_]*,?\\s*\\p{L}*\\.?\\s*${page}(?!\\d)`, "u").test(text);
+}
+
+/** Matches "the handbook (page 4)", without the file name. Only safe when one document was found. */
+function namesBarePage(text: string, { page }: Passage): boolean {
+  return page !== null && new RegExp(`(?<!\\p{L})(?:page|sayfa)\\s+${page}(?!\\d)`, "iu").test(text);
 }
 
 export function* sourceEvent(url: string, title: string | null, { cited }: AnswerState): Generator<StreamEvent> {

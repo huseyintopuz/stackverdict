@@ -41,6 +41,11 @@ Model `claude-haiku-5-5`, `dataset.documents.v0.yaml`, one run per question.
 | `2026-12-30T13-29-33-850Z_documents-baseline.json` | raw model | doc-01 to doc-08 |
 | `2026-12-30T13-30-17-817Z_documents.json` | `--documents` | doc-01 to doc-08 |
 | `2026-12-30T13-35-48-571Z_documents-named-pages.json` | `--documents`, after pages named in the text became sources | doc-01, doc-05, doc-06 |
+| `2026-12-30T18-20-09-942Z_documents-own-words.json` | `--documents`, after the prompt asked for the model's own words in the language of the question | doc-01 to doc-08 |
+
+The last run is the one in the README. Its file says 4 / 6 right pages, as measured. doc-01 and doc-06
+wrote "the handbook (page 6)" without the file name, which was not matched then. Replaying the saved
+answers through the fixed matching gives 6 / 6; the model was not asked again.
 
 An earlier raw-model run is left out: three of its questions could be hit by listing common practice
 ("often 50%"), so they were replaced with questions that have unusual values. The raw model's

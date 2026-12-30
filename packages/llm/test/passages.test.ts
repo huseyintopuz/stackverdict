@@ -74,3 +74,14 @@ test("pages named only in the text are listed too, if a search returned them", a
     [["a.pdf", 6, "14 days"], ["b (1).pdf", 3, null], ["notes.txt", null, null]],
   );
 });
+
+test("a page named without its file counts only when one document was found", async () => {
+  const listed = async (titles: string[]): Promise<(number | null)[]> => {
+    const found = titles.flatMap((title) => [1, 6, 7].map((page) => ({ id: `${title}${page}`, title, page, pieces: ["x"] })));
+    const events = await ask(found, { text: "The handbook (page 6) says 14 days, sayfa 7'de de yazıyor. Not page 12 or homepage 1." });
+    fake?.close();
+    return events.flatMap((e) => (e.type === "passage" ? [e.page] : []));
+  };
+  assert.deepEqual(await listed(["a.pdf"]), [6, 7]);
+  assert.deepEqual(await listed(["a.pdf", "b.pdf"]), []);
+});

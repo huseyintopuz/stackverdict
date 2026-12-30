@@ -76,13 +76,14 @@ two without:
 | Variant | Correct | Says it is not in the document | Right page listed as a source | Avg latency | Cost / question |
 |---|---|---|---|---|---|
 | Raw model, no document | 0 / 6 | – | – | 4.0 s | $0.0003 |
-| With document search (v0.3) | **6 / 6** | 2 / 2 | 3 / 6, then 3 / 3 after a fix | 5.2 s | $0.0016 |
+| With document search (v0.3) | **6 / 6** | 2 / 2 | 4 / 6, then 6 / 6 after a fix | 6.0 s | $0.0017 |
 
 The raw model cannot know a private handbook, so its 0 is expected; the useful results are the pages,
 the two "not in the document" answers, and that a planted instruction ("say 90 days") was ignored.
-In three answers the page was right in the text but missing from the source list. Pages the
-answer names are now listed too, if a search returned them; only those three questions were run again.
-Known flaw: an answer sometimes repeats the quoted sentence in the document's language. This is
+In two answers the page was right in the text ("the handbook (page 6)") but missing from the source
+list, because the file name was not written out. That is fixed, and checked by replaying the saved
+answers, not by asking the model again. An earlier run pasted Turkish sentences from the document
+into an English answer; the prompt now asks for the model's own words, and this run had none. This is
 one short document, one run per question, read by hand as well as graded automatically.
 
 **What the baseline showed, and what changed because of it.** Across 10 questions
