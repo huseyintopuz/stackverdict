@@ -133,7 +133,7 @@ function* deltaEvents(delta: Anthropic.RawContentBlockDelta, state: AnswerState)
     yield* sourceEvent(delta.citation.url, delta.citation.title, state);
   }
   if (delta.type === "citations_delta" && delta.citation.type === "search_result_location") {
-    yield* passageEvent(delta.citation.source, delta.citation.cited_text, state);
+    yield* passageEvent(delta.citation.source, { quote: delta.citation.cited_text, excerpt: null }, state);
   }
 }
 

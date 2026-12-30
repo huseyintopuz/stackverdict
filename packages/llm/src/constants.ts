@@ -13,5 +13,5 @@ export const TOOL_TIMEOUT_MS = 10_000;
 /** A whole answer, all rounds and tools included, that takes longer is stopped with an error. */
 export const ANSWER_TIMEOUT_MS = 120_000;
 
-/** Longest quote sent with a cited passage. */
+/** Longest quote or excerpt sent with a cited passage. */
 export const MAX_QUOTE_CHARS = 300;

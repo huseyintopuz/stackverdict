@@ -52,8 +52,11 @@ export type StreamEvent =
   | { type: "tool"; id: string; name: string; status: ToolStatus }
   /** A web page the answer cites. Sent once per URL, always http(s). */
   | { type: "source"; url: string; title: string }
-  /** A page of an uploaded document the answer cites, sent once. Without a quote the answer only names it. */
-  | { type: "passage"; title: string; page: number | null; quote: string | null }
+  /**
+   * A page of an uploaded document the answer cites, sent once. `quote` is what the model cited. If it
+   * only named the page, `excerpt` is the best matching text we found there: our pick, not a citation.
+   */
+  | { type: "passage"; title: string; page: number | null; quote: string | null; excerpt: string | null }
   | {
       type: "done";
       /** Summed over every request the answer needed (one per tool round). */

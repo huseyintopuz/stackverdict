@@ -141,7 +141,7 @@ test("with a document: asks the plain question, adds the search tool and records
     name: "stub",
     async *streamChat(input) {
       seen = input;
-      yield { type: "passage", title: "handbook.md", page: 6, quote: "14 days" };
+      yield { type: "passage", title: "handbook.md", page: 6, quote: "14 days", excerpt: null };
     },
   };
   const about = { ...question, document: "handbook.md" };

@@ -22,6 +22,10 @@ has to fit a free plan without a card.
   passage we stored, with its page number.
 - **`StreamEvent` gains `passage`** (title, page, quote) for cited document pages. An older
   web page skips it, as it does every unknown event.
+- **`passage` also has `excerpt`** (added 2026-12-30). The model does not always send a citation. When
+  it only names a page, the API picks the sentence there that shares the most numbers and words with
+  the answer, and the UI labels it "From this page:" so it is not mistaken for the model's quote. If
+  nothing matches, only the page is listed.
 - **When Voyage's limit is used up**, the tool returns the visitor's whole text if it is at
   most 24 chunks (about one full document), otherwise the model says to try again in a minute.
   A keyword search was not used: it misses text in another language and would make the

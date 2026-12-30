@@ -12,6 +12,8 @@ export interface MessagePassage {
   page: number | null;
   /** Null when the answer names the page without quoting it. */
   quote: string | null;
+  /** Text the app picked from the page because there is no quote; null if nothing matched. */
+  excerpt: string | null;
 }
 
 /** One chat turn as the UI renders it. */

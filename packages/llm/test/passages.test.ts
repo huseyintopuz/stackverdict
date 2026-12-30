@@ -85,3 +85,16 @@ test("a page named without its file counts only when one document was found", as
   assert.deepEqual(await listed(["a.pdf"]), [6, 7]);
   assert.deepEqual(await listed(["a.pdf", "b.pdf"]), []);
 });
+
+test("a page named without a citation comes with an excerpt, a cited one with its quote only", async () => {
+  const found = [
+    { id: "c1", title: "a.pdf", page: 4, pieces: ["Ask support. ", "Refunds take 30 days.\n"] },
+    { id: "c2", title: "a.pdf", page: 5, pieces: ["Backups are kept 14 days."] },
+  ];
+  const text = "Refunds take 30 days (a.pdf, page 4).\nBackups: 14 days (a.pdf, page 5).";
+  const events = await ask(found, { text, citePassages: [{ id: "c2", quote: "kept 14 days" }] });
+  assert.deepEqual(
+    events.flatMap((e) => (e.type === "passage" ? [[e.page, e.quote, e.excerpt]] : [])),
+    [[5, "kept 14 days", null], [4, null, "Refunds take 30 days."]],
+  );
+});

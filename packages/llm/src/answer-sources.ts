@@ -1,4 +1,5 @@
 import { MAX_QUOTE_CHARS } from "./constants.js";
+import { pickExcerpt } from "./page-excerpt.js";
 import type { Passage, StreamEvent } from "./types.js";
 
 /** What has been shown so far in one answer, across all of its requests. */
@@ -29,8 +30,11 @@ export function* namedSources(state: AnswerState): Generator<StreamEvent> {
   }
   const isOnlyDocument = new Set([...state.foundPassages.values()].map(({ title }) => title)).size === 1;
   for (const [id, passage] of state.foundPassages) {
-    const isNamed = namesPage(state.text, passage) || (isOnlyDocument && namesBarePage(state.text, passage));
-    if (isNamed) yield* passageEvent(id, null, state);
+    const isNamedIn = (text: string): boolean => namesPage(text, passage) || (isOnlyDocument && namesBarePage(text, passage));
+    if (!isNamedIn(state.text)) continue;
+    const samePage = [...state.foundPassages.values()].filter((p) => p.title === passage.title && p.page === passage.page);
+    const claims = [...state.text.split("\n").filter(isNamedIn), state.text];
+    yield* passageEvent(id, { quote: null, excerpt: pickExcerpt(claims, samePage) }, state);
   }
 }
 
@@ -52,14 +56,18 @@ export function* sourceEvent(url: string, title: string | null, { cited }: Answe
   yield { type: "source", url, title: title || url };
 }
 
-export function* passageEvent(id: string, quote: string | null, { cited, foundPassages }: AnswerState): Generator<StreamEvent> {
+export function* passageEvent(
+  id: string,
+  { quote, excerpt }: { quote: string | null; excerpt: string | null },
+  { cited, foundPassages }: AnswerState,
+): Generator<StreamEvent> {
   const passage = foundPassages.get(id);
   if (!passage) return;
   const { title, page } = passage;
   const key = JSON.stringify([title, page]);
   if (cited.has(key)) return;
   cited.add(key);
-  yield { type: "passage", title, page, quote: quote && shorten(quote.trim()) };
+  yield { type: "passage", title, page, quote: quote && shorten(quote.trim()), excerpt: excerpt && shorten(excerpt.trim()) };
 }
 
 function shorten(text: string): string {

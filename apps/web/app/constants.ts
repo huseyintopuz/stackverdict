@@ -6,6 +6,8 @@ export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for chat?";
 export const PENDING_TEXT = "…";
 export const SOURCES_LABEL = "Sources";
 export const PASSAGES_LABEL = "From your documents";
+/** Before text the app picked itself, because the model named the page without quoting it. */
+export const EXCERPT_LABEL = "From this page:";
 export const TOOL_ACTIVITY_TEXT = "Looking up current data…";
 /** Keys are the tool names the API sends; unknown tools use TOOL_ACTIVITY_TEXT. */
 export const TOOL_ACTIVITY_BY_NAME: Record<string, string> = {
