@@ -1,4 +1,4 @@
-import { API_URL, REMAINING_HEADER, USER_KEY_HEADER } from "./constants";
+import { API_URL, DOCUMENT_KEY_HEADER, REMAINING_HEADER, USER_KEY_HEADER } from "./constants";
 import { toFreeLimitError } from "./free-limit";
 import { readSSE } from "./sse";
 import { parseStreamEvent, type StreamEvent } from "./stream-event";
@@ -10,15 +10,26 @@ export interface ChatStreamResponse {
   events: AsyncGenerator<StreamEvent>;
 }
 
+export interface ChatKeys {
+  /** The visitor's own provider key; empty for a free answer. */
+  apiKey: string;
+  /** Lets the answer search this browser's documents; null when there are none. */
+  documentKey: string | null;
+}
+
 /** POSTs the history to the API. Throws FreeLimitError on 429, Error on other HTTP errors. */
 export async function openChatStream(
   history: ChatMessageView[],
   signal: AbortSignal,
-  apiKey: string,
+  { apiKey, documentKey }: ChatKeys,
 ): Promise<ChatStreamResponse> {
   const res = await fetch(`${API_URL}/chat`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...(apiKey ? { [USER_KEY_HEADER]: apiKey } : {}) },
+    headers: {
+      "Content-Type": "application/json",
+      ...(apiKey ? { [USER_KEY_HEADER]: apiKey } : {}),
+      ...(documentKey ? { [DOCUMENT_KEY_HEADER]: documentKey } : {}),
+    },
     body: JSON.stringify({ messages: toApiMessages(history) }),
     signal,
   });

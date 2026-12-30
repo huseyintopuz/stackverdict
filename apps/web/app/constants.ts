@@ -1,8 +1,8 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
 
 export const INTRO_TEXT =
-  "Ask a technical decision. Answers check npm, GitHub and the web when facts may have changed, and link their sources.";
-export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for a Next.js + ASP.NET chat?";
+  "Ask a technical decision. Answers check npm, GitHub and the web when facts may have changed, and link their sources. Add a PDF or text file to ask about it too.";
+export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for chat?";
 export const PENDING_TEXT = "…";
 export const SOURCES_LABEL = "Sources";
 export const PASSAGES_LABEL = "From your documents";
@@ -27,3 +27,20 @@ export const API_KEY_HELP =
 export const DAILY_LIMIT_TEXT =
   "Today's free demo answers are used up. Add your own Anthropic API key to keep going, or come back tomorrow.";
 export const VISITOR_LIMIT_TEXT = "You've used your free answers. Add your own Anthropic API key to keep going, or come back in";
+
+/** Same as in apps/api/src/constants.ts. */
+export const DOCUMENT_KEY_HEADER = "X-Document-Key";
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+export const UPLOAD_TIMEOUT_MS = 60_000;
+export const DOCUMENT_KEY_STORAGE_KEY = "stackverdict.documentKey";
+export const UPLOAD_ACCEPT = ".pdf,.txt,.md,application/pdf,text/plain,text/markdown";
+export const UPLOAD_HINT = "Add a PDF or text file (up to 4 MB and 15 pages)";
+export const DOCUMENTS_HELP =
+  "Only this browser can use these files, for 24 hours. Their text is sent to Voyage AI and Anthropic, so do not add confidential files.";
+export const FILE_EMPTY_TEXT = "This file is empty.";
+export const FILE_TOO_LARGE_TEXT = "This file is larger than 4 MB.";
+export const DOCUMENT_ERROR_TEXT = "Something went wrong with your document. Please try again.";
+export const DOCUMENTS_LOAD_ERROR_TEXT = "Your documents could not be loaded, so answers will not use them. Reload the page to try again.";
+export const DOCUMENTS_UNAVAILABLE_TEXT = "Documents are not available right now.";
+export const UPLOAD_VISITOR_LIMIT_TEXT = "You have reached the upload limit of 10 files in 24 hours.";
+export const UPLOAD_DAILY_LIMIT_TEXT = "Today's uploads for this demo are used up. Please come back tomorrow.";

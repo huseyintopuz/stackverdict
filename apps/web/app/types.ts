@@ -29,6 +29,12 @@ export interface ChatMessageView {
   error?: string;
 }
 
+/** An uploaded document as the UI shows it. */
+export interface DocumentView {
+  id: string;
+  title: string;
+}
+
 /** One raw Server-Sent Event: the event name and its (joined) data lines. */
 export interface SseMessage {
   event: string;

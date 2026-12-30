@@ -1,20 +1,24 @@
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { ChatButton } from "./chat-button";
 import { INPUT_PLACEHOLDER } from "./constants";
 
 interface ChatInputProps {
   busy: boolean;
+  /** False while a document is being read, so the answer does not miss it. */
+  canSend: boolean;
   onSend: (text: string) => void;
   onStop: () => void;
+  /** Shown before the text box. */
+  children: ReactNode;
 }
 
-export function ChatInput({ busy, onSend, onStop }: ChatInputProps) {
+export function ChatInput({ busy, canSend, onSend, onStop, children }: ChatInputProps) {
   const [input, setInput] = useState("");
   const text = input.trim();
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!text || busy) return;
+    if (!text || busy || !canSend) return;
     onSend(text);
     setInput("");
   }
@@ -28,6 +32,7 @@ export function ChatInput({ busy, onSend, onStop }: ChatInputProps) {
   return (
     <form onSubmit={handleSubmit}>
       <div className="flex gap-2">
+        {children}
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -38,7 +43,7 @@ export function ChatInput({ busy, onSend, onStop }: ChatInputProps) {
         {busy ? (
           <ChatButton onClick={onStop}>Stop</ChatButton>
         ) : (
-          <ChatButton type="submit" disabled={!text}>
+          <ChatButton type="submit" disabled={!text || !canSend}>
             Ask
           </ChatButton>
         )}
