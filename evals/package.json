@@ -11,6 +11,8 @@
     "build": "echo 'nothing to build'"
   },
   "dependencies": {
+    "@stackverdict/db": "workspace:*",
+    "@stackverdict/documents": "workspace:*",
     "@stackverdict/llm": "workspace:*",
     "@stackverdict/tools": "workspace:*",
     "yaml": "^2.9.1",

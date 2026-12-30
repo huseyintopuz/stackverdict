@@ -19,14 +19,24 @@ export function createAnswerState(): AnswerState {
 }
 
 /**
- * The model often links pages in its text instead of sending citations. Only pages a search
- * really returned count, so a URL the model made up never becomes a source.
+ * The model often names its sources in the text instead of sending citations. Only what a search
+ * really returned counts, so a URL or page the model made up never becomes a source.
  */
-export function* linkedSources(state: AnswerState): Generator<StreamEvent> {
+export function* namedSources(state: AnswerState): Generator<StreamEvent> {
   for (const [url] of state.text.matchAll(/https?:\/\/[^\s<>()[\]"]+/g)) {
     const title = state.foundPages.get(url);
     if (title !== undefined) yield* sourceEvent(url, title, state);
   }
+  for (const [id, passage] of state.foundPassages) {
+    if (namesPage(state.text, passage)) yield* passageEvent(id, null, state);
+  }
+}
+
+/** Matches "policy.pdf, page 4" in any language ("sayfa 4"): the title, at most one word, the number. */
+function namesPage(text: string, { title, page }: Passage): boolean {
+  if (page === null) return text.includes(title);
+  const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`${escaped}[\`"*_]*,?\\s*\\p{L}*\\.?\\s*${page}(?!\\d)`, "u").test(text);
 }
 
 export function* sourceEvent(url: string, title: string | null, { cited }: AnswerState): Generator<StreamEvent> {
@@ -35,14 +45,14 @@ export function* sourceEvent(url: string, title: string | null, { cited }: Answe
   yield { type: "source", url, title: title || url };
 }
 
-export function* passageEvent(id: string, quote: string, { cited, foundPassages }: AnswerState): Generator<StreamEvent> {
+export function* passageEvent(id: string, quote: string | null, { cited, foundPassages }: AnswerState): Generator<StreamEvent> {
   const passage = foundPassages.get(id);
   if (!passage) return;
   const { title, page } = passage;
   const key = JSON.stringify([title, page]);
   if (cited.has(key)) return;
   cited.add(key);
-  yield { type: "passage", title, page, quote: shorten(quote.trim()) };
+  yield { type: "passage", title, page, quote: quote && shorten(quote.trim()) };
 }
 
 function shorten(text: string): string {

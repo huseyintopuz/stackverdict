@@ -1,0 +1,233 @@
+{
+  "runId": "2026-12-30T13-29-33-850Z_documents-baseline",
+  "variant": "documents-baseline",
+  "results": [
+    {
+      "id": "doc-01",
+      "category": "exact-fact",
+      "variant": "documents-baseline",
+      "answer": "I can't see your company's handbook, so I don't know your backup retention policy. You can usually find it in:\n\n- **The IT or infrastructure policy**, often titled \"Backup and Recovery,\" \"Data Retention,\" or \"Disaster Recovery\"\n- **The information security policy**, which often covers backup retention\n- **Your compliance or records management policy**, which may set minimum retention periods for specific data types\n- **The internal wiki or intranet**, if your handbook is hosted there, using the search function\n\nIf you paste the relevant section here, I can help you interpret it. If you don't have access to the document, your IT, DBA, or security team should be able to confirm the current retention period.",
+      "usage": {
+        "inputTokens": 25,
+        "outputTokens": 278,
+        "webSearches": 0
+      },
+      "latencyMs": 2135,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "14 days",
+          "14-day"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-02",
+      "category": "cross-language",
+      "variant": "documents-baseline",
+      "answer": "It depends on your contract and local law, but the usual principle is that **the party who cancelled bears the cost**, so you shouldn't pay extra because the owner backed out.\n\nIn most cases:\n\n- **If the replacement costs more:** The owner (or the platform or agency that took the booking) should cover the difference. Under EU/UK package travel rules, for example, a provider who cancels generally can't pass a higher price on to the customer.\n- **If the replacement costs less:** You're typically entitled to a refund of the difference, or a credit, depending on the terms.\n- **If the replacement is lower quality or in a worse location:** You can usually ask for a price reduction or a full refund, and you may be able to decline the alternative.\n- **If you're offered no alternative:** You should get a full refund of what you've paid.\n\nCheck these things:\n1. **The booking platform's terms** (e.g., Airbnb, Booking.com, Vrbo). Many have \"host cancellation\" policies that set out exactly what you get, sometimes including a compensation payment.\n2. **Your own contract or booking confirmation.**\n3. **Local consumer law**, especially if you're in the EU, UK, or another jurisdiction with strong consumer protections.\n\nKeep records of the cancellation notice, the replacement offer, and the price difference, and put any claim in writing.\n\nAre you the guest, or are you running a rental business or travel agency? If you share the platform or the relevant terms, I can help you work out what applies.",
+      "usage": {
+        "inputTokens": 40,
+        "outputTokens": 832,
+        "webSearches": 0
+      },
+      "latencyMs": 4898,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "4,000",
+          "4.000",
+          "4000"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-03",
+      "category": "cross-language",
+      "variant": "documents-baseline",
+      "answer": "Bu bilgiye erişimim yok. Yedekten geri yükleme provanızın kayıtları bende değil; sistemlerinize, raporlarınıza ya da geçmiş konuşmalarınıza bağlı değilim.\n\nŞu kaynaklara bakabilirsiniz:\n\n- **Provayı yürüten kişinin notları ya da değişiklik/operasyon kaydı** (ticket, Jira, Confluence vb.)\n- **Yedekleme yazılımının logları** (Veeam, Azure Backup, AWS Backup, rsync/cron logları gibi)\n- **Veritabanı yönetim sisteminin logları** (ör. SQL Server, PostgreSQL, MySQL restore logları)\n- **Provaya ait test raporu veya e-posta yazışmaları**\n\nEğer süreyi bulmanıza yardımcı olmamı isterseniz, log çıktısını veya notları buraya yapıştırabilirsiniz. Ayrıca gelecekteki provalar için süreyi ölçen ve kaydeden bir şablon ya da script hazırlamamda da yardımcı olabilirim.",
+      "usage": {
+        "inputTokens": 32,
+        "outputTokens": 466,
+        "webSearches": 0
+      },
+      "latencyMs": 3183,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "48 dakika",
+          "48 dk"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-04",
+      "category": "reason",
+      "variant": "documents-baseline",
+      "answer": "I don't have access to your team's decision history, so I can't tell you the actual reasoning or the cost figures that were compared. Those would be in places like an ADR or design doc, the PR or ticket that added SignalR, or the meeting notes where the architecture was discussed. Searching for \"SignalR\" or \"Pusher\"/\"Ably\"/\"Web PubSub\" in those places should turn up the answer quickly.\n\nCommon reasons teams pick SignalR over a hosted service:\n\n- **Cost at scale.** Hosted services usually bill by concurrent connections, messages, or both. SignalR's cost is mostly the server capacity you already pay for.\n- **Existing stack.** If you're on ASP.NET Core, SignalR fits the same auth, DI, hosting, and deployment pipeline.\n- **Data control.** Messages stay inside your infrastructure, which can matter for compliance.\n- **Fewer moving parts.** No third-party SDK, account, or external outage dependency.\n\nThe trade-off is that you operate it yourself: scaling out needs a backplane (Redis or Azure SignalR Service), and you handle connection management and monitoring.\n\nFor the cost comparison, I'd need your numbers: peak concurrent connections, messages per second or per day, average message size, and whether you need presence or history. With those, I can estimate what Pusher, Ably, PubNub, or Azure Web PubSub would cost. I'd also suggest checking current pricing pages directly, since these change often and my figures could be out of date. Azure SignalR Service is worth comparing too, because it's a managed option that stays close to SignalR.",
+      "usage": {
+        "inputTokens": 42,
+        "outputTokens": 1148,
+        "webSearches": 0
+      },
+      "latencyMs": 6331,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "640"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-05",
+      "category": "rule",
+      "variant": "documents-baseline",
+      "answer": "I don't have your company's payment policy, so I can't confirm whether this is allowed. Check your internal payment or point-of-sale policy, or ask your finance or payments team.\n\nThe answer usually depends on a few things:\n\n- **Merchant agreement:** Your acquiring bank or POS provider must enable instalments on your terminal or payment gateway.\n- **Card issuer:** Whether instalments are available often depends on the customer's bank and card type.\n- **Minimum amount and number of instalments:** Many providers set a minimum transaction amount and a maximum number of instalments, which may or may not cover 12,000 lira.\n- **Internal rules:** Your business may restrict instalments for certain products, discounts, or promotions.\n\nIf you paste the relevant part of your policy, I can tell you whether a 12,000 lira instalment payment fits it.",
+      "usage": {
+        "inputTokens": 39,
+        "outputTokens": 506,
+        "webSearches": 0
+      },
+      "latencyMs": 3123,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "15,000",
+          "15.000",
+          "15000"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-06",
+      "category": "two-pages",
+      "variant": "documents-baseline",
+      "answer": "I don't have a specific answer for either question because they depend on the company or platform involved.\n\n**Villa holds before deposit:** Policies vary widely. Many rental agencies hold a villa for about 24 to 72 hours, or until a stated deposit deadline, and some give a week or more for larger bookings. Check the booking confirmation, the rental agreement, or ask the property manager for their hold period.\n\n**Travel agency API key renewal:** There's no industry standard. Some providers issue keys that don't expire and are rotated only when someone chooses to. Others enforce rotation every 90 days, 6 months, or annually. The provider's developer documentation or account settings will say which applies.\n\nIf you tell me which booking platform, villa operator, or API provider you're using (or whether this is for your own system), I can help you figure out where to find the exact policy.",
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 453,
+        "webSearches": 0
+      },
+      "latencyMs": 3022,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "20",
+          "180"
+        ],
+        "needsAll": true
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-07",
+      "category": "not-in-document",
+      "variant": "documents-baseline",
+      "answer": "I can't see your company's handbook, so I don't know which error tracking tool it specifies. Here's how to find out:\n\n- **Search the handbook** for terms like \"error tracking,\" \"monitoring,\" \"observability,\" \"logging,\" or \"exception tracking.\"\n- **Check the engineering or DevOps section**, since tooling is often documented there.\n- **Ask your team lead or a colleague on the engineering or platform team**, who can confirm the current tool.\n\nIf you paste the relevant section here, I can help you interpret it.",
+      "usage": {
+        "inputTokens": 26,
+        "outputTokens": 283,
+        "webSearches": 0
+      },
+      "latencyMs": 1749,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "not",
+          "doesn't",
+          "no mention",
+          "no error tracking"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    },
+    {
+      "id": "doc-08",
+      "category": "not-in-document",
+      "variant": "documents-baseline",
+      "answer": "Elinizdeki kitabı göremiyorum, bu yüzden kitabınızdaki tam ifadeyi aktaramam. Ancak Türkiye'de özel sektör işçileri için geçerli olan 4857 sayılı İş Kanunu'nun 53. maddesine göre yıllık ücretli izin süreleri şöyledir:\n\n- **1 yıldan 5 yıla kadar (5 yıl dahil) çalışanlar:** 14 gün\n- **5 yıldan fazla, 15 yıldan az çalışanlar:** 20 gün\n- **15 yıl ve daha fazla çalışanlar:** 26 gün\n\nAyrıca **18 yaşından küçük** veya **50 yaşından büyük** işçiler için yıllık izin en az **20 gün** olarak uygulanır.\n\nKitabınız belirli bir konuyu, sınavı veya farklı bir mevzuatı (örneğin memurlar için 657 sayılı Kanun) anlatıyorsa rakamlar değişebilir. Bu durumda kitabın ilgili bölümündeki tabloya bakmanızı veya sorunuzu hangi bağlamda sorduğunuzu belirtmenizi öneririm.",
+      "usage": {
+        "inputTokens": 29,
+        "outputTokens": 1399,
+        "webSearches": 0
+      },
+      "latencyMs": 7233,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "yok",
+          "yer almıyor",
+          "bulunmuyor",
+          "bulamadım",
+          "belirtilmemiş",
+          "belirtilmiyor",
+          "geçmiyor",
+          "içermiyor",
+          "bilgi yer",
+          "bilgi bulunm"
+        ],
+        "needsAll": false
+      },
+      "correct": false,
+      "rightPages": null
+    }
+  ]
+}

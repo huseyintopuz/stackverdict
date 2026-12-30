@@ -31,3 +31,17 @@ Model `claude-haiku-5-5`, `dataset.fresh.v0.yaml`, one run per question.
 
 An earlier `--tools` run stopped on a GitHub rate limit in the grader and saved no results. The
 runner now reads expected values before the first model call.
+
+## v0.3 — document questions, raw model vs document search (2026-12-30)
+
+Model `claude-haiku-5-5`, `dataset.documents.v0.yaml`, one run per question.
+
+| File | Variant | Questions |
+|---|---|---|
+| `2026-12-30T13-29-33-850Z_documents-baseline.json` | raw model | doc-01 to doc-08 |
+| `2026-12-30T13-30-17-817Z_documents.json` | `--documents` | doc-01 to doc-08 |
+| `2026-12-30T13-35-48-571Z_documents-named-pages.json` | `--documents`, after pages named in the text became sources | doc-01, doc-05, doc-06 |
+
+An earlier raw-model run is left out: three of its questions could be hit by listing common practice
+("often 50%"), so they were replaced with questions that have unusual values. The raw model's
+answers to doc-07 and doc-08 are not counted in the README, because it had no document to check.

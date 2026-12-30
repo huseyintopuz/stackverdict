@@ -52,8 +52,8 @@ export type StreamEvent =
   | { type: "tool"; id: string; name: string; status: ToolStatus }
   /** A web page the answer cites. Sent once per URL, always http(s). */
   | { type: "source"; url: string; title: string }
-  /** A page of an uploaded document the answer cites. Sent once per page. */
-  | { type: "passage"; title: string; page: number | null; quote: string }
+  /** A page of an uploaded document the answer cites, sent once. Without a quote the answer only names it. */
+  | { type: "passage"; title: string; page: number | null; quote: string | null }
   | {
       type: "done";
       /** Summed over every request the answer needed (one per tool round). */

@@ -85,6 +85,12 @@ importers:
 
   evals:
     dependencies:
+      '@stackverdict/db':
+        specifier: workspace:*
+        version: link:../packages/db
+      '@stackverdict/documents':
+        specifier: workspace:*
+        version: link:../packages/documents
       '@stackverdict/llm':
         specifier: workspace:*
         version: link:../packages/llm

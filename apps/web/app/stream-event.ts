@@ -13,7 +13,7 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
     status: z.enum(["running", "done", "failed"]),
   }),
   z.object({ type: z.literal("source"), url: z.url({ protocol: /^https?$/ }), title: z.string() }),
-  z.object({ type: z.literal("passage"), title: z.string(), page: z.number().nullable(), quote: z.string() }),
+  z.object({ type: z.literal("passage"), title: z.string(), page: z.number().nullable(), quote: z.string().nullable() }),
   z.object({
     type: z.literal("done"),
     model: z.string(),

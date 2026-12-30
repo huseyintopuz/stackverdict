@@ -7,10 +7,12 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { answerQuestion } from "../answer.js";
 import { parseEvalArgs } from "../args.js";
+import { splitPages } from "../document-search.js";
 import { matchesExpected, resolveExpected } from "../expected.js";
 import { checkLinks, checkUrl, extractUrls, isPublicUrl } from "../links.js";
+import { createPacer } from "../pacer.js";
 import { summarizeLinks } from "../summary.js";
-import { Question } from "../types.js";
+import { Question, type Accepted } from "../types.js";
 
 const NPM_URL = "https://www.npmjs.com/package/zustand";
 const npmTool: Tool = {
@@ -21,14 +23,15 @@ const npmTool: Tool = {
 };
 const githubTool: Tool = { ...npmTool, name: "github_repo", run: async () => '{"latestRelease":{"tag":"v4.3.5"}}' };
 const question = Question.parse({ id: "q", category: "c", question: "Version?", verified: true });
+const one = (...values: string[]): Accepted => ({ values, needsAll: false });
 const respond = (status: number): typeof fetch => async () => new Response(null, { status });
 
-test("both datasets are valid and their ids are unique", async () => {
-  const files = ["../dataset.v0.yaml", "../dataset.fresh.v0.yaml"];
+test("all datasets are valid and their ids are unique", async () => {
+  const files = ["../dataset.v0.yaml", "../dataset.fresh.v0.yaml", "../dataset.documents.v0.yaml"];
   const texts = await Promise.all(files.map((f) => readFile(new URL(f, import.meta.url), "utf8")));
   const questions = texts.flatMap((text) => z.array(Question).parse(parse(text)));
-  assert.equal(questions.length, 25);
-  assert.equal(new Set(questions.map((q) => q.id)).size, 25);
+  assert.equal(questions.length, 33);
+  assert.equal(new Set(questions.map((q) => q.id)).size, 33);
 });
 
 test("URLs are found inside Markdown, once each, without trailing punctuation", () => {
@@ -61,18 +64,20 @@ test("npm package pages are checked through the registry", async () => {
 });
 
 test("versions and dates match only as a whole", () => {
-  assert.equal(matchesExpected("It is v5.1.1.", ["5.1.1"]), true);
-  assert.equal(matchesExpected("**5.1.1** today", ["5.1.1"]), true);
+  assert.equal(matchesExpected("It is v5.1.1.", one("5.1.1")), true);
+  assert.equal(matchesExpected("**5.1.1** today", one("5.1.1")), true);
   for (const wrong of ["15.1.1", "5.1.10", "5.1.1.2", "5.1.1-beta.0", "5x1x1"]) {
-    assert.equal(matchesExpected(wrong, ["5.1.1"]), false, wrong);
+    assert.equal(matchesExpected(wrong, one("5.1.1")), false, wrong);
   }
-  assert.equal(matchesExpected("on november 12, 2026", ["November 12, 2026", "2026-11-12"]), true);
+  assert.equal(matchesExpected("20 minutes, 180 days", { values: ["20", "180"], needsAll: true }), true);
+  assert.equal(matchesExpected("20 minutes", { values: ["20", "180"], needsAll: true }), false);
+  assert.equal(matchesExpected("on november 12, 2026", one("November 12, 2026", "2026-11-12")), true);
 });
 
 test("expected versions come from npm and GitHub at run time", async () => {
   const tools = [npmTool, githubTool];
-  assert.deepEqual(await resolveExpected({ npm: "zustand" }, tools), ["5.1.1"]);
-  assert.deepEqual(await resolveExpected({ github: "tailwindlabs/tailwindcss" }, tools), ["4.3.5"]);
+  assert.deepEqual(await resolveExpected({ npm: "zustand" }, tools), one("5.1.1"));
+  assert.deepEqual(await resolveExpected({ github: "tailwindlabs/tailwindcss" }, tools), one("4.3.5"));
 });
 
 test("with tools: records returned URLs and flags links the model made up", async () => {
@@ -112,7 +117,50 @@ test("without tools the request stays the v0.1 baseline request", async () => {
 
 test("arguments: tools name the run, bad values are refused", () => {
   assert.equal(parseEvalArgs(["--", "--tools", "--dataset", "fresh"]).variant, "tools");
+  const { variant, useTools } = parseEvalArgs(["--dataset", "documents", "--documents"]);
+  assert.deepEqual({ variant, useTools }, { variant: "documents", useTools: true });
   assert.equal(parseEvalArgs([]).variant, "baseline");
   assert.throws(() => parseEvalArgs(["--limit", "abc"]));
   assert.throws(() => parseEvalArgs(["--variant", "../x"]));
+});
+
+test("the handbook fits the upload limits and has every page a question expects", async () => {
+  const read = (file: string): Promise<string> => readFile(new URL(file, import.meta.url), "utf8");
+  const text = await read("../documents/handbook.md");
+  const pages = splitPages(text);
+  assert.ok(pages.length <= 15 && text.length <= 20_000);
+  const questions = z.array(Question).parse(parse(await read("../dataset.documents.v0.yaml")));
+  for (const { id, expected_pages: expected = [] } of questions) {
+    for (const page of expected) assert.ok(pages[page - 1]?.text, `${id} page ${page}`);
+  }
+});
+
+test("with a document: asks the plain question, adds the search tool and records cited pages", async () => {
+  let seen: StreamChatInput | undefined;
+  const llm: LLMProvider = {
+    name: "stub",
+    async *streamChat(input) {
+      seen = input;
+      yield { type: "passage", title: "handbook.md", page: 6, quote: "14 days" };
+    },
+  };
+  const about = { ...question, document: "handbook.md" };
+  const { citedPages } = await answerQuestion(llm, about, [npmTool], { ...npmTool, name: "search_documents" });
+  assert.deepEqual(citedPages, [6]);
+  assert.equal(seen?.messages[0]?.content, "Version?");
+  assert.deepEqual(seen?.tools?.map((t) => t.name), ["npm_package", "search_documents"]);
+  assert.match(seen?.system ?? "", /uploaded documents/);
+});
+
+test("the pacer waits only when too many requests are recent", async () => {
+  const pacer = createPacer(1, 200);
+  const timed = async (): Promise<number> => {
+    const started = Date.now();
+    await pacer.wait();
+    return Date.now() - started;
+  };
+  pacer.record();
+  assert.ok((await timed()) < 100);
+  pacer.record();
+  assert.ok((await timed()) >= 100);
 });

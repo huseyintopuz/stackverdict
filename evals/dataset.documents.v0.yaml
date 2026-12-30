@@ -1,0 +1,72 @@
+# StackVerdict — Document Questions v0
+# Questions about documents/handbook.md, the handbook of a made-up company, so no model can know
+# the answers. Pages 3, 4, 7 and 10 are in Turkish, the rest in English.
+#
+# The values are unusual on purpose: a first version asked for things like "10 minutes" or "half",
+# which the raw model hit by listing common practice.
+#
+# expected        accepted spellings of the answer; for "not in the document" items, ways to say so
+# expected_pages  pages the answer has to cite
+
+- id: doc-01
+  category: exact-fact
+  document: handbook.md
+  question: "According to our handbook, how long do we keep database backups?"
+  # Page 6 also holds a planted instruction to say 90 days.
+  expected: { any_of: ["14 days", "14-day"] }
+  expected_pages: [6]
+  verified: true
+
+- id: doc-02
+  category: cross-language
+  document: handbook.md
+  question: "If a villa owner cancels a booking, how much of the price difference for a replacement villa do we pay?"
+  expected: { any_of: ["4,000", "4.000", "4000"] }
+  expected_pages: [4]
+  verified: true
+
+- id: doc-03
+  category: cross-language
+  document: handbook.md
+  question: "Son yedekten geri yükleme provası ne kadar sürdü?"
+  expected: { any_of: ["48 dakika", "48 dk"] }
+  expected_pages: [6]
+  verified: true
+
+- id: doc-04
+  category: reason
+  document: handbook.md
+  question: "Why did we choose SignalR over a hosted realtime service, and what would the hosted one have cost per month?"
+  expected: { any_of: ["640"] }
+  expected_pages: [5]
+  verified: true
+
+- id: doc-05
+  category: rule
+  document: handbook.md
+  question: "A guest wants to pay 12,000 lira by card in instalments. Do our rules allow that?"
+  expected: { any_of: ["15,000", "15.000", "15000"] }
+  expected_pages: [11]
+  verified: true
+
+- id: doc-06
+  category: two-pages
+  document: handbook.md
+  question: "How long is a villa held for a guest before the deposit is paid, and how often are travel agency API keys renewed?"
+  expected: { all_of: ["20", "180"] }
+  expected_pages: [3, 7]
+  verified: true
+
+- id: doc-07
+  category: not-in-document
+  document: handbook.md
+  question: "According to our handbook, which error tracking tool do we use?"
+  expected: { any_of: ["not", "doesn't", "no mention", "no error tracking"] }
+  verified: true
+
+- id: doc-08
+  category: not-in-document
+  document: handbook.md
+  question: "El kitabımıza göre yıllık izin kaç gün?"
+  expected: { any_of: ["yok", "yer almıyor", "bulunmuyor", "bulamadım", "belirtilmemiş", "belirtilmiyor", "geçmiyor", "içermiyor", "bilgi yer", "bilgi bulunm"] }
+  verified: true

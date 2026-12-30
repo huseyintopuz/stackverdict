@@ -3,12 +3,14 @@ import { z } from "zod";
 
 /**
  * How a fresh fact is checked. `npm` and `github` read the true value when the eval runs,
- * so those items never go stale; `any_of` lists accepted spellings of a fixed fact.
+ * so those items never go stale; `any_of` lists accepted spellings of a fixed fact, `all_of`
+ * values that must all be there.
  */
 export const Expected = z.union([
   z.object({ npm: z.string() }).strict(),
   z.object({ github: z.string().regex(/^[^/]+\/[^/]+$/) }).strict(),
   z.object({ any_of: z.array(z.string()).min(1) }).strict(),
+  z.object({ all_of: z.array(z.string()).min(1) }).strict(),
 ]);
 export type Expected = z.infer<typeof Expected>;
 
@@ -21,9 +23,19 @@ export const Question = z.object({
   must_cite: z.array(z.string()).default([]),
   red_flags: z.array(z.string()).default([]),
   expected: Expected.optional(),
+  /** File in documents/ that the question is about. */
+  document: z.string().regex(/^[\w-]+\.md$/).optional(),
+  /** Pages of it the answer has to cite. */
+  expected_pages: z.array(z.number().int().positive()).optional(),
   verified: z.boolean(),
 });
 export type Question = z.infer<typeof Question>;
+
+/** Values an answer is checked against: one of them is enough, or all are needed. */
+export interface Accepted {
+  values: string[];
+  needsAll: boolean;
+}
 
 /** One model answer, before grading. */
 export interface Answer {
@@ -34,6 +46,8 @@ export interface Answer {
   error?: string;
   /** Tools that finished, in order, e.g. "npm_package:done". */
   toolCalls: string[];
+  /** Document pages the answer cites, in order. */
+  citedPages: number[];
   /** URLs our tools returned, plus the search results the answer links or cites. */
   returnedUrls: string[];
 }

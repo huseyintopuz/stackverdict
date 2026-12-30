@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { createAnswerState, linkedSources, passageEvent, sourceEvent, type AnswerState } from "./answer-sources.js";
+import { createAnswerState, namedSources, passageEvent, sourceEvent, type AnswerState } from "./answer-sources.js";
 import { ANSWER_TIMEOUT_MS, DEFAULT_MAX_TOKENS, MAX_TOOL_ROUNDS } from "./constants.js";
 import { runTool, type ToolOutcome } from "./run-tool.js";
 import { withTimeout } from "./signals.js";
@@ -58,7 +58,7 @@ export class AnthropicProvider implements LLMProvider {
       const { stop_reason: stopReason, content } = reply;
       // Any other stop (max_tokens, refusal, ...) can leave a half-written call: never run it.
       if (isLast || (stopReason !== "tool_use" && stopReason !== "pause_turn")) {
-        yield* linkedSources(state);
+        yield* namedSources(state);
         return { usage, stopReason };
       }
 

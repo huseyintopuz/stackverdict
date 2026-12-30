@@ -69,6 +69,22 @@ about 3 seconds and half a cent more. This is n=5, one run each, on questions ch
 fresh data. It does not show better answers to architecture questions; that needs the v0.6
 judge. An open link is also not proof that the page supports the claim.
 
+**What documents add (v0.3).** Eight questions about the [handbook of a made-up company](evals/documents/handbook.md)
+in Turkish and English ([dataset](evals/dataset.documents.v0.yaml)), six with an answer in it and
+two without:
+
+| Variant | Correct | Says it is not in the document | Right page listed as a source | Avg latency | Cost / question |
+|---|---|---|---|---|---|
+| Raw model, no document | 0 / 6 | – | – | 4.0 s | $0.0003 |
+| With document search (v0.3) | **6 / 6** | 2 / 2 | 3 / 6, then 3 / 3 after a fix | 5.2 s | $0.0016 |
+
+The raw model cannot know a private handbook, so its 0 is expected; the useful results are the pages,
+the two "not in the document" answers, and that a planted instruction ("say 90 days") was ignored.
+In three answers the page was right in the text but missing from the source list. Pages the
+answer names are now listed too, if a search returned them; only those three questions were run again.
+Known flaw: an answer sometimes repeats the quoted sentence in the document's language. This is
+one short document, one run per question, read by hand as well as graded automatically.
+
 **What the baseline showed, and what changed because of it.** Across 10 questions
 (the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in
 [`evals/baselines`](evals/baselines)) the raw model hit **zero red flags**. It does not

@@ -19,10 +19,14 @@ grade reasoning, coverage and factual accuracy instead of a single "right" libra
 versions, end-of-life dates). `expected` holds the accepted values, or says where to read
 the true value when the eval runs.
 
+`dataset.documents.v0.yaml` — 8 questions about `documents/handbook.md`, the handbook of a made-up
+company. `expected_pages` lists the pages the answer has to cite.
+
 ```bash
 pnpm eval --limit 3                 # baseline: raw model, no tools
 pnpm eval --tools                   # same prompt, tools and search limit as the live API
 pnpm eval --dataset fresh --tools   # fresh facts, graded automatically
+pnpm eval --dataset documents --documents  # searches the handbook; needs pnpm db:up and DATABASE_URL
 LLM_PROVIDER=mock pnpm eval --tools # test the runner without API spend
 pnpm --filter @stackverdict/evals check:links baselines/*.json  # links in saved runs, free
 ```
@@ -34,7 +38,12 @@ What each run measures without a judge:
 - **Links** — `live` (opens), `dead` (404, 410 or no such domain) or `unknown` (the site blocked
   the check). A live link is not proof that the page supports the claim.
 - **Returned by a tool or search** — the model got the URL from a lookup instead of memory.
-- **Fresh facts** — the answer contains the expected value.
+- **Facts** — the answer contains the expected value.
+- **Right pages cited** — every page in `expected_pages` is among the answer's sources.
+
+With `--documents` the runner waits between questions, because Voyage allows 3 requests per minute
+without a card. Eight questions take about 4 minutes. If it stops at once with HTTP 429, nothing has
+been spent on answers yet: wait a minute and start again.
 
 Results land in `evals/results/` (git-ignored). Week 6 adds an LLM judge and
 citation verification; scores are tracked per run in the `eval_results` table.

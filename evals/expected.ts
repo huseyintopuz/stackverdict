@@ -1,6 +1,6 @@
 import type { Tool } from "@stackverdict/tools";
 import { z } from "zod";
-import type { Expected } from "./types.js";
+import type { Accepted, Expected } from "./types.js";
 
 const LOOKUP_TIMEOUT_MS = 15_000;
 
@@ -8,14 +8,19 @@ const NpmFacts = z.object({ latestVersion: z.string() });
 const GithubFacts = z.object({ latestRelease: z.object({ tag: z.string() }) });
 
 /** Accepted answers for a fresh fact; npm and GitHub values are read now. */
-export async function resolveExpected(expected: Expected, tools: Tool[]): Promise<string[]> {
-  if ("any_of" in expected) return expected.any_of;
+export async function resolveExpected(expected: Expected, tools: Tool[]): Promise<Accepted> {
+  if ("any_of" in expected) return { values: expected.any_of, needsAll: false };
+  if ("all_of" in expected) return { values: expected.all_of, needsAll: true };
+  return { values: [await readLatestVersion(expected, tools)], needsAll: false };
+}
+
+async function readLatestVersion(expected: { npm: string } | { github: string }, tools: Tool[]): Promise<string> {
   if ("npm" in expected) {
-    return [NpmFacts.parse(await lookup(tools, "npm_package", { name: expected.npm })).latestVersion];
+    return NpmFacts.parse(await lookup(tools, "npm_package", { name: expected.npm })).latestVersion;
   }
   const [owner, repo] = expected.github.split("/");
   const { latestRelease } = GithubFacts.parse(await lookup(tools, "github_repo", { owner, repo }));
-  return [latestRelease.tag.replace(/^v/, "")];
+  return latestRelease.tag.replace(/^v/, "");
 }
 
 async function lookup(tools: Tool[], name: string, input: unknown): Promise<unknown> {
@@ -30,10 +35,11 @@ async function runWithRetry(tool: Tool, input: unknown): Promise<string> {
   return attempt().catch(attempt);
 }
 
-/** True when the answer contains one accepted value as a whole: 5.1.1 does not match 15.1.1 or 5.1.10. */
-export function matchesExpected(text: string, accepted: string[]): boolean {
-  return accepted.some((value) => {
+/** True when the answer contains the accepted values as a whole: 5.1.1 does not match 15.1.1 or 5.1.10. */
+export function matchesExpected(text: string, { values, needsAll }: Accepted): boolean {
+  const isInText = (value: string): boolean => {
     const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(?<![\\d.])${escaped}(?![\\d-]|\\.\\d)`, "i").test(text);
-  });
+  };
+  return needsAll ? values.every(isInText) : values.some(isInText);
 }

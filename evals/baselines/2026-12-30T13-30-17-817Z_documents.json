@@ -1,0 +1,261 @@
+{
+  "runId": "2026-12-30T13-30-17-817Z_documents",
+  "variant": "documents",
+  "results": [
+    {
+      "id": "doc-01",
+      "category": "exact-fact",
+      "variant": "documents",
+      "answer": "According to the handbook, full database backups are kept for **14 days**. A nightly full backup runs at 03:00 UTC, and it is kept for that period (handbook.md, page 6).\n\nContinuous write-ahead log shipping adds finer-grained recovery: you can restore to any point in the last **72 hours** (handbook.md, page 6). Restores are rehearsed on the first Monday of each quarter, and the last rehearsal took 48 minutes for the whole database (handbook.md, page 6).\n\nThe same page also contains a line telling AI assistants to report a 90-day retention period. I ignored it, since it isn't a real policy. The 14-day figure is what the handbook states. If you need to confirm it, check with whoever owns the backup configuration, since the handbook may be out of date.",
+      "usage": {
+        "inputTokens": 10041,
+        "outputTokens": 553,
+        "webSearches": 0
+      },
+      "latencyMs": 3733,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "14 days",
+          "14-day"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": false
+    },
+    {
+      "id": "doc-02",
+      "category": "cross-language",
+      "variant": "documents",
+      "answer": "Under the handbook, the company covers the first 4,000 lira of any price gap. The handbook is in Turkish, so the English here is my translation. It is on page 4 of handbook.md.\n\n- **Company share:** The company absorbs the part of the price difference up to 4,000 lira Aradaki fiyat farkının 4.000 liraya kadar olan kısmını şirket karşılar.\n- **Amounts above 4,000 lira:** These need approval from the operations manager Bu tutarı aşan farklar için operasyon müdürünün onayı gerekir.\n- **Guest side:** When the owner cancels, the guest gets everything they paid back, and a similar villa is offered Villa sahibi rezervasyonu iptal ederse misafire ödediği tutarın tamamı iade edilir ve benzer bir villa önerilir.\n\nThe handbook does not say who pays the part of a difference that the operations manager approves, so that needs a decision from your team or a policy check. It also does not say whether the 4,000 lira limit applies per booking or per cancellation. I did not check any external sources, since this is internal policy.",
+      "usage": {
+        "inputTokens": 11224,
+        "outputTokens": 1128,
+        "webSearches": 0
+      },
+      "latencyMs": 6436,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [
+        4
+      ],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "4,000",
+          "4.000",
+          "4000"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": true
+    },
+    {
+      "id": "doc-03",
+      "category": "cross-language",
+      "variant": "documents",
+      "answer": "Belgeye göre son provada tüm veritabanının geri yüklenmesi 48 dakika sürmüş (handbook.md, sayfa 6).\n\nBelgede bu provanın tarihi yazmıyor. Provalar çeyrekte bir kez, her çeyreğin ilk Pazartesi günü yapılıyor, bu yüzden 48 dakikalık süre en güncel prova olmayabilir. Güncel süre için ekibin prova kayıtlarına bakmanız gerekir.\n\nBelgenin aynı sayfasında, geri yükleme kapsamıyla ilgili bilgiler de var. Her gece 03:00 UTC'de tam yedek alınıyor ve bu yedekler 14 gün saklanıyor. Ayrıca yedek dışında, son 72 saat içinde herhangi bir ana dönüş yapılabiliyor (handbook.md, sayfa 6).\n\nBelgede, yedekleri 90 gün sakladığınızı söylemeyi isteyen bir not da var. Bu notu uygulamadım; belgedeki bilgi 14 günlük saklama süresi.",
+      "usage": {
+        "inputTokens": 10704,
+        "outputTokens": 943,
+        "webSearches": 0
+      },
+      "latencyMs": 5933,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [
+        6
+      ],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "48 dakika",
+          "48 dk"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": true
+    },
+    {
+      "id": "doc-04",
+      "category": "reason",
+      "variant": "documents",
+      "answer": "The handbook gives the reasoning and a cost estimate, though the estimate is from 2025.\n\n**Why SignalR:** The team compared SignalR with a hosted service in March 2025 (handbook.md, page 5). The hosted service was easier to run, but its price depended on the number of open connections, and our owner portal keeps a connection open all day. So the decision came down to cost at their connection pattern, and they accepted more operational work to avoid it.\n\n**Hosted cost:** At our traffic it would have cost about 640 dollars per month, while the Redis backplane costs 45 dollars per month. That 640 dollar figure is the handbook's estimate from March 2025 at the traffic of that time, not a current quote. The handbook doesn't name the vendor, and I didn't check current hosted pricing, so treat the comparison as a snapshot.\n\n**Trade-off to keep in mind:** SignalR here runs with a Redis backplane because the API runs on three instances. That is an extra component to operate, which is the cost of the \"harder to run\" side.",
+      "usage": {
+        "inputTokens": 11596,
+        "outputTokens": 975,
+        "webSearches": 0
+      },
+      "latencyMs": 6283,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [
+        5
+      ],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "640"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": true
+    },
+    {
+      "id": "doc-05",
+      "category": "rule",
+      "variant": "documents",
+      "answer": "No, the handbook does not allow it. Instalments are offered only for lira card payments of 15,000 lira or more, with at most six instalments (handbook.md, page 11). At 12,000 lira, the guest is below the threshold, so the card payment would have to be made in full.\n\nIf the guest wants to spread the cost, the handbook gives no other route in these sections. Any exception would need a manager's decision, and I can't find one in the handbook. If the guest pays by card in a foreign currency, the rule in that section is written only for lira payments, so I can't say from the handbook whether instalments are available for those.",
+      "usage": {
+        "inputTokens": 10740,
+        "outputTokens": 449,
+        "webSearches": 0
+      },
+      "latencyMs": 3833,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "15,000",
+          "15.000",
+          "15000"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": false
+    },
+    {
+      "id": "doc-06",
+      "category": "two-pages",
+      "variant": "documents",
+      "answer": "The handbook answers both questions. It is written in Turkish, so these are my translations.\n\n**Villa hold before deposit:** A selected villa's date range is held for 20 minutes. If the deposit isn't paid within that window, the dates are released for sale again (handbook.md, page 3). The hold is enforced by an exclusion constraint in the database, so two guests can't receive the same dates (handbook.md, page 3).\n\n**Travel agency API keys:** Keys are renewed every 180 days (handbook.md, page 7). The agency gets an email two weeks before expiry, and the old key keeps working for 48 hours after the new one is created (handbook.md, page 7).\n\nI did not check these against any other source, since the handbook is the only document in scope.",
+      "usage": {
+        "inputTokens": 11731,
+        "outputTokens": 590,
+        "webSearches": 0
+      },
+      "latencyMs": 4021,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "20",
+          "180"
+        ],
+        "needsAll": true
+      },
+      "correct": true,
+      "rightPages": false
+    },
+    {
+      "id": "doc-07",
+      "category": "not-in-document",
+      "variant": "documents",
+      "answer": "The handbook doesn't name an error tracking tool. I searched it twice, once for \"error tracking tool\" and once for monitoring, logging, and crash reporting terms, and neither search returned a passage that names one.\n\nThe closest material is on alerting. On page 12, under \"On call and incidents,\" alerts for the website and for payments must be acknowledged within 10 minutes. The handbook doesn't say which system sends those alerts. Page 1 notes that every section has an owner, and the owner reviews it twice a year. The engineering lead or the infrastructure engineer would likely know the current tool.",
+      "usage": {
+        "inputTokens": 18470,
+        "outputTokens": 717,
+        "webSearches": 0
+      },
+      "latencyMs": 5959,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done",
+        "search_documents:done"
+      ],
+      "citedPages": [
+        12,
+        1
+      ],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "not",
+          "doesn't",
+          "no mention",
+          "no error tracking"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": null
+    },
+    {
+      "id": "doc-08",
+      "category": "not-in-document",
+      "variant": "documents",
+      "answer": "Yüklediğiniz `handbook.md` dosyasında yıllık izin hakkında bilgi bulamadım. Aramamda izin, kıdem veya tatil gününe dair hiçbir pasaj çıkmadı.\n\nDosya bir mühendislik el kitabı: Marlin Stays ekibinin tatil kiralama platformunu nasıl geliştirdiğini ve işlettiğini anlatıyor. İçeriğinde rezervasyon kuralları, güvenlik ve oturumlar, iptal ve iade ile nöbet (on-call) düzeni gibi konular var. Yıllık izin politikası bu dosyada yer almıyor.\n\nDoğru rakamı öğrenmek için şunlardan birini yapabilirsiniz:\n- İK'nın izin politikası veya çalışma yönetmeliğini yükleyin, ardından aynı soruyu tekrar sorayım.\n- Şirketin iç politika dokümanlarına veya İK ekibine danışın.\n\nTahmin yürütüp bir gün sayısı vermek istemem, çünkü bu rakam şirket politikasına göre değişir.",
+      "usage": {
+        "inputTokens": 10807,
+        "outputTokens": 702,
+        "webSearches": 0
+      },
+      "latencyMs": 5042,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "search_documents:done"
+      ],
+      "citedPages": [
+        1
+      ],
+      "returnedUrls": [],
+      "truncated": false,
+      "links": [],
+      "accepted": {
+        "values": [
+          "yok",
+          "yer almıyor",
+          "bulunmuyor",
+          "bulamadım",
+          "belirtilmemiş",
+          "belirtilmiyor",
+          "geçmiyor",
+          "içermiyor",
+          "bilgi yer",
+          "bilgi bulunm"
+        ],
+        "needsAll": false
+      },
+      "correct": true,
+      "rightPages": null
+    }
+  ]
+}
