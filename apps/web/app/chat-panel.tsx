@@ -1,34 +1,65 @@
 "use client";
 
-import { ChatInput } from "./chat-input";
+import { useState, type ReactNode } from "react";
+import { ChatComposer } from "./chat-composer";
+import { ChatHistory } from "./chat-history";
 import { ChatMessageList } from "./chat-message-list";
-import { DocumentList } from "./document-list";
+import { readChat } from "./chat-store";
+import { NEW_CHAT_TEXT } from "./constants";
 import { ProjectFactList } from "./project-fact-list";
-import { UploadButton } from "./upload-button";
-import { UsageNotice } from "./usage-notice";
+import { SidePanel } from "./side-panel";
+import type { Chat } from "./types";
 import { useApiKey } from "./use-api-key";
+import { useChatHistory } from "./use-chat-history";
 import { useChatStream } from "./use-chat-stream";
 import { useDocuments } from "./use-documents";
 import { useProjectFacts } from "./use-project-facts";
 
-export function ChatPanel() {
-  const { apiKey, saveKey, clearKey } = useApiKey();
-  const { documents, uploading, error, upload, remove } = useDocuments();
+interface ChatPanelProps {
+  /** Shown above the messages. */
+  children: ReactNode;
+}
+
+export function ChatPanel({ children }: ChatPanelProps) {
+  const keys = useApiKey();
+  const files = useDocuments();
   const { facts, saveFact, removeFact } = useProjectFacts();
-  const { messages, busy, usage, send, stop } = useChatStream({ apiKey, hasDocuments: documents.length > 0, onFact: saveFact });
+  const { chats, save, update, remove } = useChatHistory();
+  const stream = useChatStream({ apiKey: keys.apiKey, hasDocuments: files.documents.length > 0, onFact: saveFact, save, update });
+  const { chat, busy, show } = stream;
+  const [isPanelOpen, setPanelOpen] = useState(false);
+
+  function open(next: Chat | null): void {
+    setPanelOpen(false);
+    show(next);
+    window.scrollTo(0, 0);
+  }
+
+  function handleOpen(id: string): void {
+    // Opening it again would stop an answer that is still streaming.
+    if (id === chat.id) setPanelOpen(false);
+    else open(readChat(id));
+  }
+
+  function handleRemove(id: string): void {
+    remove(id);
+    if (id === chat.id) open(null);
+  }
+
   return (
-    <>
-      <ProjectFactList facts={facts} onRemove={removeFact} />
-      <ChatMessageList messages={messages} busy={busy} />
-      <div className="fixed inset-x-0 bottom-0 border-t border-border bg-bg">
-        <div className="mx-auto max-w-190 px-4 py-3">
-          <UsageNotice usage={usage} hasKey={apiKey !== ""} onSaveKey={saveKey} onClearKey={clearKey} />
-          <DocumentList documents={documents} uploading={uploading} error={error} onRemove={remove} />
-          <ChatInput busy={busy} canSend={!uploading} onSend={(text) => void send(text)} onStop={stop}>
-            <UploadButton disabled={uploading !== null} onSelect={(file) => void upload(file)} />
-          </ChatInput>
-        </div>
-      </div>
-    </>
+    <div className="md:pl-72">
+      <SidePanel isOpen={isPanelOpen} onToggle={setPanelOpen}>
+        <button type="button" onClick={() => open(null)} className="cursor-pointer rounded-[10px] border border-border px-3 py-2 text-left font-bold">
+          {NEW_CHAT_TEXT}
+        </button>
+        <ProjectFactList facts={facts} onRemove={removeFact} />
+        <ChatHistory chats={chats} currentId={chat.id} onOpen={handleOpen} onRemove={handleRemove} />
+      </SidePanel>
+      <main className="mx-auto max-w-190 px-4 pt-6 pb-72">
+        {children}
+        <ChatMessageList messages={chat.messages} busy={busy} />
+      </main>
+      <ChatComposer keys={keys} files={files} stream={stream} />
+    </div>
   );
 }

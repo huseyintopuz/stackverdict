@@ -1,4 +1,4 @@
-import { API_URL, DOCUMENT_KEY_HEADER, REMAINING_HEADER, USER_KEY_HEADER } from "./constants";
+import { API_URL, DOCUMENT_KEY_HEADER, MAX_SENT_MESSAGES, REMAINING_HEADER, USER_KEY_HEADER } from "./constants";
 import { toFreeLimitError } from "./free-limit";
 import { readSSE } from "./sse";
 import { parseStreamEvent, type StreamEvent } from "./stream-event";
@@ -49,7 +49,9 @@ async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Str
   }
 }
 
-/** Drops empty or errored turns — the API rejects empty `content`. */
+/** Drops empty or errored turns — the API rejects empty `content` — and the oldest of a long chat. */
 function toApiMessages(history: ChatMessageView[]): Pick<ChatMessageView, "role" | "content">[] {
-  return history.filter((m) => m.content.trim() && !m.error).map(({ role, content }) => ({ role, content }));
+  const latest = history.filter((m) => m.content.trim() && !m.error).slice(-MAX_SENT_MESSAGES);
+  // The model expects a question first.
+  return latest.slice(latest.findIndex(({ role }) => role === "user")).map(({ role, content }) => ({ role, content }));
 }

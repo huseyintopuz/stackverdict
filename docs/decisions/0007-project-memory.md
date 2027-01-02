@@ -24,8 +24,9 @@ to memory affects every later conversation.
   fact the user deleted would be saved again from the same conversation.
 - **Facts live in the browser** (`localStorage`) and are sent with each question as `facts`.
   Without accounts a database could not bring them to another device either, and this way the
-  server keeps no project data. The same goes for the chat history planned for the side
-  panel, so the `conversations` and `messages` tables stay unused.
+  server keeps no project data.
+- **Chat history lives there too,** one entry per chat, the latest 50. A reopened chat is sent to
+  the API like any other. The `conversations` and `messages` tables stay unused.
 - **A new SSE event, `fact`** (id, text, replacesId), tells the browser what to store. The
   chat route adds it; the provider does not know about memory. An older web page skips it.
 - **The tool is offered only when the request has `facts`,** even an empty list. A client that

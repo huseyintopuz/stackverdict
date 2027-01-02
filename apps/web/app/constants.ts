@@ -56,3 +56,14 @@ export const FACTS_STORAGE_KEY = "stackverdict.projectFacts";
 export const FACTS_LABEL = "Your project";
 export const FACTS_HELP = "Kept in this browser and sent with every question. Delete what is wrong or outdated.";
 export const SAVED_FACTS_LABEL = "Saved to your project:";
+
+/** One entry per chat: this prefix plus the chat's id. */
+export const CHAT_STORAGE_PREFIX = "stackverdict.chat.";
+export const MAX_STORED_CHATS = 50;
+export const CHAT_TITLE_CHARS = 60;
+/** The API refuses longer histories (MAX_MESSAGES in apps/api/src/schemas.ts), so only the latest are sent. */
+export const MAX_SENT_MESSAGES = 50;
+export const NEW_CHAT_TEXT = "+ New chat";
+export const CHATS_LABEL = "Chats";
+export const CHATS_HELP = "Kept in this browser only: the latest 50.";
+export const PANEL_LABEL = "Chats and project";

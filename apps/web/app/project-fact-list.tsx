@@ -12,7 +12,7 @@ interface ProjectFactListProps {
 export function ProjectFactList({ facts, onRemove }: ProjectFactListProps) {
   if (!facts.length) return null;
   return (
-    <section aria-label={FACTS_LABEL} className="mb-4 rounded-[10px] border border-border px-3 py-2 text-sm">
+    <section aria-label={FACTS_LABEL} className="rounded-[10px] border border-border px-3 py-2">
       <h2 className="font-bold">{FACTS_LABEL}</h2>
       <ul>
         {facts.map(({ id, text }) => (

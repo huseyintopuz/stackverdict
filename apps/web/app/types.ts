@@ -34,6 +34,19 @@ export interface ChatMessageView {
   error?: string;
 }
 
+/** A conversation, as shown and as stored in the browser. */
+export interface Chat {
+  id: string;
+  /** When the last question was asked, in ms. */
+  updatedAt: number;
+  messages: ChatMessageView[];
+}
+
+/** A stored chat in the side panel. */
+export interface ChatSummary extends Omit<Chat, "messages"> {
+  title: string;
+}
+
 /** Something the visitor said about their project, in their own words. */
 export interface ProjectFact {
   id: string;
