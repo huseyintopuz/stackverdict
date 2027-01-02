@@ -24,3 +24,10 @@ test("script links, raw HTML and images do not reach the page", () => {
 test("a half-streamed link does not break rendering", () => {
   assert.match(render("See [npm](https://www.npm"), /See/);
 });
+
+test("links written as HTML become links, except in code and with unsafe schemes", () => {
+  const link = '<a href="https://a.dev/x?a=1&amp;b=2">A [docs]</a>';
+  assert.match(render(`See ${link}.`), /See <a href="https:\/\/a\.dev\/x\?a=1&amp;b=2"[^>]*>A \[docs\]<\/a>\./);
+  assert.doesNotMatch(render(`\`${link}\`\n\n\`\`\`html\n${link}\n\`\`\``), /<a /);
+  assert.doesNotMatch(render('<a href="javascript:alert(1)">x</a>'), /<a /);
+});

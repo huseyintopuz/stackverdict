@@ -1,5 +1,6 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { htmlLinksToMarkdown } from "./html-links";
 import { MarkdownLink } from "./markdown-link";
 
 interface MessageMarkdownProps {
@@ -14,7 +15,7 @@ export function MessageMarkdown({ text }: MessageMarkdownProps) {
   return (
     <div className={MARKDOWN_CLASSES}>
       <Markdown remarkPlugins={[remarkGfm]} disallowedElements={["img"]} components={{ a: MarkdownLink }}>
-        {text}
+        {htmlLinksToMarkdown(text)}
       </Markdown>
     </div>
   );
