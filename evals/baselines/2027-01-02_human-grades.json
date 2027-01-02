@@ -1,0 +1,114 @@
+{
+  "gradedOn": "2027-01-02",
+  "dataset": "./dataset.v1.yaml",
+  "results": [
+    {
+      "id": "book-02",
+      "variant": "adr",
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "covered": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "book-02",
+      "variant": "chat",
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "cal-01",
+      "variant": "chat",
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "covered": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "cal-01",
+      "variant": "adr",
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "covered": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "edit-01",
+      "variant": "chat",
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "covered": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "edit-01",
+      "variant": "adr",
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "covered": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "form-01",
+      "variant": "adr",
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "covered": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "form-01",
+      "variant": "chat",
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "fw-02",
+      "variant": "adr",
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "fw-02",
+      "variant": "chat",
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "covered": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

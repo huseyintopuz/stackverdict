@@ -145,4 +145,10 @@ Judge `claude-haiku-5-5`, `dataset.v1.yaml`: the 10 answers of v0.1 and the 16 o
   caught all 6 that assert a red flag and cleared all 6 that call it wrong. Real answers are longer and less clear.
 - An earlier run read "lower-cost path" as money, could not read one answer with HTML links and missed a quote from a
   table. The point was reworded and the code fixed after that, so these runs are not unseen data.
-- Agreement with a human is not measured yet. Being repeatable does not mean being right.
+- **Agreement with a human:** the project owner graded 10 of these answers (5 questions, chosen at random, chat and ADR
+  each, not labelled) in `2027-01-02_human-grades.json`. The judge agreed on 37 of 38 points in both runs
+  (Cohen's kappa 0.93): 28 both yes, 9 both no.
+- The one difference: the `book-02` chat answer says its check is safe "under concurrency" but not that
+  check-then-insert is unsafe. The human counted that as covered, the judge did not. The prompt was left as it is.
+- This is one grader, 10 answers and only 9 points that both call missing. It covers points, not red flags, and says
+  whether a point is there, not whether the answer is good.
