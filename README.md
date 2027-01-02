@@ -8,17 +8,18 @@ documents, then writes an [Architecture Decision Record](https://adr.github.io/)
 every claim links to a source. Answers are checked by a verifier and the whole system
 is measured against a public eval set.
 
-> 🚧 Built in public, one layer per week. Current: **v0.3 — answers from your documents**. See [ROADMAP](docs/ROADMAP.md).
+> 🚧 Built in public, one layer per week. Current: **v0.4 — project memory**. See [ROADMAP](docs/ROADMAP.md).
 
 **[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
 
+Mention your stack, team size or budget once. Later conversations use it, and the side panel shows
+what is remembered, so you can delete it:
+
+![StackVerdict v0.4 remembering the stack in one chat and using it in the next](docs/demo/v0.4.gif)
+
 Add a PDF or text file and ask about it. The answer names the page it used, even when the document
-is in another language (this sample handbook page is in Turkish):
-
-![StackVerdict v0.3 reading an uploaded PDF and answering with the page number](docs/demo/v0.3.gif)
-
-For everything else it looks up npm, GitHub and the web first, and links what it found
-([v0.2 demo](docs/demo/v0.2.gif)).
+is in another language ([v0.3 demo](docs/demo/v0.3.gif)). For everything else it looks up npm, GitHub
+and the web first, and links what it found ([v0.2 demo](docs/demo/v0.2.gif)).
 
 ## Why
 
@@ -42,6 +43,10 @@ apps/web  (Next.js)  ──SSE──▶  apps/api  (Hono, Node)
 An uploaded file is split into pages and passages, and each passage is stored with its embedding.
 The model searches them with a tool, and only pages a search returned can be listed as a source. Files
 belong to one browser and stop being used after 24 hours ([ADR 0006](docs/decisions/0006-document-rag.md)).
+
+What the assistant remembers about your project, and your earlier chats, stay in your browser. The model
+can only save words you wrote in your latest message, so a document or web page cannot plant a memory
+([ADR 0007](docs/decisions/0007-project-memory.md)).
 
 Planned agent graph (week 5+): `planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
 
