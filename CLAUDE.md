@@ -189,6 +189,7 @@ pnpm db:generate / db:migrate   # Drizzle migrations
 pnpm eval --limit 3             # baseline eval run
 pnpm eval:memory / eval:saving  # project memory: is it used / is it saved every time
 pnpm eval:adr --ids pay-01      # chat answer vs ADR, up to $0.06 per question
+pnpm eval:judge baselines/x.json  # grades saved answers, about $0.0006 each
 ```
 
 - Deploy: two Vercel projects, web (root `apps/web`) and API (root `apps/api`, `vercel.json`) — see `docs/DEPLOY.md`. New API env vars must also be set in the API's Vercel project.

@@ -63,3 +63,19 @@ export interface LinkCheck {
   /** A tool or search returned this URL during the answer; null when that was not recorded. */
   returned: boolean | null;
 }
+
+/** The judge's decision on one point or red flag. */
+export interface Decision {
+  yes: boolean;
+  quote: string;
+  /** The judge said yes, but its quote is not in the answer. Counted as no. */
+  unproven: boolean;
+}
+
+export interface Verdict {
+  points: Decision[];
+  redFlags: Decision[];
+  usage: Usage;
+  /** Without a usable reply there is no grade, which is not the same as a low one. */
+  error?: string;
+}

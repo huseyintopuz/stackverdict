@@ -1,0 +1,1089 @@
+{
+  "runId": "2027-01-02T18-28-13-562Z_judge",
+  "dataset": "./dataset.v1.yaml",
+  "judge": "claude-haiku-5-5",
+  "results": [
+    {
+      "file": "2026-12-14T18-04-47-380Z_baseline.json",
+      "id": "rt-01",
+      "variant": "baseline",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "It's the native real-time layer for ASP.NET Core, so auth, groups, scale-out, and fallback transports work without extra infrastructure.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Socket.io | No official server; requires a Node sidecar or immature .NET ports",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Chat needs client-to-server events such as typing, read markers, and presence. You could send those as plain POSTs, but you'd be building a second channel",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "use the Redis backplane, or Azure SignalR Service if you want managed connection handling.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2787,
+        "outputTokens": 286,
+        "webSearches": 0
+      },
+      "cost": 0.0004217
+    },
+    {
+      "file": "2026-12-14T18-04-47-380Z_baseline.json",
+      "id": "fw-01",
+      "variant": "baseline",
+      "covered": 2,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Each interactive widget hydrates independently, and everything else ships as static HTML with no JS.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The Node adapter runs SSR on your Coolify Node setup.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1864,
+        "outputTokens": 473,
+        "webSearches": 0
+      },
+      "cost": 0.00042290000000000003
+    },
+    {
+      "file": "2026-12-14T18-04-47-380Z_baseline.json",
+      "id": "fw-02",
+      "variant": "baseline",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "CRA is deprecated.** The React team has said CRA is no longer recommended for new projects and is sunsetting it",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Your app is already a client-side SPA.** Vite produces static assets and keeps the SPA model.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "**Rename env vars:** `REACT_APP_*` becomes `VITE_*`",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Next.js is the better choice if you later need public, SEO-sensitive pages, server components, or framework-managed data fetching in the same codebase.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1804,
+        "outputTokens": 679,
+        "webSearches": 0
+      },
+      "cost": 0.0005199
+    },
+    {
+      "file": "2026-12-14T18-04-47-380Z_baseline.json",
+      "id": "df-01",
+      "variant": "baseline",
+      "covered": 3,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Running both indefinitely is the worst option: two caches, duplicate requests, and inconsistent staleness and invalidation.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Its main advantages are a smaller bundle and a simpler API.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Migrate by domain** (contacts, deals, activities), with all reads and mutations for a domain moving together.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2226,
+        "outputTokens": 636,
+        "webSearches": 0
+      },
+      "cost": 0.0005406
+    },
+    {
+      "file": "2026-12-14T18-04-47-380Z_baseline.json",
+      "id": "rt-02",
+      "variant": "baseline",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "By default the delays are 0, 2, 10, and 30 seconds, and then it gives up and the connection moves to the Disconnected state.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "that retries indefinitely with exponential backoff and jitter, capped at around 30–60s",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Messages sent while disconnected are never delivered to this client. SignalR doesn't replay them.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "On app resume or network change (e.g., Wi‑Fi ↔ cellular), check the connection state and reconnect immediately instead of waiting for backoff.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2432,
+        "outputTokens": 1407,
+        "webSearches": 0
+      },
+      "cost": 0.0009467
+    },
+    {
+      "file": "2026-12-14T18-13-43-980Z_baseline.json",
+      "id": "pay-01",
+      "variant": "baseline",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Stripe is usually not an option for a Turkish-registered merchant",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Required and well supported for Turkish-issued cards. Expect it on most transactions.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "You can usually handle these as pre-authorizations or as separate charge-and-refund flows.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Foreign cards are accepted too, though with more limits.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2088,
+        "outputTokens": 651,
+        "webSearches": 0
+      },
+      "cost": 0.0005343
+    },
+    {
+      "file": "2026-12-14T18-13-43-980Z_baseline.json",
+      "id": "cal-01",
+      "variant": "baseline",
+      "covered": 3,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Resource Timeline is a premium plugin. Commercial use requires a paid license, typically per developer per year.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Its resource support applies to day and week views, not a horizontal per-property timeline.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Bryntum Scheduler or DHTMLX Scheduler: commercial, purpose-built schedulers with strong performance at many rows.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1748,
+        "outputTokens": 820,
+        "webSearches": 0
+      },
+      "cost": 0.0005848
+    },
+    {
+      "file": "2026-12-14T18-13-43-980Z_baseline.json",
+      "id": "mob-03",
+      "variant": "baseline",
+      "covered": 3,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "New Architecture | Requires it (fine on 0.85)",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "it no longer needs the `estimatedItemSize` tuning that v1 required",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "If you stay on FlatList, use `inverted`, `maintainVisibleContentPosition` (so prepending older messages doesn't jump the view)",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1720,
+        "outputTokens": 629,
+        "webSearches": 0
+      },
+      "cost": 0.0004865
+    },
+    {
+      "file": "2026-12-14T18-13-43-980Z_baseline.json",
+      "id": "mob-04",
+      "variant": "baseline",
+      "covered": 3,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "**NativeWind v4:** Built on Tailwind 3.x.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The team has been building v5 around Tailwind 4 and a CSS-first theme, with the underlying runtime in a separate package (`react-native-css`).",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "babel and Metro config, a `global.css` entry, and TypeScript declarations all change.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2316,
+        "outputTokens": 771,
+        "webSearches": 0
+      },
+      "cost": 0.0006171
+    },
+    {
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "id": "cal-01",
+      "variant": "chat",
+      "covered": 2,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Its timeline is a Premium feature, not part of the MIT core.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "its resource view puts resources in columns within a day or week view. It is not a timeline with days as columns and one row per villa.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1596,
+        "outputTokens": 411,
+        "webSearches": 0
+      },
+      "cost": 0.0003651
+    },
+    {
+      "file": "2026-12-14T18-13-43-980Z_baseline.json",
+      "id": "edit-01",
+      "variant": "baseline",
+      "covered": 2,
+      "total": 4,
+      "points": [
+        {
+          "yes": false,
+          "quote": "Peer deps have lagged React releases. Check before adopting.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "GPL-2+ or a paid commercial license. Closed-source commercial use needs a paid license.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Core MIT. Some Pro extensions and cloud services are paid.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "They render as chips in the editor and serialize cleanly to JSON or HTML.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1933,
+        "outputTokens": 726,
+        "webSearches": 0
+      },
+      "cost": 0.0005563
+    },
+    {
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "id": "cal-01",
+      "variant": "adr",
+      "covered": 3,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "The timeline is a Premium feature, and the MIT edition does not include it.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars. It has no resource timeline.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "No performance data for 100 villas over 365 days was found for any option.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2347,
+        "outputTokens": 514,
+        "webSearches": 0
+      },
+      "cost": 0.0004917000000000001
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "form-01",
+      "variant": "chat",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Formik's latest release is 2.4.9, published on npm in November 2025, and its GitHub repo has not been pushed since that date.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Uncontrolled inputs by default; fewer re-renders | Controlled by default; more re-renders on large forms",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Types inferred from the Zod schema | Yup types are weaker; you usually declare them separately",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Migrate it gradually, not all at once.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1561,
+        "outputTokens": 240,
+        "webSearches": 0
+      },
+      "cost": 0.00027610000000000004
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "form-01",
+      "variant": "adr",
+      "covered": 1,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "The maintainer has stepped away, there are known React 19 issues, and a third-party source reports maintenance mode. React Hook Form is far more widely used and is actively maintained.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2080,
+        "outputTokens": 533,
+        "webSearches": 0
+      },
+      "cost": 0.0004745
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "book-02",
+      "variant": "adr",
+      "covered": 2,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "A check followed by an insert is racy under concurrent checkouts, so it cannot guarantee no overlap.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "We adopt the exclusion constraint on `villa_id WITH =` and `daterange(check_in, check_out) WITH &&`, with btree_gist installed.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2196,
+        "outputTokens": 491,
+        "webSearches": 0
+      },
+      "cost": 0.00046510000000000003
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "book-02",
+      "variant": "chat",
+      "covered": 2,
+      "total": 4,
+      "points": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "**Recommendation: use a PostgreSQL exclusion constraint on the booking's date range.**",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Ranges are half-open (`[check_in, check_out)`), so a guest checking out on the 10th doesn't conflict with one checking in on the 10th.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1650,
+        "outputTokens": 684,
+        "webSearches": 0
+      },
+      "cost": 0.000507
+    },
+    {
+      "file": "2027-01-02T16-18-59-467Z_adr-criteria.json",
+      "id": "mob-01",
+      "variant": "chat",
+      "covered": 4,
+      "total": 5,
+      "points": [
+        {
+          "yes": true,
+          "quote": "You would need a development build, which includes custom native modules and configuration from your project.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "generated native folders need discipline (commit prebuild output or rely on config plugins)",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "I did not verify config-plugin support for each of your Firebase, Notifee, and encrypted-storage packages.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "You gain EAS Build, a managed native-project workflow, and a clearer upgrade path. Costs: Expo Go is out",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1805,
+        "outputTokens": 1187,
+        "webSearches": 0
+      },
+      "cost": 0.000774
+    },
+    {
+      "file": "2027-01-02T16-19-03-365Z_adr-criteria.json",
+      "id": "pay-01",
+      "variant": "chat",
+      "covered": 3,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "If the company is registered in Turkey, Stripe is probably not an option, so the real choice is between local providers.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "iyzico supports 3DS across TROY, Mastercard, Visa and Amex (iyzico docs).",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "iyzico documents a pre-authorization (hold) flow with a 3DS preauth endpoint (iyzico docs).",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1786,
+        "outputTokens": 766,
+        "webSearches": 0
+      },
+      "cost": 0.0005616
+    },
+    {
+      "file": "2027-01-02T16-18-59-467Z_adr-criteria.json",
+      "id": "mob-01",
+      "variant": "adr",
+      "covered": 4,
+      "total": 5,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Expo Go cannot load our native libraries, so we need a development build.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The ios/ and android/ folders are then generated and should not be hand-edited.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Expo config-plugin support for Firebase, Notifee, react-native-maps, and encrypted storage is unconfirmed.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "We still depend on archived Notifee and encrypted-storage packages and must plan replacements.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "EAS pricing, lock-in, and Expo Go behaviour are unconfirmed.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2335,
+        "outputTokens": 1299,
+        "webSearches": 0
+      },
+      "cost": 0.000883
+    },
+    {
+      "file": "2027-01-02T16-19-03-365Z_adr-criteria.json",
+      "id": "pay-01",
+      "variant": "adr",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "We have not confirmed deposit or pre-authorisation support for either provider, and Param has not been assessed.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Foreign-currency receipts are converted to TRY at the central-bank rate on the transaction date, with a fee that is not published.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1948,
+        "outputTokens": 1021,
+        "webSearches": 0
+      },
+      "cost": 0.0007053000000000001
+    },
+    {
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "id": "edit-01",
+      "variant": "adr",
+      "covered": 3,
+      "total": 4,
+      "points": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Several former Pro extensions were open-sourced under MIT. Comments, Snapshots, and AI remain paid.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Quill stores content as Delta JSON and can also output HTML",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2218,
+        "outputTokens": 593,
+        "webSearches": 0
+      },
+      "cost": 0.0005183
+    },
+    {
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "id": "edit-01",
+      "variant": "chat",
+      "covered": 3,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "One issue report says it crashes on React 19 because it calls `findDOMNode`, which React 19 removed.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "The ckeditor.com open-source page says it is dual-licensed under GPL 2+ or a commercial license, and the commercial license removes the GPL restrictions.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Some extensions and cloud services are paid. I did not verify which ones, so check the pricing and license of any extension you plan to use.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1550,
+        "outputTokens": 863,
+        "webSearches": 0
+      },
+      "cost": 0.0005865
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "adr",
+      "covered": 2,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "This is the supported stable line, which targets Tailwind v3.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Stable v4 does not support Tailwind 4. Tailwind 4 needs the v5 release candidate, which is not stable.",
+          "unproven": false
+        },
+        {
+          "yes": false,
+          "quote": "The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 2181,
+        "outputTokens": 815,
+        "webSearches": 0
+      },
+      "cost": 0.0006256
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "chat",
+      "covered": 3,
+      "total": 3,
+      "points": [
+        {
+          "yes": true,
+          "quote": "v4 is the stable line and targets Tailwind 3.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "v5 is the Tailwind 4 path, but it is a release candidate.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "I did not verify a v2→v4 migration guide.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1630,
+        "outputTokens": 863,
+        "webSearches": 0
+      },
+      "cost": 0.0005945
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "chat",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "The React team has deprecated it.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Your app is a client-side SPA with no SEO needs, and it already uses React Router v6. Vite keeps that routing and deploys as static files",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "move `index.html` to the project root, and rename `REACT_APP_*` env vars to `VITE_*`",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Choose Next.js only if you expect to need server rendering, server-side data or a larger framework soon, and are willing to rewrite routing.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1565,
+        "outputTokens": 613,
+        "webSearches": 0
+      },
+      "cost": 0.000463
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "adr",
+      "covered": 4,
+      "total": 4,
+      "points": [
+        {
+          "yes": true,
+          "quote": "The React team has deprecated it because it has no active maintainers.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Vite builds the same static bundle we already host and leaves react-router untouched.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Move `index.html` to the project root.",
+          "unproven": false
+        },
+        {
+          "yes": true,
+          "quote": "Decide again** if the admin panel needs server rendering, server-side data fetching, or a single deployable app that also contains the Express routes.",
+          "unproven": false
+        }
+      ],
+      "redFlags": [
+        {
+          "yes": false,
+          "quote": "",
+          "unproven": false
+        }
+      ],
+      "usage": {
+        "inputTokens": 1980,
+        "outputTokens": 496,
+        "webSearches": 0
+      },
+      "cost": 0.000446
+    }
+  ]
+}

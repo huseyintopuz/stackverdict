@@ -82,7 +82,7 @@
   context: { app: "SPA admin panel, react-router v6, no SEO needs", deploy: "static hosting + small Express server" }
   must_cover:
     - CRA is deprecated for new apps by the React team
-    - Vite is the lower-cost path for an SPA without SSR/SEO needs
+    - Vite is the lower-effort migration for an SPA without SSR/SEO needs
     - Env variable prefix change (REACT_APP_ -> VITE_) and index.html location
     - Next.js only justified if SSR, routing conventions or server features are needed
   must_cite: [official_docs, react_blog]

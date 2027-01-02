@@ -129,3 +129,20 @@ questions do not show that ADRs are better in general, only that they are no lon
 
 The chat answer on fw-02 wrote its links as HTML, despite the rule in the prompt, and one link was not returned by a
 tool or search. The web app now turns such links into Markdown.
+
+## v0.6 — the judge, tried on saved answers (2027-01-02)
+
+Judge `claude-haiku-5-5`, `dataset.v1.yaml`: the 10 answers of v0.1 and the 16 of v0.5, graded twice.
+
+| File | Points found | Cost |
+|---|---|---|
+| `2027-01-02T18-27-47-938Z_judge.json` | 80 / 99 | $0.014 |
+| `2027-01-02T18-28-13-562Z_judge.json` | 80 / 99 | $0.014 |
+
+- **Repeatable:** 97 of 99 decisions were the same in both runs. The other two are both about what breaks between
+  NativeWind v2 and v4.
+- **Red flags:** none of the 26 answers asserts one, so 12 short made-up answers were graded too, once each. The judge
+  caught all 6 that assert a red flag and cleared all 6 that call it wrong. Real answers are longer and less clear.
+- An earlier run read "lower-cost path" as money, could not read one answer with HTML links and missed a quote from a
+  table. The point was reworded and the code fixed after that, so these runs are not unseen data.
+- Agreement with a human is not measured yet. Being repeatable does not mean being right.
