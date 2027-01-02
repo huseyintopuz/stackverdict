@@ -19,8 +19,9 @@ to memory affects every later conversation.
   extraction call after each answer would cost a request every time, also when there is
   nothing to remember.
 - **Only the user's own words can be saved.** The tool takes quotes, not summaries, and the
-  API checks that each one appears, as whole words, in a message the user wrote. Text from
-  documents, web pages or the model itself fails that check.
+  API checks that each one appears, as whole words, in the user's latest message. Text from
+  documents, web pages or the model itself fails that check. Older messages do not count, or a
+  fact the user deleted would be saved again from the same conversation.
 - **Facts live in the browser** (`localStorage`) and are sent with each question as `facts`.
   Without accounts a database could not bring them to another device either, and this way the
   server keeps no project data. The same goes for the chat history planned for the side
@@ -30,7 +31,8 @@ to memory affects every later conversation.
 - **The tool is offered only when the request has `facts`,** even an empty list. A client that
   cannot store facts costs no extra tokens.
 - **A fact can replace an outdated one.** The model refers to saved facts by their number in
-  the prompt; the API translates that to the id the browser knows.
+  the prompt; the API translates that to the id the browser knows. A fact that is only partly
+  outdated stays ("we use .NET 8 and MySQL" after a move to PostgreSQL), and the later fact wins.
 - **Limits:** 20 facts of at most 200 characters. When the memory is full nothing is dropped
   silently; the user deletes facts.
 

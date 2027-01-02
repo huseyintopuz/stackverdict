@@ -24,6 +24,14 @@ test("only whole words the user wrote are saved", async () => {
   assert.match(String(result), /already saved/);
 });
 
+test("a fact from an older message is not saved again after the user deleted it", async () => {
+  const body = said("We use MySQL");
+  body.messages.push({ role: "assistant", content: "ok" }, { role: "user", content: "Which queue?" });
+  const { tool, takeSaved } = createProjectMemory(body);
+  await tool.run({ facts: [{ quote: "We use MySQL" }] }, signal);
+  assert.deepEqual(takeSaved(), []);
+});
+
 test("a new fact replaces the outdated one by its number", async () => {
   const facts = [fact("two people"), fact("We use MySQL")];
   const { tool, takeSaved } = createProjectMemory(said("PostgreSQL'e geçtik", facts));

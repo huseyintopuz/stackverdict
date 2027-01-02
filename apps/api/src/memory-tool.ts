@@ -14,8 +14,8 @@ const Input = z.object({
           .trim()
           .min(MIN_FACT_CHARS)
           .max(MAX_FACT_CHARS)
-          .describe("Copied character for character from a message the user wrote. Must make sense on its own, including words like \"not\"."),
-        replaces: z.number().int().positive().optional().describe("Number of the saved fact that this one makes outdated."),
+          .describe("Copied character for character from the user's latest message. Must make sense on its own, including words like \"not\"."),
+        replaces: z.number().int().positive().optional().describe("Number of a saved fact to delete because nothing in it is true any more."),
       }),
     )
     .min(1)
@@ -34,14 +34,15 @@ export interface ProjectMemory {
  * an instruction hidden in a document or web page cannot write itself into later conversations.
  */
 export function createProjectMemory({ messages, facts = [] }: ChatBody): ProjectMemory {
-  const userTexts = messages.filter(({ role }) => role === "user").map(({ content }) => collapseSpaces(content));
+  // Only the latest message: a fact the user deleted would otherwise be saved again from an older one.
+  const latest = collapseSpaces(messages.filter(({ role }) => role === "user").pop()?.content ?? "");
   const current = new Map(facts.map((fact) => [fact.id, fact.text]));
   let saved: FactEvent[] = [];
 
   const save = ({ quote, replaces }: NewFact): string => {
     const text = collapseSpaces(quote);
     const outdated = replaces === undefined ? undefined : facts[replaces - 1];
-    const problem = findProblem(text, userTexts, current, outdated);
+    const problem = findProblem(text, latest, current, outdated);
     if (problem) return `Not saved: ${JSON.stringify(text)}. ${problem}`;
     const id = randomUUID();
     const replacesId = outdated && current.delete(outdated.id) ? outdated.id : null;
@@ -71,11 +72,11 @@ export function createProjectMemory({ messages, facts = [] }: ChatBody): Project
 
 function findProblem(
   text: string,
-  userTexts: string[],
+  latest: string,
   current: Map<string, string>,
   outdated: ProjectFact | undefined,
 ): string | null {
-  if (!userTexts.some((userText) => containsPhrase(userText, text))) return "The user did not write exactly this.";
+  if (!containsPhrase(latest, text)) return "The user did not write exactly this in the latest message.";
   if ([...current.values()].includes(text)) return "It is already saved.";
   const isFull = current.size >= MAX_FACTS && !(outdated && current.has(outdated.id));
   return isFull ? "The memory is full; the user can delete facts." : null;
