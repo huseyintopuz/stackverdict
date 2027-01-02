@@ -168,6 +168,7 @@ Turkish is never used in code (no `geceSayisi`, `dovizLabel`). The only exceptio
 ---
 
 ## Evals & Decisions
+- **Quality gate:** CI fails when `evals/scores.json` is older than the chat prompt, lookup tools, judge prompt or questions, or below the limits in `evals/score.ts`. After such a change run `pnpm eval:score` (needs `GITHUB_TOKEN` or an unused hourly GitHub limit) and commit the file. Never edit it by hand or lower a limit to get a green check.
 - Any change to prompts, the provider or (later) agents must be followed by `pnpm eval --limit 3` and a note of score · cost · latency in the PR.
 - `evals/dataset.v1.yaml` items are versioned data: don't edit an item's meaning in place — add a new item or bump the dataset version.
 - Architecture-level changes (new package, new vendor, new datastore, framework adoption) require an ADR in `docs/decisions/` using the existing format (Status · Date · Context · Decision · Consequences).
@@ -190,13 +191,15 @@ pnpm eval --limit 3             # baseline eval run
 pnpm eval:memory / eval:saving  # project memory: is it used / is it saved every time
 pnpm eval:adr --ids pay-01      # chat answer vs ADR, up to $0.06 per question
 pnpm eval:judge baselines/x.json  # grades saved answers, about $0.0006 each
+pnpm eval:score                 # asks and grades all 20 questions, about $0.05, writes evals/scores.json
+pnpm eval:check                 # what CI runs: is scores.json current and good enough (free)
 pnpm eval:sources baselines/x.json  # do linked pages back the claims, about $0.005 per answer
 ```
 
 - Deploy: two Vercel projects, web (root `apps/web`) and API (root `apps/api`, `vercel.json`) — see `docs/DEPLOY.md`. New API env vars must also be set in the API's Vercel project.
 
 - `packages/llm` and `packages/db` are consumed via `dist/`. After changing them, rebuild (`pnpm --filter @stackverdict/llm build`) or restart `pnpm dev`.
-- CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck` and `pnpm test`, and builds the web app — run the same locally before pushing.
+- CI (`.github/workflows/ci.yml`) builds the packages, runs `pnpm typecheck`, `pnpm test` and `pnpm eval:check`, and builds the web app — run the same locally before pushing.
 
 ### Environment
 | Variable | Used by | Required |
@@ -209,7 +212,7 @@ pnpm eval:sources baselines/x.json  # do linked pages back the claims, about $0.
 | `API_PORT` / `WEB_ORIGIN` | `apps/api` | No (8787 / localhost:3000) |
 | `TRUST_PROXY` | `apps/api` (plain Node only) — read client IP from `X-Forwarded-For` | No (false) |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | `apps/api` → `packages/limits` (also accepts `KV_REST_API_*`) | On Vercel |
-| `GITHUB_TOKEN` | `apps/api` → `packages/tools` (read-only; without it 60 requests/hour) | Recommended on Vercel |
+| `GITHUB_TOKEN` | `apps/api` → `packages/tools`, `evals` (read-only; without it 60 requests/hour) | Recommended on Vercel |
 | `NEXT_PUBLIC_API_URL` | `apps/web` — read from `apps/web/.env.local`, not root `.env` | No |
 
 New env vars must be added to `.env.example` (with an empty/placeholder value) and this table.

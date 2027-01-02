@@ -4,6 +4,7 @@ import * as schema from "./schema.js";
 
 export * from "./schema.js";
 export { createDocumentStore, type DocumentHit, type DocumentStore, type DocumentSummary, type NewDocument } from "./document-store.js";
+export { saveEvalResults, type NewEvalResult } from "./eval-store.js";
 export { schema };
 
 export type Db = PostgresJsDatabase<typeof schema> & { $client: Sql };

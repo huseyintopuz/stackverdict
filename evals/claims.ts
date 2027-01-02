@@ -21,6 +21,12 @@ export function findClaims(answer: string): Claim[] {
   return claims;
 }
 
+/** One entry per page, so that a page is opened and read once for all its claims. */
+export function groupByPage(claims: Claim[]): { url: string; claims: Claim[] }[] {
+  const urls = [...new Set(claims.map(({ url }) => url))];
+  return urls.map((url) => ({ url, claims: claims.filter((claim) => claim.url === url) }));
+}
+
 /** Keeps the words of a link and says where it stood, so the judge sees which part of a sentence it backs. */
 function markPage(text: string, url: string | null): string {
   const marked = text.replace(LINK, (_, label: string, target: string) => {

@@ -19,4 +19,6 @@ jobs:
       - run: pnpm --filter @stackverdict/llm --filter @stackverdict/db --filter @stackverdict/limits --filter @stackverdict/tools --filter @stackverdict/documents --filter @stackverdict/agents build
       - run: pnpm typecheck
       - run: pnpm test
+      # Free: checks the committed evals/scores.json, calls no model and needs no key.
+      - run: pnpm eval:check
       - run: pnpm --filter @stackverdict/web build

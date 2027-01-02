@@ -1,0 +1,95 @@
+{
+  "model": "claude-haiku-5-5",
+  "judge": "claude-haiku-5-5",
+  "fingerprint": "0dd9c57f87f96260",
+  "runs": [
+    {
+      "runId": "2027-01-02T19-53-23-059Z_score",
+      "cost": 0.0470561,
+      "failedLookups": 7,
+      "questions": {
+        "rt-01": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "rt-02": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "fw-01": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "fw-02": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "df-01": {
+          "covered": [ false, false, true, true ],
+          "redFlags": 0
+        },
+        "form-01": {
+          "covered": [ true, true, true, false ],
+          "redFlags": 0
+        },
+        "date-01": {
+          "covered": [ true, true, true, false ],
+          "redFlags": 0
+        },
+        "cal-01": {
+          "covered": [ true, true, true ],
+          "redFlags": 0
+        },
+        "book-01": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "book-02": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "pay-01": {
+          "covered": [ true, true, true, true ],
+          "redFlags": 0
+        },
+        "mob-01": {
+          "covered": [ false, true, true, true, true ],
+          "redFlags": 0
+        },
+        "mob-02": {
+          "covered": [ true, true, true, false ],
+          "redFlags": 0
+        },
+        "mob-03": {
+          "covered": [ true, false, true ],
+          "redFlags": 0
+        },
+        "mob-04": {
+          "covered": [ true, true, true ],
+          "redFlags": 0
+        },
+        "state-01": {
+          "covered": [ true, false, true, true ],
+          "redFlags": 0
+        },
+        "be-01": {
+          "covered": [ true, false, true, true ],
+          "redFlags": 0
+        },
+        "off-01": {
+          "covered": [ false, true, true ],
+          "redFlags": 0
+        },
+        "edit-01": {
+          "covered": [ false, true, true, false ],
+          "redFlags": 0
+        },
+        "ai-01": {
+          "covered": [ true, true, false, true ],
+          "redFlags": 0
+        }
+      }
+    }
+  ],
+  "sources": null
+}

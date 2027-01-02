@@ -1,6 +1,7 @@
 import type { LLMProvider, Usage } from "@stackverdict/llm";
 import { z } from "zod";
 import { collectAnswer } from "./answer.js";
+import { findClaims, groupByPage } from "./claims.js";
 import { excerpt } from "./excerpt.js";
 import { buildSourceMessage, SOURCE_PROMPT } from "./prompts.js";
 import { isQuoted } from "./quote.js";
@@ -31,6 +32,26 @@ export async function checkPage(llm: LLMProvider, url: string, page: string, cla
   const checks = parseChecks(reply.text);
   if (checks?.length !== claims.length) return { checks: [], usage: reply.usage, error: "The judge did not reply with one check per sentence." };
   return { checks: claims.map((claim, i) => decide(claim, checks[i], page)), usage: reply.usage };
+}
+
+/** A page that cannot be read says nothing about its claims. */
+export function unreadable(claims: Claim[]): SourceCheck[] {
+  return claims.map((claim) => ({ ...claim, verdict: "unreadable", quote: "", problem: "", unproven: false }));
+}
+
+/** Checks every linked claim of one answer. Pages the judge gave no usable reply for are left out. */
+export async function checkAnswer(
+  llm: LLMProvider,
+  readPage: (url: string) => Promise<string>,
+  answer: string,
+): Promise<{ checks: SourceCheck[]; usages: Usage[] }> {
+  const results = await Promise.all(
+    groupByPage(findClaims(answer)).map(async ({ url, claims }) => {
+      const page = await readPage(url);
+      return page ? checkPage(llm, url, page, claims) : { checks: unreadable(claims), usage: null };
+    }),
+  );
+  return { checks: results.flatMap(({ checks }) => checks), usages: results.flatMap(({ usage }) => (usage ? [usage] : [])) };
 }
 
 function decide(claim: Claim, check: z.infer<typeof Reply>["checks"][number] | undefined, page: string): SourceCheck {

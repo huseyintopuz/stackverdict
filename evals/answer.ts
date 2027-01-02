@@ -12,9 +12,16 @@ const EVAL_MAX_TOKENS = 8192;
 
 /**
  * Asks one question. With `tools` it gets the same prompt, tools and search limit as the live API,
- * and with `documentTool` what the live API adds for a visitor with documents.
+ * and with `documentTool` what the live API adds for a visitor with documents. Web search can be left out: it is most of
+ * the cost, and its results change from day to day.
  */
-export async function answerQuestion(llm: LLMProvider, question: Question, tools?: Tool[], documentTool?: LLMTool): Promise<Answer> {
+export async function answerQuestion(
+  llm: LLMProvider,
+  question: Question,
+  tools?: Tool[],
+  documentTool?: LLMTool,
+  { webSearch = true }: { webSearch?: boolean } = {},
+): Promise<Answer> {
   const returned = new Set<string>();
   const input: StreamChatInput = {
     messages: [{ role: "user", content: buildEvalPrompt(question) }],
@@ -22,7 +29,7 @@ export async function answerQuestion(llm: LLMProvider, question: Question, tools
     ...(tools && {
       system: buildSystemPrompt(new Date(), { hasDocuments: Boolean(documentTool) }),
       tools: [...tools.map((tool) => recordUrls(tool, returned)), ...(documentTool ? [documentTool] : [])],
-      webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
+      ...(webSearch && { webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER } }),
     }),
   };
   return { ...(await collectAnswer(llm.streamChat(input), returned)), returnedUrls: [...returned] };

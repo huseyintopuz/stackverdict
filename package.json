@@ -17,6 +17,8 @@
     "eval:adr": "pnpm --filter @stackverdict/evals run:adr",
     "eval:judge": "pnpm --filter @stackverdict/evals run:judge",
     "eval:sources": "pnpm --filter @stackverdict/evals run:sources",
+    "eval:score": "pnpm --filter @stackverdict/evals run:score",
+    "eval:check": "pnpm --filter @stackverdict/evals check:score",
     "eval:saving": "pnpm --filter @stackverdict/evals run:saving",
     "eval:memory": "pnpm --filter @stackverdict/evals run:memory"
   },

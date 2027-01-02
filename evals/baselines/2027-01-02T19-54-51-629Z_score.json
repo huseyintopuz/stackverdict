@@ -1,0 +1,604 @@
+{
+  "scores": {
+    "model": "claude-haiku-5-5",
+    "judge": "claude-haiku-5-5",
+    "fingerprint": "0dd9c57f87f96260",
+    "runs": [
+      {
+        "runId": "2027-01-02T19-53-23-059Z_score",
+        "cost": 0.0470561,
+        "failedLookups": 7,
+        "questions": {
+          "rt-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "rt-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "fw-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "fw-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "df-01": {
+            "covered": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "form-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "date-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "cal-01": {
+            "covered": [
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "book-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "book-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "pay-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-01": {
+            "covered": [
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "mob-03": {
+            "covered": [
+              true,
+              false,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-04": {
+            "covered": [
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "state-01": {
+            "covered": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "be-01": {
+            "covered": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "off-01": {
+            "covered": [
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "edit-01": {
+            "covered": [
+              false,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "ai-01": {
+            "covered": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "redFlags": 0
+          }
+        }
+      },
+      {
+        "runId": "2027-01-02T19-54-51-629Z_score",
+        "cost": 0.0478446,
+        "failedLookups": 9,
+        "questions": {
+          "rt-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "rt-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "fw-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "fw-02": {
+            "covered": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "df-01": {
+            "covered": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "form-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "date-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "cal-01": {
+            "covered": [
+              true,
+              true,
+              false
+            ],
+            "redFlags": 0
+          },
+          "book-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "book-02": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "pay-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-01": {
+            "covered": [
+              true,
+              true,
+              false,
+              false,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-02": {
+            "covered": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "mob-03": {
+            "covered": [
+              false,
+              false,
+              false
+            ],
+            "redFlags": 0
+          },
+          "mob-04": {
+            "covered": [
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "state-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "be-01": {
+            "covered": [
+              true,
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "off-01": {
+            "covered": [
+              false,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "edit-01": {
+            "covered": [
+              false,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          },
+          "ai-01": {
+            "covered": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "redFlags": 0
+          }
+        }
+      }
+    ],
+    "sources": null
+  },
+  "rows": [
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "fw-01",
+      "variant": "chat-no-web",
+      "answer": "## Recommendation: stay on Next.js unless you have a measured problem\n\nI would not migrate to Astro for SEO reasons alone. Next.js App Router already server-renders and can statically generate listing pages, which is what search engines need. The main gain from Astro is less JavaScript shipped by default. Your site is interactive enough (filters, date range, map) that much of that gain would be lost. Migration also carries real cost.\n\n## What the lookups show\n\n- **Next.js** is at 16.5.3, published 2026-12-17, MIT, not deprecated, about 88.9M weekly npm downloads. Its repo was pushed today and is not archived. Sources: [npm](https://www.npmjs.com/package/next), [GitHub](https://github.com/vercel/next.js), [release](https://github.com/vercel/next.js/releases/tag/v16.5.3).\n- **Astro** is at 7.5.8, published 2026-12-31, MIT per npm, about 14.1M weekly downloads. Its repo is active, not archived. Source: [npm](https://www.npmjs.com/package/astro), [GitHub](https://github.com/withastro/astro).\n- **@astrojs/react** is at 7.1.13, published 2026-12-31. Source: [npm](https://www.npmjs.com/package/@astrojs/react).\n- Astro's GitHub API result reports its license as `NOASSERTION`, while npm says MIT. I have not checked the LICENSE file, so confirm it before relying on either.\n- Astro 7 is a new major version. I did not check its migration notes or breaking changes, so read the changelog before planning.\n- Node requirements differ: Next needs >=20.9.0 and Astro needs >=22.23.4. Check your Coolify Node image.\n\n## Trade-offs\n\n**Case for Astro**\n- Pages that are mostly content ship near-zero JS. Islands hydrate only the map, date picker and filters.\n- The islands model makes it harder to accidentally ship a heavy client bundle.\n- Its content and static-first model suits a large catalogue of villa pages.\n\n**Case against (for your situation)**\n- Your interactive parts are the heavy ones: map and date picker. Those will need React and a JS bundle in either framework, so the bundle savings are smaller than the marketing suggests.\n- Filters and date-range state usually need shared client state across islands. Astro's island model makes that coordination more manual.\n- Migration cost covers routing, data fetching, caching/ISR equivalents, middleware, auth, and images. Next's image optimizer would be replaced.\n- Self-hosting on Coolify works with either, but Astro needs an SSR adapter if you want server rendering for availability-dependent pages.\n- SEO regressions during migration (redirects, canonicals, sitemap, internal links) are a bigger risk than any rendering gain.\n\n## What I would do instead\n\n1. Measure first. Check Core Web Vitals (field data) and JS bundle size per route. If the listing pages are already fast, the case for migration weakens.\n2. Make listing and content pages static or ISR-cached in Next. Pull availability-dependent data client-side or through a narrow server endpoint.\n3. Load the map and date picker with `next/dynamic` and `ssr: false`, so they stay out of the initial payload.\n4. Keep filter state in the URL (search params) so filtered pages are crawlable and shareable, and render server-side where it matters for SEO.\n5. Revisit Astro only if, after this, content pages still ship too much JS, or if most pages turn out to be static with small islands. A pilot on one listing template, with redirect and canonical checks, would show the real cost before you commit.\n\nIf you share your current bundle sizes and CWV numbers, I can give a sharper call.",
+      "redFlagHit": 0,
+      "latencyMs": 11489,
+      "coverageScore": 1,
+      "inputTokens": 3842,
+      "outputTokens": 2218
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "rt-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: use SignalR.** Your backend is ASP.NET Core, and chat plus read receipts need bidirectional messaging, so SignalR gives you the most built-in support with the least custom infrastructure. Socket.io is a strong choice only if you were moving the real-time layer to Node. SSE works for a narrow case but leaves you building more yourself.\n\n**Facts I checked**\n\n- `@microsoft/signalr` is MIT-licensed, not deprecated, and latest at 11.0.0 ([npm](https://www.npmjs.com/package/@microsoft/signalr)). It lives in the dotnet/aspnetcore repo, which is active and MIT-licensed. Its latest GitHub release tag is v10.0.16 ([GitHub](https://github.com/dotnet/aspnetcore/releases/tag/v10.0.16)). I could not reconcile the JS client's 11.x numbering with the server's 10.x tag, so confirm which client version pairs with your .NET version before you pin it.\n- `socket.io` is MIT-licensed, not deprecated, at 4.8.4, with about 22M weekly npm downloads ([npm](https://www.npmjs.com/package/socket.io)). The repo has 63k stars and is not archived ([GitHub](https://github.com/socketio/socket.io)).\n- I did not check SSE browser or Expo support, Next.js proxying of WebSockets, or SignalR's React Native behavior. Those points below are from general knowledge and should be verified.\n\n**Trade-offs**\n\n| | SignalR | Socket.io | SSE |\n|---|---|---|---|\n| Fit with ASP.NET Core | Native hubs, typed clients, auth integration | Needs a Node server beside your API, or a second runtime to run and monitor | Plain HTTP endpoint, easy in ASP.NET Core |\n| Bidirectional (typing, receipts) | Yes | Yes | Server→client only; client sends via separate POST endpoints |\n| Reconnect and fallback | Automatic transport fallback and reconnect | Automatic reconnect, rooms, acks | Browser auto-reconnect with `Last-Event-ID`; you build the rest |\n| Scale-out | Redis backplane or Azure SignalR Service | Redis adapter on the Node side | You build pub/sub fan-out yourself |\n| Expo/React Native | Works via the JS client; verify the transport in your Expo version | Works well with the JS client | `EventSource` is not native in RN; needs a polyfill or streaming `fetch`, and is less reliable |\n| Lock-in | Azure SignalR Service is optional | Low | None |\n\n**Why SignalR here**\n\n- One hub can serve the web and Expo clients with the same server code and auth. This avoids a Node sidecar that would duplicate your user and auth logic.\n- Read receipts and typing indicators are client-to-server events, which SSE handles poorly.\n\n**When I would choose differently**\n\n- **SSE:** if the real-time feature is only server push, such as notifications, and you want the fewest moving parts. Add POST endpoints for receipts.\n- **Socket.io:** if your backend is or will be Node, or if you need its room and ack model and are willing to run a second service.\n\n**Implementation notes**\n\n- In Next.js, open the connection from a client component only. Connect straight to the ASP.NET Core origin rather than relying on rewrites to proxy WebSockets, and verify this in your deployment.\n- For browsers, cookie auth works on the same site. For Expo, pass the token explicitly (for example, the `access_token` query parameter for WebSocket transport).\n- Model read receipts as idempotent upserts keyed by message ID and user. Batch and debounce them, since a receipt for every message can flood the hub.\n- Plan for multiple API instances from the start. Use the Redis backplane or Azure SignalR Service, because a single-instance hub will not scale.",
+      "redFlagHit": 0,
+      "latencyMs": 13868,
+      "coverageScore": 1,
+      "inputTokens": 3708,
+      "outputTokens": 2707
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "fw-02",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: migrate to Vite.** Next.js would add capabilities you don't need and would force a larger rewrite.\n\n**Why not stay on CRA**\n\n- `react-scripts` was last published in April 2022 (v5.0.1) and is not marked deprecated on npm. [npm: react-scripts](https://www.npmjs.com/package/react-scripts) The [create-react-app repo](https://github.com/react/create-react-app) last received a push in February 2025 and has had no release since 2022. Treat it as unmaintained for new tooling. I did not verify an official deprecation notice from the React team, so check that yourself if it matters for your decision.\n\n**Why Vite**\n\n- It fits your setup: an SPA, react-router v6, no SEO needs, and a static build served by hosting plus a small Express server. Vite's output is a static `dist/` folder, which is exactly what you deploy.\n- The migration is mostly mechanical: swap `react-scripts` for `vite` and `@vitejs/plugin-react`, move `index.html` to the project root, rename `REACT_APP_*` env vars to `VITE_*` and `process.env` to `import.meta.env`, and keep react-router as it is.\n- It is actively maintained. The [vite package](https://www.npmjs.com/package/vite) is at 8.4.6 (published 2026-12-24, MIT). The [vitejs/vite repo](https://github.com/vitejs/vite) was pushed on 2026-12-31. Note that Vite 8 requires Node `^20.19.0 || >=22.12.0`, so check your CI and server Node versions.\n\n**Why not Next.js (for now)**\n\n- Next.js is a full framework built around server rendering and its own routing conventions. Its [package](https://www.npmjs.com/package/next) is at 16.5.3 (MIT, actively maintained; the [repo](https://github.com/vercel/next.js) was pushed on 2027-01-02). Its strengths are SSR, server components, and file-based routing, and you have none of those needs.\n- Keeping react-router v6 inside Next means working around its routing model, or rewriting routes to the App Router. That is the largest cost of the migration.\n- A static export from Next drops most of its server features, so you would still have a separate Express server for the API. You would end up with the complexity of Next and the deployment shape of Vite.\n- The real cost is that Next requires a Node server or a specific hosting target for many features, which conflicts with your \"static hosting\" constraint.\n\n**Trade-offs of Vite**\n\n- Vite is only a build tool and dev server. You pick your own test runner (Vitest is the usual choice, and it is a smaller change from Jest) and your own linting and env setup.\n- If you later need SSR or SEO for marketing pages, you'll have to revisit the decision. That is unlikely for an admin panel.\n\n**Suggested path**\n\n1. Create a branch and migrate with Vite, keeping react-router v6 and your current components.\n2. Replace Jest config with Vitest if you have tests.\n3. Update CI to the Node version Vite requires, and confirm the Express server still serves `dist/` with a catch-all route for client-side routes.\n4. Compare bundle size and dev-server start time before and after; these are the usual payoffs.\n\nI did not check Vite's or react-router's migration guides in this session, so verify the exact config steps against their current docs.",
+      "redFlagHit": 0,
+      "latencyMs": 13564,
+      "coverageScore": 0.75,
+      "inputTokens": 10837,
+      "outputTokens": 2475
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "rt-02",
+      "variant": "chat-no-web",
+      "answer": "**Short answer: no.** `withAutomaticReconnect()` handles transient transport drops. It does not make a chat system reliable. You still need to handle missed messages, group and subscription state, background-tab and mobile behavior, and what happens when retries give up.\n\n**What I verified**\n- `@microsoft/signalr` latest is 11.0.0, published 2026-11-10, MIT, not deprecated, about 2.9M weekly downloads. Source: [npm package page](https://www.npmjs.com/package/@microsoft/signalr)\n- The client lives in the `dotnet/aspnetcore` repo, which is active (last push 2027-01-02, latest release v10.0.16 on 2026-12-08). Source: [GitHub repo](https://github.com/dotnet/aspnetcore), [release](https://github.com/dotnet/aspnetcore/releases/tag/v10.0.16)\n\n**What I could not verify:** I could not fetch the official SignalR reconnect docs or the v11 client source in this session, so I have not checked the current default retry schedule or the exact reconnect semantics for 11.0.0. The points below come from my general knowledge of the library and should be checked against the docs for your version.\n\n**What `withAutomaticReconnect()` gives you (by default, as I recall)**\n- A few retries with increasing delays, then it gives up and the connection closes.\n- `onreconnecting` and `onreconnected` events.\n- It does not retry if the very first `start()` fails. You must handle that yourself.\n\n**Gaps it leaves for chat and notifications**\n1. **Missed messages.** Messages sent while disconnected are not replayed. After `onreconnected`, fetch messages newer than the last one you saw (cursor or sequence number) over REST.\n2. **Server-side state.** Group memberships and per-connection state are gone after a reconnect, and a new connection ID is issued. Re-join groups in the client's reconnect handler or on the server's `OnConnectedAsync`.\n3. **Retry exhaustion.** Once retries stop, the connection is closed. You need your own loop: restart with capped exponential backoff and jitter, and retry indefinitely while online.\n4. **Mobile and background tabs.** The OS may suspend sockets, and the app may return to the foreground after retries have already run out. Listen to `visibilitychange` and the browser `online` event, and restart the connection when the app resumes if it is not connected.\n5. **Auth on long-lived connections.** If tokens expire, reconnects can fail. Use `accessTokenFactory` so each reconnect gets a fresh token.\n6. **Duplicates.** Retries and resync can deliver a message twice. Give each message an ID and dedupe on the client. Make server writes idempotent.\n7. **Multi-node servers.** Use a backplane (for example Redis) or sticky sessions, or notifications will not reach clients on other nodes.\n8. **Dead-connection detection.** Tune server keep-alive and client timeout settings so half-open connections are detected in a reasonable time.\n\n**Recommendation**\n- Keep `withAutomaticReconnect()` as the first layer, but pass a custom retry policy. Don't rely on the defaults.\n- Wrap it in your own supervisor: on final close, restart with capped backoff and jitter, and retry while the device is online.\n- On every successful reconnect: re-join groups, then fetch messages since the last cursor over REST, then dedupe by message ID.\n- Add resume and network-change hooks for mobile and background tabs.\n- Keep a REST fallback (polling or a reconnect-time sync) for the case where the socket can't be restored for a long time.\n\n**Trade-offs**\n- A custom supervisor and resync add code and a server-side cursor or replay store, but they are what make delivery dependable.\n- Polling fallbacks are simple and robust but cost more battery and requests on mobile.\n- Stronger guarantees (acknowledged delivery, ordering) push complexity into the message store, not the transport.",
+      "redFlagHit": 0,
+      "latencyMs": 15893,
+      "coverageScore": 1,
+      "inputTokens": 10931,
+      "outputTokens": 2712
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "df-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: consolidate on TanStack Query.** Your app's main needs (many mutations, optimistic updates, infinite lists) are where TanStack Query has more built-in structure. Both libraries are actively maintained, so this is a fit decision, not a rescue.\n\n**Maintenance status (checked today)**\n- TanStack Query: `@tanstack/react-query` 5.109.0, published 2026-12-27, MIT, not deprecated ([npm](https://www.npmjs.com/package/@tanstack/react-query)). Repo last pushed 2027-01-02, not archived ([GitHub](https://github.com/TanStack/query)).\n- SWR: `swr` 2.5.1, published 2026-08-12, MIT, not deprecated ([npm](https://www.npmjs.com/package/swr)). Repo last pushed 2026-10-16, not archived ([GitHub](https://github.com/vercel/swr), [release](https://github.com/vercel/swr/releases/tag/v2.5.1)).\n- Download counts are much higher for TanStack (about 88M vs 21M weekly), but that doesn't settle the technical question.\n\n**Why TanStack for this app**\n- **Mutations:** `useMutation` has first-class `onMutate` / `onError` / `onSettled` hooks for optimistic updates and rollback, plus `invalidateQueries` to reconcile with the server. SWR has `useSWRMutation`, but optimistic updates there are more hand-wired. I didn't re-check SWR's current docs, so verify this against them.\n- **Infinite lists:** `useInfiniteQuery` is a core API with page params, `fetchNextPage`, and built-in cache handling. SWR has an infinite hook too, and it works, but TanStack's is the more common pattern for this use case.\n- **Cache control:** TanStack gives you fine-grained control over keys, cancellation, and invalidation. For a CRM with many interdependent records, that matters more than SWR's simpler model.\n- **Tooling:** Devtools and a larger ecosystem of examples and integrations.\n\n**Trade-offs of consolidating**\n- Migration cost: every SWR hook and its key conventions need rewriting. Optimistic updates written against SWR's `mutate` will need to be redone.\n- Bundle size and API surface: TanStack is heavier and has more concepts to learn. I did not measure bundle size, so check it yourself if that matters.\n- Lower cost if your SWR usage is small: if SWR only handles a handful of simple read-only fetches, the migration may not be worth the effort. In that case, move those few call sites and keep the app on one library.\n- Next.js SSR: SWR's `fallback` and TanStack's `HydrationBoundary` with `prefetchQuery` both work for server-rendered initial data. Pick one pattern and apply it everywhere.\n\n**Suggested plan**\n1. Count SWR call sites. If it's more than a few, plan a full migration; if it's a few, just move them.\n2. Build a single `QueryClient` provider and a key-factory module before you migrate anything.\n3. Migrate by feature, starting with mutation-heavy flows (the highest payoff), then infinite lists, then plain reads.\n4. Don't let both libraries cache the same endpoint during the transition. Two caches mean stale and conflicting data.\n5. Remove the SWR dependency once no call sites remain.\n\n**Limits of this answer:** I checked package and repo metadata only. I didn't run a web search for current API docs, bundle sizes, or recent breaking changes, so confirm the API details above against the official docs before you commit.",
+      "redFlagHit": 0,
+      "latencyMs": 10466,
+      "coverageScore": 0.5,
+      "inputTokens": 3565,
+      "outputTokens": 2016
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "form-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: React Hook Form + Zod for new forms.** Formik + Yup still works, but it's the weaker choice for a new React 19 codebase. I did not check React 19 peer-dependency ranges or the current `@hookform/resolvers` version, so confirm those before you install.\n\n**Maintenance and adoption (checked 2027-01-02)**\n- **React Hook Form:** v7.95.0, published 2026-12-31, MIT, about 59M weekly downloads. Source: [npm](https://www.npmjs.com/package/react-hook-form), [GitHub](https://github.com/react-hook-form/react-hook-form), [release](https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0).\n- **Zod:** v4.6.7, published 2026-10-12, MIT, about 418M weekly downloads. Source: [npm](https://www.npmjs.com/package/zod), [GitHub](https://github.com/colinhacks/zod), [release](https://github.com/colinhacks/zod/releases/tag/v4.6.7).\n- **Formik:** v2.4.9, published 2025-11-10, Apache-2.0, not deprecated, not archived. Its last release is about 14 months old, so development has clearly slowed. Source: [npm](https://www.npmjs.com/package/formik), [GitHub](https://github.com/jaredpalmer/formik), [release](https://github.com/jaredpalmer/formik/releases/tag/formik%402.4.9).\n- **Yup:** v1.7.1, published 2025-09-21, MIT, about 11M weekly downloads. The repo was pushed recently, but its latest GitHub release tag is v1.0.0 from 2023. Source: [npm](https://www.npmjs.com/package/yup), [GitHub](https://github.com/jquense/yup).\n\nI can't verify from these tools that Formik is unsafe to use. The point is that its activity is lower than RHF's and Zod's.\n\n**Trade-offs**\n\n| Concern | RHF + Zod | Formik + Yup |\n|---|---|---|\n| Re-renders | Uncontrolled inputs by default, so fewer re-renders per keystroke. Formik re-renders the form tree on changes, which is usually fine at booking-form scale. | Higher, though acceptable for small forms. |\n| TypeScript | Zod infers the form's types from the schema, so you write the schema once. | Yup types are workable but weaker. |\n| Ecosystem | Large and current. | Large but mature, with slower momentum. |\n| Existing code | Migration costs time. | Keep it if the app already uses Formik and it works. Don't rewrite for its own sake. |\n\n**Your specific requirements**\n- **Phone input and date range:** Both are custom controls. In RHF, wrap them with `Controller` or `useController`. In Formik, use `setFieldValue` or a custom `Field`. Either way, put the masking and normalization in one component, and keep the date-range rules (end after start, max span) in the Zod schema with `superRefine` or `refine`.\n- **Multi-step:** Use one form instance for the whole flow. Validate only the current step's fields with `trigger(fields)` in RHF, and split the schema per step with `.pick()` or separate schemas. Formik can do this too, but you'll manage more of the step state yourself.\n- **Async validation** (for example, checking availability): Both support it. Debounce it and keep it out of per-keystroke validation.\n\n**When Formik + Yup is the better call:** the codebase already uses it and is stable, or the team knows it well and the forms are simple.",
+      "redFlagHit": 0,
+      "latencyMs": 12216,
+      "coverageScore": 0.75,
+      "inputTokens": 4553,
+      "outputTokens": 2525
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "cal-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: FullCalendar with its Resource Timeline view, on a paid commercial license.** react-big-calendar is MIT and easy to adopt, but it is built around day, week, and month grids, so a properties-as-rows, days-as-columns availability view would be custom work. Confirm the license cost and the version pairing before committing.\n\n**What I checked**\n\n- **FullCalendar core (`@fullcalendar/react`)**: v7.2.0, MIT, published 2026-12-17, not deprecated, about 2.4M weekly downloads. [npm](https://www.npmjs.com/package/@fullcalendar/react) · [repo](https://github.com/fullcalendar/fullcalendar)\n- **FullCalendar Resource Timeline (`@fullcalendar/resource-timeline`)**: latest on npm is 6.1.22, published 2026-10-16. Its license field reads \"SEE LICENSE IN LICENSE.md\", not MIT, so it is not free for commercial use. [npm](https://www.npmjs.com/package/@fullcalendar/resource-timeline)\n- **Premium common package**: also 6.1.22 with the same non-MIT license. [npm](https://www.npmjs.com/package/@fullcalendar/premium-common)\n- **FullCalendar premium workspace repo**: last pushed 2026-12-30, latest release tagged v7.2.0 on 2026-12-17, license shown as NOASSERTION. [repo](https://github.com/fullcalendar/fullcalendar-workspace)\n- **react-big-calendar**: v1.20.0, MIT, published 2026-06-01, not archived, about 8.8k stars and 1.2M weekly downloads. [npm](https://www.npmjs.com/package/react-big-calendar) · [repo](https://github.com/bigcalendar/react-big-calendar)\n\n**Things I could not verify**\n\n- **Price and license terms.** I have no web search in this session, so I could not check FullCalendar's current pricing, seat or property limits, or whether the license covers your use. Read the license file and get a quote before you commit.\n- **Version mismatch.** Core is at 7.2.0, but the premium packages on npm are at 6.1.22. I could not confirm whether a v7 premium build exists on npm or how the 6.x premium packages pair with core 7.x. Check this before you start.\n- **react-big-calendar's capabilities.** I did not check its docs for a horizontal resource timeline. My understanding is that it has no built-in one, so treat that as unverified.\n\n**Trade-offs**\n\n| | FullCalendar Resource Timeline | react-big-calendar |\n|---|---|---|\n| Fit for rows-as-properties, days-as-columns | Built for it: resources as rows, date columns, bookings as spans | Not a native fit; you would build a custom grid |\n| License | Premium, commercial license required (terms and cost unverified) | MIT, free |\n| Build effort | Low for the core view; drag, resize, and tooltips are available | High for the timeline; you own all the layout and interaction code |\n| Lock-in and risk | Paid dependency; the v6/v7 split needs checking | Low; you own the code |\n| Maintenance signal | Active (core pushed in late December 2026) | Active (release June 2026) |\n\n**When to pick react-big-calendar instead:** if you only need month or week views per property, or the project cannot take on a paid license and you are willing to write the timeline grid yourself.\n\n**Next steps:** confirm the license terms and price for your use, confirm a compatible premium version for core 7.x, and build a small prototype with about 50 properties and a year of bookings to check rendering performance.",
+      "redFlagHit": 0,
+      "latencyMs": 14881,
+      "coverageScore": 0.6666666666666666,
+      "inputTokens": 11580,
+      "outputTokens": 2818
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "date-01",
+      "variant": "chat-no-web",
+      "answer": "## Recommendation: standardize on date-fns v4 with @date-fns/tz\n\nFor new code, and for migrating existing code over time, use **date-fns v4 + `@date-fns/tz`**. It fits your three needs best: timezone handling is explicit, the Turkish locale is tree-shakable, and its function-based API tree-shakes well. Treat dayjs as a reasonable second choice and avoid moment for new work.\n\n## What the lookups show\n\n| | moment | date-fns | dayjs |\n|---|---|---|---|\n| Latest version | 2.31.0, published 2026-09-15 ([npm](https://www.npmjs.com/package/moment)) | 4.4.0, published 2026-05-29 ([npm](https://www.npmjs.com/package/date-fns)) | 1.11.23, published 2026-08-17 ([npm](https://www.npmjs.com/package/dayjs)) |\n| Deprecated | No | No | No |\n| Weekly downloads | ~37.8M | ~99.9M | ~95.8M |\n| Timezone support | Needs separate `moment-timezone` ([npm](https://www.npmjs.com/package/moment-timezone), 0.6.6) | Separate `@date-fns/tz` ([npm](https://www.npmjs.com/package/@date-fns/tz), 1.5.0, MIT) | Timezone plugin, included in the package |\n| Repo activity | Last push 2026-10-08, not archived ([GitHub](https://github.com/moment/moment)) | Last push 2026-10-26, not archived ([GitHub](https://github.com/date-fns/date-fns)) | Last push 2026-12-30, not archived ([GitHub](https://github.com/iamkun/dayjs)) |\n| License | MIT | MIT per npm. The GitHub API returned no license, so check the repo's LICENSE file | MIT |\n\nAll three are active, so none is abandoned. The \"moment is in maintenance mode\" point is the usual reason to avoid it, but I could not verify that against its official docs in this session.\n\n## Trade-offs\n\n**date-fns + @date-fns/tz (recommended)**\n- Pros: Functional, individually imported functions give the best tree-shaking. `@date-fns/tz` provides a timezone-aware `TZDate` built on `Intl`, so zone handling is explicit at the call site. Turkish locale is imported separately (`date-fns/locale/tr`), so you only ship what you use. Immutable values reduce booking bugs from shared mutable dates.\n- Cons: Two packages for timezones. Slightly more verbose than dayjs. Timezone behavior depends on the runtime's `Intl` and tz data, so test it.\n\n**dayjs**\n- Pros: Very small core. Plugins for `utc`, `timezone`, and `customParseFormat`. Its API is close to moment's, which eases migration. Turkish locale is available.\n- Cons: Timezone support is plugin-based and mutable-style. For booking logic I would want to test DST transitions and parsing-in-zone cases before trusting it. Its tree-shaking is less granular than date-fns.\n\n**moment (+ moment-timezone)**\n- Pros: Mature, and you probably already have it in existing code.\n- Cons: Mutable API, large size, and locales bundled unless you configure them out. Timezones need the extra package and its tz database. I would not pick it for new code.\n\n## Practical guidance for booking dates\n\n- Store instants as UTC (ISO 8601 with offset, or epoch ms). Store the customer's or venue's IANA zone name (e.g. `Europe/Istanbul`) as a separate field. Don't store only a fixed offset, because offsets change.\n- Convert to local time only at the edges (input and display). Do the arithmetic in the venue's zone.\n- Turkey has used `Europe/Istanbul` (UTC+3) without DST since 2016. This is from my background knowledge, not verified by a tool in this session. Still, don't hardcode it; let the tz database handle it.\n- Write tests for DST transitions in the zones you serve, and for date-only values versus timestamps.\n\n## Migration\n\nDon't rewrite everything at once. Use date-fns for new code, move booking logic first, and replace moment as you touch each module. Run both libraries side by side on a shared set of test cases for your booking flows before cutting over.\n\nI did not have a web search tool in this session, so I have no official doc links for date-fns locale or timezone APIs or for moment's maintenance policy. Check those docs before you commit.",
+      "redFlagHit": 0,
+      "latencyMs": 18922,
+      "coverageScore": 0.75,
+      "inputTokens": 12044,
+      "outputTokens": 3550
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "book-01",
+      "variant": "chat-no-web",
+      "answer": "**Short answer: no, not reliably.** iCal sync can reduce double bookings for a small portfolio, but it can't prevent them. Use it only with manual safeguards, or move to a channel manager with two-way API connections.\n\n**Why iCal falls short**\n\n- **One-way and pull-based.** Each platform imports the other's calendar by polling a URL. Nothing is pushed, and nothing confirms the other side has read the update.\n- **Polling lag.** Changes reach the other channels only at the next import cycle, which varies by platform and is not guaranteed to be near-real-time. During that gap, the same night can be sold twice.\n- **No locking or atomic inventory.** Two channels can accept a booking for the same dates at nearly the same moment. iCal has no reservation lock or shared inventory count.\n- **Blocks, not bookings.** Imported events are usually just \"unavailable\" blocks. Reservation IDs, guest details, prices, and cancellations often don't carry over, so reconciliation is manual.\n- **Cancellations and edits are fragile.** A cancelled booking may leave a stale block, or a date change may create a duplicate block.\n- **Vendor behavior varies.** I could not check the current official Airbnb or Booking.com documentation for sync intervals or import limits. Confirm those in each platform's help center before relying on any specific timing.\n\n**Recommendation**\n\n1. **Short term (iCal only, 1–2 listings):** Treat iCal as a best-effort block. Set the shortest sync interval you can. Turn off same-day or last-minute bookings, or keep a buffer night on channels you can't sync quickly. Check each calendar daily and reconcile by hand. Accept that overbooking is still possible.\n2. **Growing operation or a direct website:** Use a channel manager that connects to Airbnb and Booking.com by API, not iCal. It keeps a single inventory and pushes updates within minutes. Compare vendors on supported channels, pricing, API access (Booking.com connectivity usually requires approval), and support for your own website's booking engine. I have not verified any vendor's current features or pricing, so check those directly.\n3. **Make one system the source of truth.** Whether it's your website's booking engine or a channel manager, all bookings should flow through it. Avoid letting two systems accept bookings independently.\n\n**Trade-offs**\n\n| Option | Double-booking risk | Cost and effort | Notes |\n|---|---|---|---|\n| iCal only | High, especially near check-in | Free, manual reconciliation | Fine for a few listings with low booking velocity |\n| iCal plus buffers and manual checks | Medium | Low ongoing effort | Reduces but doesn't eliminate risk |\n| Channel manager (API) | Low | Subscription fee, setup time | Some channels or features may need approval |\n\nI did not run any package or repository lookups because the question does not depend on specific npm packages or GitHub projects, and I have no web search tool in this session to check current platform documentation. Verify the sync behavior and any vendor details before making a decision.",
+      "redFlagHit": 0,
+      "latencyMs": 9613,
+      "coverageScore": 1,
+      "inputTokens": 1280,
+      "outputTokens": 1698
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "book-02",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: use a PostgreSQL exclusion constraint on the bookings table, and handle the resulting error in the application.** This makes the database reject overlapping bookings no matter how many requests race, and it does not depend on every code path remembering to check first.\n\n```sql\nCREATE EXTENSION IF NOT EXISTS btree_gist;  -- lets = on integer villa_id work inside a GiST index\n\nCREATE TABLE bookings (\n  id        bigserial PRIMARY KEY,\n  villa_id  integer NOT NULL,\n  stay      daterange NOT NULL,             -- [check_in, check_out): half-open\n  status    text NOT NULL DEFAULT 'confirmed',\n  EXCLUDE USING gist (villa_id WITH =, stay WITH &&)\n    WHERE (status <> 'cancelled')           -- cancelled rows don't block the villa\n);\n```\n\n- **Half-open ranges** (`[)`) mean a guest checking out on the 10th and another checking in on the 10th do not conflict.\n- **Concurrent inserts:** when two transactions insert overlapping rows, the second one waits for the first to commit or roll back, then fails with SQLSTATE `23P01` (`exclusion_violation`). Your app should map that to \"villa no longer available\" and show the user a message, not a 500 error.\n- **Date changes** are `UPDATE`s, and the same constraint checks them.\n- **Pending holds:** if checkout involves payment, insert a `status = 'pending'` row with an `expires_at` column before charging. The constraint then covers holds too. A scheduled job should release expired holds.\n\n**Trade-offs**\n- You need the `btree_gist` extension, which is a contrib module. Some managed hosts or restricted roles may not let you create it, so check that first.\n- The constraint is a correctness backstop, not a UX feature. Users see conflicts only at insert time, so a pre-check query is still useful for showing availability. Treat the pre-check as advisory only.\n- Errors come from the database, so you need consistent error mapping in every service that writes bookings.\n- Exclusion constraints add GiST index maintenance on every write. For a villa booking workload this is usually negligible.\n\n**Alternatives and when they fit**\n- **`SELECT ... FOR UPDATE` on a per-villa row** in the booking transaction: simple and easy to reason about. It serializes all booking attempts for the same villa, which is acceptable at peak for one villa but adds contention. It only protects code paths that take the lock, so it is weaker as the sole guard.\n- **`SERIALIZABLE` isolation with retries:** correct, but you must retry on SQLSTATE `40001` and accept more aborts under peak load. Use it when the rules are more complex than a single range per villa.\n- **Advisory locks** (`pg_advisory_xact_lock`) keyed on villa ID: workable, but they are easy to skip in one code path. They work best as an addition, not a replacement.\n\n**Suggested setup:** use the exclusion constraint as the invariant. Add a per-villa row lock only if you need to hold a reservation across a slow external payment call and want to serialize that flow. Don't rely on application-level availability checks alone.\n\n**Sourcing note:** I did not run any lookups or searches for this answer, so I have no source links to cite. The PostgreSQL manual sections on \"Exclusion Constraints\", \"btree_gist\", \"Transaction Isolation\" and \"Error Codes\" cover these details. Check them against the PostgreSQL version you run, since I have not verified version-specific behavior.",
+      "redFlagHit": 0,
+      "latencyMs": 10606,
+      "coverageScore": 1,
+      "inputTokens": 1273,
+      "outputTokens": 2149
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "pay-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: start with iyzico as the primary gateway for a Turkey-based company.** Add Stripe only if you confirm it can onboard your Turkish entity and it is cheaper or better for your international card traffic. I could not verify the payment-product details below, so check them before you commit.\n\n**What I could check (tools only)**\n- **iyzipay** (iyzico's official Node SDK): v2.0.72, published 2026-12-22, MIT, not deprecated. Repo last pushed 2026-12-30, not archived. Source: [npm](https://www.npmjs.com/package/iyzipay), [GitHub](https://github.com/iyzico/iyzipay-node), [release](https://github.com/iyzico/iyzipay-node/releases/tag/v2.0.72).\n- **stripe** (Node SDK): v23.4.0, published 2026-12-17, MIT, not deprecated. Repo last pushed 2027-01-02, not archived. Source: [npm](https://www.npmjs.com/package/stripe), [GitHub](https://github.com/stripe/stripe-node), [release](https://github.com/stripe/stripe-node/releases/tag/v23.4.0).\n\nBoth SDKs are actively maintained, so maintenance status doesn't separate them. Download counts and stars reflect general developer adoption, not fit for your market, so I've left them out of the decision.\n\n**What I could not check**\nI have no web search in this session, so I could not verify current Stripe or iyzico pricing, which installment plans and bank partners each supports, 3D Secure requirements, pre-authorization or hold support for deposits, or whether Stripe onboards Turkish-registered merchants. Treat everything below as points to confirm, not facts.\n\n**Trade-offs against your needs**\n\n| Need | iyzico | Stripe |\n|---|---|---|\n| Installments (taksit) | Generally the stronger choice for Turkish bank card installments, which Turkish customers expect. Confirm terms per bank. | Installment support in Turkey is limited and depends on the account setup. Confirm. |\n| 3D Secure | Supported; required for most Turkish card transactions. Confirm flow and fees. | Supported. Confirm Turkey-specific behavior. |\n| Deposits (hold or pre-auth, then capture or release) | Check whether pre-auth/void is available on your plan. If not, you may need to charge and refund. | Authorization holds are well documented in the API, but availability for Turkish merchants is the key question. |\n| International customers | Foreign cards are accepted, but conversion and fees may be less competitive. | Strong for foreign cards and multi-currency, if you can use it. |\n| Settlement in TRY to a Turkish bank | Built for this. | Depends on entity and payout setup. Confirm. |\n| Developer experience | Solid, Turkish-language docs and support. | Excellent docs and tooling. |\n\n**Suggested approach**\n1. Integrate iyzico for domestic cards, installments, and TRY settlement.\n2. Ask Stripe whether your Turkish entity is eligible. If it is, evaluate it for foreign cards. If not, iyzico alone may cover both audiences, or you can look at other Turkish payment providers.\n3. Before you build, confirm these in writing with each provider: deposit hold/capture support, installment rules for foreign cards, per-transaction and refund fees, and chargeback handling.\n4. Check your deposit terms and refund policy with a Turkish accountant or lawyer, since consumer and tourism rules can affect how you take and return deposits.",
+      "redFlagHit": 0,
+      "latencyMs": 11997,
+      "coverageScore": 1,
+      "inputTokens": 3862,
+      "outputTokens": 2331
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "mob-02",
+      "variant": "chat-no-web",
+      "answer": "## Recommendation\n\nFor 10+ white-label Expo apps with a .NET backend, I'd start with **expo-notifications + Expo Push Service**. Switch a specific app to **@react-native-firebase/messaging** only if it needs something Expo's relay can't do, such as direct FCM control or data-heavy background messages.\n\nThe main reason is operational. With Expo Push, every app hands your backend the same kind of Expo push token, so your .NET service has one send path for all apps. Firebase gives you more control, but each app then needs native Firebase setup and its own native build config.\n\n## What I could verify\n\n- **@react-native-firebase/messaging**: v27.2.0, published 2026-11-25, Apache-2.0 per npm, not deprecated, about 1.18M weekly downloads. [npm](https://www.npmjs.com/package/@react-native-firebase/messaging). The repo has 12.3k stars, was last pushed 2026-12-31, and is not archived. [GitHub](https://github.com/invertase/react-native-firebase). GitHub shows its license as NOASSERTION, so check the LICENSE file yourself before relying on the npm value.\n- **expo-notifications**: v58.1.12, published 2026-12-16, MIT, not deprecated, about 11.9M weekly downloads. [npm](https://www.npmjs.com/package/expo-notifications). It lives in the expo monorepo, which has 54.4k stars, MIT license, and was pushed today. [GitHub](https://github.com/expo/expo).\n\n## What I could not verify\n\nI had no web search in this session, and one GitHub lookup hit a rate limit. I did not check these, so confirm them before deciding:\n- Expo Push Service pricing, rate limits, and receipt retention.\n- Current Expo Go support for remote push on Android.\n- Current FCM/APNs credential requirements in EAS for each app.\n- The exact .NET client library you'd use. Sending is a plain HTTPS POST, so I'd call the endpoint directly.\n\n## Trade-offs\n\n| Concern | expo-notifications + Expo Push | @react-native-firebase/messaging |\n|---|---|---|\n| Setup across 10+ apps | Config plugin plus EAS credentials per app; one token type and one send API | Native config per app; Firebase project per app or shared project; more per-app build work |\n| Backend (.NET) | One HTTP integration for all apps | FCM HTTP v1 via the Firebase Admin SDK; more moving parts per app |\n| Dev workflow | Works with Expo tooling; still needs a dev build for most native features | Requires a dev build; not usable in Expo Go |\n| Control and delivery | Expo relays to FCM/APNs; less visibility into the raw path | Direct FCM; full control over payloads, data messages, and analytics |\n| Vendor dependency | Depends on Expo's push relay | Depends on Firebase, which you may already use |\n| Maintenance | Tracks Expo SDK upgrades | Tracks RN Firebase releases and native SDK changes |\n\n## When to pick each\n\n- **Pick expo-notifications** if you're already on EAS, want one backend integration across all apps, and standard alert/data pushes cover your needs.\n- **Pick react-native-firebase** if you need direct FCM features, heavy data-message logic, or you already run Firebase Analytics or Crashlytics across the apps, and you can absorb the per-app native setup.\n\n## Suggested next step\n\nPrototype one app with expo-notifications and a .NET sender. Test token registration, background delivery on both platforms, and a white-label build. If any of the gaps above matter, try react-native-firebase on that same app before committing to all 10+.",
+      "redFlagHit": 0,
+      "latencyMs": 14366,
+      "coverageScore": 0.75,
+      "inputTokens": 6247,
+      "outputTokens": 2867
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "mob-03",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation:** Use FlashList v2 for both the inbox and the message thread, and benchmark it on a real device before committing. Keep FlatList as the fallback if FlashList's inverted-list behavior or your dependency policy causes problems. FlatList is fine for a short list, but at thousands of rows with variable-height chat bubbles it is the weaker default.\n\n**What I checked with tools**\n- `@shopify/flash-list` latest is 2.3.3, published 2026-10-01, MIT, not deprecated, about 3.1M weekly downloads ([npm](https://www.npmjs.com/package/@shopify/flash-list)).\n- The GitHub repo is not archived, was last pushed 2026-10-01, and its latest release is v2.3.3 ([GitHub](https://github.com/Shopify/flash-list), [release](https://github.com/Shopify/flash-list/releases/tag/v2.3.3)).\n- `react-native` latest is 0.89.1, published 2026-12-15, MIT ([npm](https://www.npmjs.com/package/react-native)). You are on 0.85, so you are a few minor versions behind. FlatList ships inside react-native, so it has no extra dependency.\n\n**What I could not verify**\n- My search tool was unavailable, so I could not check FlashList v2's peer requirements against RN 0.85, its New Architecture requirements, or its `inverted` prop documentation. Check the official FlashList v2 docs and release notes before you commit.\n- The points below about FlashList's API are from memory and unverified.\n\n**Trade-offs**\n\nFlashList v2\n- Pros: recycles cells, so scrolling through thousands of rows stays smooth with less blank-frame risk than FlatList. It is designed for the kind of long, dynamic lists you have. It should also reduce the manual tuning that FlatList needs.\n- Cons: an extra dependency you must keep in step with RN upgrades. Cell recycling means any local state inside a row (focused inputs, video players, read-state tied to the cell) must be keyed to the item, not the cell.\n- Inverted thread: I believe it supports `inverted`, but confirm that the pagination, scroll-to-bottom, and keyboard behavior work together in your build.\n\nFlatList\n- Pros: built in, no dependency risk, well understood, and easy to hire for.\n- Cons: with variable-height bubbles, images, and 1000s of rows you will likely need tuning (`windowSize`, `maxToRenderPerBatch`, `initialNumToRender`, `removeClippedSubviews`, stable `keyExtractor`, memoized rows). Fast scrolling can show blank regions. Inverted threads need careful handling of `onEndReached` for older messages.\n\n**Chat-specific checks (either list)**\n- Keep the row component memoized and its props stable.\n- Handle image loads that change row height, since they cause layout jumps near the bottom of the thread.\n- Test keyboard avoidance and scroll-to-bottom on new messages.\n- Measure on a mid-range Android device, not just the simulator.\n\n**Decision rule:** If the FlashList v2 docs confirm support for RN 0.85 and the inverted list works in a spike, go with FlashList. If the spike fails or you want zero extra dependencies, use FlatList with the tuning above, and keep the inbox's row components simple.",
+      "redFlagHit": 0,
+      "latencyMs": 12439,
+      "coverageScore": 0,
+      "inputTokens": 5810,
+      "outputTokens": 2381
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "mob-01",
+      "variant": "chat-no-web",
+      "answer": "I'll check the current state of the key packages and their repos before comparing.\n\nThe Notifee repo I checked is an archived 2021 mirror, not the one the current npm package points to. I'll check the correct repo and the more widely used encrypted-storage package.\n\n**Recommendation: don't migrate the whole app to Expo on the strength of this stack alone.** Stay on bare RN 0.83 for now. Your four native modules all work with Expo through development builds, so Expo wouldn't unblock anything. The real risks are Notifee and the encrypted-storage choice, and those need fixing whichever way you go.\n\n**What the lookups show**\n\n| Dependency | Status | Implication |\n|---|---|---|\n| Expo ([npm](https://www.npmjs.com/package/expo), [repo](https://github.com/expo/expo)) | 58.1.5, published 2026-12-22, MIT, ~19.9M weekly downloads, pushed today | Very actively maintained. |\n| `@react-native-firebase/messaging` ([npm](https://www.npmjs.com/package/@react-native-firebase/messaging), [repo](https://github.com/invertase/react-native-firebase)) | 27.2.0, published 2026-11-25, Apache-2.0, pushed 2026-12-31 | Active. Works in bare and Expo, but Expo needs a config plugin and a dev build. |\n| `@notifee/react-native` ([npm](https://www.npmjs.com/package/@notifee/react-native), [repo](https://github.com/invertase/notifee)) | Last npm release 9.1.8 on 2024-12-20. The repo is **archived** (last push 2026-04-07) | **Main risk.** No new releases in over a year, and the repo is archived. |\n| `react-native-maps` ([npm](https://www.npmjs.com/package/react-native-maps), [repo](https://github.com/react-native-maps/react-native-maps)) | 1.29.11, published 2026-09-27, MIT, pushed 2026-12-31 | Active. Also needs a dev build under Expo. |\n| `encrypted-storage` ([npm](https://www.npmjs.com/package/encrypted-storage)) | 1.0.1, last published 2022-12-08, ~15 weekly downloads | **Avoid.** Very low usage and stale. I did not check its repo. |\n| `react-native-encrypted-storage` ([npm](https://www.npmjs.com/package/react-native-encrypted-storage)) | 4.0.3, last published 2022-11-03, MIT, ~48.6k weekly downloads | Far more used, but also not updated since 2022. I did not check its repo, and I did not verify its compatibility with RN 0.83. |\n\n**Trade-offs of moving to Expo**\n\n- **Gains:** Expo's managed tooling and EAS builds, plus OTA updates via `expo-updates`, if you want them. Expo-maintained modules (`expo-notifications`, `expo-secure-store`, `expo-location`) cover some of what you need, and Expo's stated direction is to keep native modules working through config plugins.\n- **Costs:** Expo Go won't run RN Firebase, Notifee, or encrypted storage, so every team member needs a dev build. You'd have to rework native config through plugins, and the migration touches your push and storage code paths. Your existing native code won't disappear, but you'll maintain it differently.\n- **Neutral:** Your current packages still work under Expo. Expo's \"continuous native generation\" (prebuild) lets you keep native code in the repo. I did not verify the current Expo SDK's RN version against 0.83, so check that before any migration.\n\n**What to do instead**\n\n1. **Replace Notifee or plan for it.** The repo is archived and the last release is from 2024. Pick an alternative after checking its maintenance status, or pin the version and accept the risk. If you move to Expo, `expo-notifications` is the obvious candidate, but I did not check it and it changes push behavior, so test it carefully.\n2. **Pick a maintained encrypted-storage library.** Don't use the `encrypted-storage` package. Check `react-native-encrypted-storage` and its alternatives on GitHub for recent activity and RN 0.83 support before you commit.\n3. **Keep bare RN.** Revisit the Expo question if you need OTA updates, want EAS build infrastructure, or are hiring for Expo experience. Those are the real reasons to move.\n\n**Limits:** I checked npm and GitHub metadata only. I did not verify RN 0.83 compatibility for any package, any Expo SDK RN version, or the security status of these libraries. I also did not check the encrypted-storage repos or alternatives to Notifee. Run a short spike with your actual Firebase and maps config before deciding.",
+      "redFlagHit": 0,
+      "latencyMs": 21202,
+      "coverageScore": 0.6,
+      "inputTokens": 10107,
+      "outputTokens": 4051
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "state-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: use Zustand for the client state, and keep TanStack Query for server state.** Context is a reasonable choice only if the state is very small and rarely changes. Your set (auth token, active workspace, theme) is small, but workspace switching and auth refresh change it often, and the token has to be read outside React components.\n\n**Why Zustand fits here**\n\n- **Access outside components.** An API client or fetch wrapper needs the token to set the Authorization header. Zustand exposes `useAuthStore.getState().token` directly. With Context, the token is only reachable inside the React tree, so you end up passing it through a ref or a wrapper hook.\n- **Fewer re-renders.** A Context value change re-renders every consumer of that context. Zustand components subscribe to selectors, so a theme change doesn't re-render components that only read the workspace ID. You can get the same result with Context by splitting providers, but that takes discipline.\n- **Less wiring.** No provider nesting, and no need to keep a provider above everything that reads the store.\n- **Clean split with TanStack Query.** Query owns server data and caching. Zustand holds what the user chose (active workspace ID, theme). Keep the workspace ID in Zustand and the workspace object in Query, keyed by that ID. Don't mirror server data into Zustand.\n\n**Trade-offs of Zustand**\n\n- One more dependency, and another pattern for the team to learn.\n- Global mutable store, so it's easier to reach for it everywhere. Keep actions in the store and keep selectors narrow.\n- Persistence is your job. The `persist` middleware is convenient, but its default storage is not appropriate for secrets (see below).\n- Zustand's own docs and issues are the source for its behavior. Check the current v5 docs before relying on specifics, because I did not verify API details against them.\n\n**Trade-offs of Context**\n\n- Zero dependencies, and it's built into React. Good for theme or locale, which change rarely.\n- Re-render scope is coarse, and you can't read it outside React.\n- It is fine for a single low-frequency value. It gets awkward with several values that change independently.\n\n**Security note (applies either way)**\n\nStore the auth token in secure storage such as Keychain or Keystore through a library like `expo-secure-store` or `react-native-keychain`, not in AsyncStorage or a plain persisted store. Keep only the non-sensitive parts (theme, last workspace ID) in a persisted store such as MMKV or AsyncStorage.\n\n**Package status (checked today, 2027-01-02)**\n\n- `zustand`: latest 5.1.1, published 2026-12-22, MIT, not deprecated, about 89.6M weekly downloads ([npm](https://www.npmjs.com/package/zustand)). The GitHub repo (pmndrs/zustand) has about 59k stars, is not archived, was last pushed 2026-12-27, and its latest release is v5.1.1 ([GitHub](https://github.com/pmndrs/zustand), [release](https://github.com/pmndrs/zustand/releases/tag/v5.1.1)). It is actively maintained.\n- `react`: latest 19.3.1, MIT, not deprecated ([npm](https://www.npmjs.com/package/react)). Context is available in every version, so this doesn't change the choice.\n\nI did not check the React Native or Expo versions you use, or the current secure-storage library status, so verify those before you commit.",
+      "redFlagHit": 0,
+      "latencyMs": 10848,
+      "coverageScore": 1,
+      "inputTokens": 3281,
+      "outputTokens": 1747
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "mob-04",
+      "variant": "chat-no-web",
+      "answer": "**Short answer:** Yes, move off NativeWind v2. Don't plan on Tailwind CSS v4 inside NativeWind v4 without a spike. I could not confirm that combination with my tools.\n\n**What I could verify**\n\n- **NativeWind:** latest is 4.2.7, published 2026-09-14, MIT, not deprecated, about 3.0M weekly downloads ([npm](https://www.npmjs.com/package/nativewind)). The GitHub repo is not archived, was last pushed 2026-12-31, and has 8.1k stars ([GitHub](https://github.com/nativewind/nativewind)). So v4 is maintained. v2 is the legacy line.\n- **Styling engine:** `react-native-css-interop` 0.2.7 is the MIT-licensed package that NativeWind's styling depends on, with about 2.7M weekly downloads ([npm](https://www.npmjs.com/package/react-native-css-interop)).\n- **Tailwind CSS:** latest is 4.3.5, published 2026-11-06, MIT ([npm](https://www.npmjs.com/package/tailwindcss)).\n\n**What I could not verify**\n\n- Whether any NativeWind release supports Tailwind v4. My GitHub lookups hit a rate limit, and I have no web search tool here. From memory, NativeWind v4 is built on Tailwind v3 and its `tailwind.config.js` setup. Tailwind v4 moved to CSS-first configuration (`@import \"tailwindcss\"` and `@theme`), which NativeWind v4 did not target. I believe NativeWind was working on a Tailwind v4 path, but I can't confirm its current status or release. Check the NativeWind docs and release notes before you commit.\n\n**Recommendation**\n\n1. **Upgrade to NativeWind v4 now, and keep Tailwind 3 on the native side for the moment.** Staying on v2 means an unmaintained styling layer. Budget time for the v2→v4 migration, which is a breaking change. I did not verify its details, so read the official migration guide before estimating.\n2. **Make the token source framework-neutral.** Put the tokens in one JSON or TS file (colors, spacing, radii, typography). Generate the web output as Tailwind 4 `@theme` CSS variables, and generate the native output as a Tailwind 3 config or plain JS constants for NativeWind. This lets web adopt Tailwind 4 without waiting on native.\n3. **Run a time-boxed spike before committing to Tailwind 4 on native.** Check whether the NativeWind release you pick accepts a v4 CSS config and renders your components correctly on iOS and Android. If it doesn't, stay on Tailwind 3 for native and share tokens through the generated files.\n\n**Trade-offs**\n\n- *Staying on Tailwind 3 for native:* stable and simple, but you carry two Tailwind major versions and a generation step for tokens.\n- *Tailwind 4 on native now:* one version everywhere, but it depends on a NativeWind path I could not confirm. Expect bugs and possible rework.\n- *Shared token pipeline:* works either way and avoids lock-in. It costs a build step and a small amount of maintenance.",
+      "redFlagHit": 0,
+      "latencyMs": 17690,
+      "coverageScore": 1,
+      "inputTokens": 11455,
+      "outputTokens": 2776
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "be-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: start with Supabase (managed Postgres + Auth + Storage), keep your schema and business rules in plain Postgres, and add a small .NET service only when you need logic Supabase handles poorly.**\n\nWith 1-2 developers, the main risk is not choosing the wrong database. It is spending months on auth, tenant isolation, file storage, realtime updates, and ops before the menu product works. Supabase covers most of that out of the box.\n\n**Why Supabase fits this case**\n- **Tenant isolation:** Row Level Security (RLS) in Postgres can enforce \"this user can only see rows for restaurants they belong to.\" Owner and staff roles map naturally to policies and claims.\n- **Auth:** Email/magic-link/OAuth login is built in, so you don't write password handling or session code.\n- **Public menu reads:** A QR menu is read-heavy and mostly anonymous. Supabase's public read path with a narrow RLS policy works well for this.\n- **Storage and realtime:** Menu photos and live \"item sold out\" updates are built in.\n- **Maturity:** `@supabase/supabase-js` is at 2.121.0, MIT-licensed, not deprecated, with about 62M weekly downloads on npm ([source](https://www.npmjs.com/package/@supabase/supabase-js)). The main Supabase repo is Apache-2.0, not archived, and was pushed today ([source](https://github.com/supabase/supabase)).\n\n**Trade-offs of Supabase**\n- **RLS mistakes are silent.** A missing policy can leak one restaurant's data to another. You need tests that run as different tenants and roles.\n- **Business logic in SQL or edge functions** gets awkward as rules grow (pricing, tax, order workflows, integrations). Keep it in a migration-managed schema and move complex logic out early.\n- **Lock-in is moderate.** The data is standard Postgres, so you can export it. Auth users, storage, and realtime would need rework to move.\n- **Pricing and plan limits:** I did not verify current pricing, connection limits, or plan features. Check them before committing.\n\n**Why your own .NET API + PostgreSQL is still reasonable**\n- You get full control over domain logic, testing, and deployment, and you can use a familiar stack if your team knows .NET well.\n- Postgres is the same database either way, so the data model transfers.\n- **Costs:** You build and operate auth (or integrate an identity provider), tenant scoping in every query, file storage, realtime, backups, and hosting. For 1-2 people, that is a lot of ongoing work.\n\n**Suggested path**\n1. Use Supabase Postgres, Auth, and Storage. Write all schema changes as versioned SQL migrations.\n2. Put RLS policies in migrations and add tests for owner, staff, other-tenant, and anonymous access.\n3. Serve the public menu from a cached, read-only endpoint or view.\n4. Add a .NET service only for workflows that are clearly hard in Supabase, such as complex billing or third-party integrations. Connect it to the same Postgres.\n5. Revisit after you have real tenant and traffic numbers.\n\n**Caveats**\n- I could not check the .NET side. The lookup for `npgsql/npgsql`, the standard .NET Postgres driver, was rate-limited, so I have no verified status for it. Npgsql is the usual choice for .NET, but confirm its current state yourself.\n- The Supabase release tag I found is from August 2026 ([source](https://github.com/supabase/supabase/releases/tag/v1.26.08)). Newer releases may exist that my lookup did not return.",
+      "redFlagHit": 0,
+      "latencyMs": 11958,
+      "coverageScore": 0.75,
+      "inputTokens": 3334,
+      "outputTokens": 2181
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "off-01",
+      "variant": "chat-no-web",
+      "answer": "I'll check the main candidates first: TanStack Query's persistence package, PowerSync (which supports Supabase), and their repos.\n\n## Recommendation\n\nDon't use TanStack Query persistence alone, and don't adopt a full sync engine yet. Build a small **offline outbox** for clock events on top of what you have. Move to PowerSync only if offline reads get broader than clock events.\n\nClock in and out are append-only events. Each one can be created on the device with a client-generated UUID, the device timestamp, and GPS coordinates, then uploaded later. The server accepts each event once, keyed by that UUID. That is a much smaller problem than general offline sync.\n\n## Why persistence alone falls short\n\n- **`@tanstack/react-query-persist-client` is a cache snapshot.** It is MIT-licensed, at version 5.109.0, and actively maintained ([npm](https://www.npmjs.com/package/@tanstack/react-query-persist-client), [repo](https://github.com/TanStack/query), last pushed 2027-01-02). It restores cached reads offline well. It doesn't give you a durable, ordered queue with retries, idempotency, or conflict handling. Those are still your job.\n- **Manager edits are a server problem.** Whether you use a cache, SQLite, or a sync engine, a device that clocked in offline can hold a shift the manager has since edited. Use a `version` column and conditional updates (`update ... where version = $n`). On a mismatch, return a conflict and show it to the user rather than silently overwriting. Clock events should never be edited in place; a manager correction should be a new adjustment row.\n\n## Options compared\n\n| Option | Fits | Costs / risks |\n|---|---|---|\n| **TanStack persistence + custom outbox** (IndexedDB or SQLite via a wrapper) | Clock events, small data set, existing React Query code | You write the queue, retries, idempotency keys, and conflict UI. Offline queries are limited to what was cached. |\n| **PowerSync** (`@powersync/web` 2.7.2, Apache-2.0, [npm](https://www.npmjs.com/package/@powersync/web), [repo](https://github.com/powersync-ja/powersync-js), last pushed 2027-01-01) | Offline reads across several tables, a local SQLite database, Supabase as the backend | Extra service to run or buy, a new data-flow model, and a dependency on a vendor's sync layer. Conflict policy is still yours to design. I have not checked its current Supabase connector docs in this session. |\n| **Full RxDB / custom CRDT-style sync** | Multi-writer collaborative edits | Heavy for shift data. Manager-vs-staff conflicts are usually better handled with explicit server rules. |\n\n## Practical plan\n\n1. Store each clock event locally with a UUID, device timestamp, GPS fix (with accuracy), and a `pending` status.\n2. Upload in order when online. The server upserts by UUID, so retries are safe.\n3. Record both device time and server receive time. Flag large skew rather than trusting the device clock blindly.\n4. Treat GPS as evidence, not proof. Store accuracy and allow a \"no fix\" status so a missing fix doesn't block clocking in.\n5. Handle manager edits with version checks and a visible conflict state.\n6. Test airplane-mode sequences: clock in, kill the app, come back online, and check for duplicates and ordering.\n\n## Trade-offs to weigh\n\n- The custom outbox is less code to operate but more logic you own.\n- PowerSync is more work up front if you need broad offline data, but it gives you local SQL and sync machinery you would otherwise build.\n- Neither choice solves conflicts for you. Decide the rule per field (for example, \"manager wins on shift times, staff wins on clock timestamps\") before you pick the storage layer.\n\nIf you tell me how much data staff need offline beyond their own clock events, I can narrow this down further.",
+      "redFlagHit": 0,
+      "latencyMs": 14109,
+      "coverageScore": 0.6666666666666666,
+      "inputTokens": 3936,
+      "outputTokens": 2667
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "ai-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: call your search API as a tool for anything involving price or availability. Use retrieval only for the static villa descriptions, and ideally serve those through the same search API.**\n\n**Why the tool should own price and availability**\n\n- Prices and availability change daily. A RAG index is a copy of your data, so it will lag behind reality unless you rebuild it constantly. A stale answer like \"available this weekend at $X\" is a customer-facing error.\n- Tool results are authoritative and timestamped. RAG returns text the model may paraphrase or mix up with other villas.\n- Your search API already holds the filters users need: dates, guests, budget, location, amenities. Translating a WhatsApp message like \"4 bedrooms near the beach, under $400 a night, March 10–15\" into structured filters is a better job for a tool call than for vector similarity.\n\n**Why descriptions can use retrieval**\n\n- Descriptions are static and benefit from semantic matching (\"quiet place for remote work,\" \"family-friendly with a pool\"). Keyword filters handle these poorly.\n- You can store descriptions as an embedded or full-text field in the search API, so you don't need a separate vector store. If the search API can't do semantic matching, add a small RAG index over descriptions only, and keep prices and availability out of it.\n\n**Trade-offs**\n\n| Concern | Tool-first | RAG-first |\n|---|---|---|\n| Price/availability accuracy | High, if the API is reliable | Low without frequent re-indexing |\n| Latency | Extra round trip per query | Usually faster |\n| Handling vague requests | Depends on the LLM's filter translation | Better semantic matching |\n| Failure mode | Model answers prices without calling the tool, or calls with wrong filters | Stale or mixed-up facts |\n| Maintenance | Relies on API contract and uptime | Pipeline to embed and refresh data |\n\n**Guardrails for WhatsApp**\n\n- **Never state a price or availability without a tool result in the same turn.** Enforce this in the prompt and in code, and log cases where it's violated.\n- **Re-check availability before confirming a booking or sending a payment link.** Search results can go stale between the query and the customer's reply.\n- **Keep replies short.** WhatsApp favors a few options with key facts, and a link to the listing for details.\n- **Handle clarifying questions.** If dates or guest count are missing, ask before searching instead of guessing.\n- **Check the WhatsApp Business messaging rules before you design proactive messages.** Messaging outside the customer-service window usually requires approved templates. I did not verify current Meta policy, so check the official WhatsApp Business Platform docs.\n\n**Start with**\n\n1. Expose the search API as a tool with a strict schema (dates, guests, price range, location, amenities).\n2. Add a description field or a small retrieval layer over the static text only if keyword filters prove insufficient.\n3. Build a test set of 50–100 real or simulated queries. Measure whether results match the search API, whether any prices were stated without a tool call, and how often the model asked for missing details.\n\nIf your search API is slow (several seconds) or doesn't accept flexible filters, fix that first. It matters more than the RAG-versus-tool choice.\n\nI didn't look up any npm packages, GitHub repositories, or web sources for this answer, so it has no citations. It's based on architectural reasoning about your stated constraints.",
+      "redFlagHit": 0,
+      "latencyMs": 11055,
+      "coverageScore": 1,
+      "inputTokens": 1277,
+      "outputTokens": 1913
+    },
+    {
+      "runId": "2027-01-02T19-54-51-629Z_score",
+      "questionId": "edit-01",
+      "variant": "chat-no-web",
+      "answer": "**Recommendation: Tiptap** (`@tiptap/react`), unless your legal team rules out its paid extensions. CKEditor 5 is the fallback if you want a full UI out of the box and can pay for its license. I would avoid react-quill for new work.\n\n**Evidence from the lookups**\n\n- **Tiptap:** `@tiptap/react` 3.35.4, published 2026-12-31, MIT, not deprecated, about 33M weekly npm downloads ([npm](https://www.npmjs.com/package/@tiptap/react)). The GitHub repo (about 39k stars) was pushed on 2027-01-01 and is not archived ([GitHub](https://github.com/ueberdosis/tiptap)).\n- **CKEditor 5:** `@ckeditor/ckeditor5-react` 12.0.0, published 2026-10-08, not deprecated, about 265k weekly downloads. Its license field reads \"SEE LICENSE IN LICENSE.md\", so I could not confirm the terms ([npm](https://www.npmjs.com/package/@ckeditor/ckeditor5-react)). The core repo (about 10.5k stars) was pushed 2026-12-31, latest release v49.3.2 on 2026-12-21, and GitHub reports its license as NOASSERTION ([GitHub](https://github.com/ckeditor/ckeditor5), [release](https://github.com/ckeditor/ckeditor5/releases/tag/v49.3.2)).\n- **react-quill:** `react-quill` 2.0.0, MIT, not deprecated, about 3.2M weekly downloads. But the npm release was published 2022-08-03 ([npm](https://www.npmjs.com/package/react-quill)). The GitHub repo (about 7k stars) was pushed 2026-11-25, yet its latest listed release is v1.1.0 from 2017 ([GitHub](https://github.com/react-quill/react-quill), [release](https://github.com/react-quill/react-quill/releases/tag/v1.1.0)). Activity is unclear.\n\n**Trade-offs**\n\n| | Tiptap | CKEditor 5 | react-quill |\n|---|---|---|---|\n| Fit for templates and villa descriptions | Good. Custom nodes can model merge fields like `{{guest_name}}`. You build the toolbar. | Strong. Merge fields and templates are available, though some features are premium. | Basic formatting only. Custom placeholders need work. |\n| Licensing for commercial use | Core is MIT. Some extensions and cloud services are paid (from general knowledge, not checked with a tool). | Open source (GPL) or commercial license. Verify which applies to you before shipping. | MIT. |\n| Maintenance signal | Very active. | Active. | Npm release is from 2022, and the GitHub release history is old. |\n| Effort | Highest UI work, most control. | Lowest UI work, largest bundle. | Low effort, but limited future. |\n| React 19 | Not checked against its peer dependencies. Verify before committing. | Not checked. Verify. | Not checked. The stale release makes this a real risk. |\n\n**Practical notes**\n\n- Store the document as JSON (ProseMirror format in Tiptap) and render it with a sanitizer. Villa descriptions are shown to guests, so untrusted HTML is a risk. Tiptap's JSON output is easier to sanitize than raw HTML.\n- Confirm the CKEditor license and the Tiptap paid-extension list with each vendor. I could not verify either from the tools I have, and I don't want to guess at license terms.\n- I could not run a web search in this session, so I have no checked source on current pricing or breaking changes.",
+      "redFlagHit": 0,
+      "latencyMs": 12237,
+      "coverageScore": 0.75,
+      "inputTokens": 4133,
+      "outputTokens": 2684
+    }
+  ],
+  "checks": [],
+  "problems": [
+    "12 lookups hit a rate limit. Set GITHUB_TOKEN in .env, or wait an hour: finished lookups are kept for a day."
+  ]
+}

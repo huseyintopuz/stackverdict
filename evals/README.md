@@ -48,6 +48,8 @@ pnpm eval:memory                    # project memory; --no-memory asks only the 
 pnpm eval:saving 20                 # looks for facts in each message 20 times, without answering
 pnpm eval:adr --ids pay-01 --budget 0.1    # chat answer and ADR side by side, up to $0.06 per question
 pnpm eval:judge baselines/<run>.json --budget 0.05  # grades saved answers, about $0.0006 each
+pnpm eval:score                # asks and grades all questions, about $0.05, and writes scores.json
+pnpm eval:check                # checks scores.json for free, as CI does
 pnpm eval:sources baselines/<run>.json --budget 0.05  # checks claims against their links, about $0.005 per answer
 LLM_PROVIDER=mock pnpm eval --tools # test the runner without API spend
 pnpm --filter @stackverdict/evals check:links baselines/*.json  # links in saved runs, free
@@ -63,6 +65,15 @@ not in the answer counts as no. A reply it cannot read is an error, not a low gr
 sentence next to the link: `supports`, `partly`, `contradicts` or `silent`. The model has to quote the page, and code
 checks the quote. Pages that cannot be read are `unreadable`, not wrong. Use it to find links worth reading: many of
 its warnings are false alarms (see `baselines/README.md`).
+
+**The quality gate** (`score.ts`) keeps API keys out of GitHub: `pnpm eval:score` runs on a developer's machine, its
+`scores.json` is committed, and CI only checks that file. CI fails when the chat prompt, lookup tools, judge prompt or
+questions changed after the measurement, when the answers cover less than 74% of the points, or when one asserts a red
+flag. What it does not see:
+- web search is off in this measurement, because it is most of the cost and its results change daily;
+- ADRs, answers about documents, and changes to the provider code or to `LLM_MODEL` on the server;
+- drops of a few points, which are as large as the difference between two runs of the same prompt;
+- a file edited by hand. It is a reminder for honest people, not a security check.
 
 What each run measures without a judge:
 

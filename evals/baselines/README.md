@@ -179,3 +179,21 @@ Claude read the 32 warnings of the first run against the full pages (not blind, 
 - Of the claims marked `supports`, 30 chosen at random were read with their quotes; none was wrong. That does not show
   how many problems the check misses.
 - `supports` means the page says it, not that it is true or that the page is a good source.
+
+## v0.6 — the score that CI checks (2027-01-02)
+
+`pnpm eval:score` with `claude-haiku-5-5`: all 20 questions of `dataset.v1.yaml`, 77 points, lookups but no web search.
+
+| Run | Points covered | Red flags | Cost |
+|---|---|---|---|
+| First try, 29 failed lookups, GitHub's hourly limit used up (not kept) | 61 (79.2%) | 0 | $0.046 |
+| `2027-01-02T19-53-23-059Z_score.json`, the one in `scores.json` | 64 (83.1%) | 0 | $0.047 |
+| `2027-01-02T19-54-51-629Z_score.json`, 12 lookups refused by the limit | 62 (80.5%) | 0 | $0.048 |
+| Prompt made worse on purpose: "at most three sentences" (not kept) | 34 (44.2%) | 0 | $0.027 |
+
+- **Limit, 74%:** the three normal runs average 80.9%. Between the last two, 12 of 77 points changed, which means a
+  standard deviation of about 3 points for one run. The limit is two of those below the average. Only one of the three
+  runs is clean, so set it again once there are more runs with a `GITHUB_TOKEN`.
+- In the worse-prompt run one answer got no usable grade and counts as 0 of 4; without it the run covers 34 of 73 (46.6%).
+- The gate was tried on a copy of the repo: it passes unchanged, and fails for a changed prompt, a changed question and
+  the grades of the worse prompt.
