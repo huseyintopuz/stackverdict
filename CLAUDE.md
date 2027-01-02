@@ -32,6 +32,7 @@ packages/
   limits/             # UsageLimiter: Redis (prod) + in-memory (local dev)
   tools/              # Read-only lookups for the model: npm, GitHub (ADR 0005)
   documents/          # Uploaded files: text, chunks, embeddings (ADR 0006)
+  agents/             # ADR workflow: plan → research → compare → write, LangGraph.js (ADR 0008)
 evals/                # dataset.v0.yaml + run.ts; results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
@@ -48,16 +49,16 @@ docker/init.sql       # Enables the pgvector extension
 ```
 apps/web  ──HTTP/SSE──▶  apps/api (routes)
                               ↓
-                     agents / workflows (week 5+)
+                     packages/agents (ADR workflow)
                               ↓
                 packages/llm      packages/db
 ```
 
 - `apps/web` never imports from `packages/llm` or `packages/db` — it only calls the API.
-- `packages/*` never import from `apps/*`. Packages do not import each other unless an ADR says so.
+- `packages/*` never import from `apps/*`. Packages do not import each other unless an ADR says so (only `agents` → `llm`, ADR 0008).
 - Routes in `app.ts` validate input, call injected deps and stream results — no vendor SDK calls, no SQL.
 - `createApp({ ... })` receives everything it needs as dependencies. Only `compose.ts` reads `process.env` for the API.
-- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`; `@upstash/redis` only in `packages/limits/src/redis-limiter.ts`; `unpdf` and the Voyage API only in `packages/documents`.
+- **Vendor SDKs live only in their package.** `@anthropic-ai/sdk` is imported only in `packages/llm/src/anthropic.ts`; `drizzle-orm`/`postgres` only in `packages/db`; `@upstash/redis` only in `packages/limits/src/redis-limiter.ts`; `unpdf` and the Voyage API only in `packages/documents`; `@langchain/*` only in `packages/agents`.
 
 ### LLM Provider Seam (Mandatory)
 - All model calls go through `LLMProvider.streamChat()`. Adding a vendor (OpenAI, mock) = a new class in `packages/llm` + a branch in `createProviderFromEnv()`. Routes, agents and evals must not change.
@@ -65,7 +66,8 @@ apps/web  ──HTTP/SSE──▶  apps/api (routes)
 - The chat stream carries one more event, `fact` (`FactEvent` in `apps/api/src/types.ts`), added by the route for each project fact it finds in the message (ADR 0007).
 - Providers **never throw** during streaming — they yield `{ type: "error", message }`. Always pass `signal` through so the UI's stop button aborts the upstream request.
 - Model ids come from env (`LLM_MODEL`), never hardcoded in routes. Default lives in one place (`createProviderFromEnv`).
-- **No agent framework before week 5** (ADR 0001). Weeks 1–4 use the raw SDK.
+- **The chat uses the provider directly; only the ADR workflow uses LangGraph** (ADR 0008). LangChain's model and tool classes are not used.
+- **Links in an ADR are written by code.** The model cites `[S1]`; `packages/agents/src/sources.ts` turns that into a link and removes every URL no tool or search returned. Keep it that way.
 
 ### API Rules
 - Every request body is parsed with a Zod schema via `safeParse`; invalid input returns `400` with `{ error: "invalid_body", issues }`.
@@ -215,7 +217,7 @@ New env vars must be added to `.env.example` (with an empty/placeholder value) a
 - Do not import a vendor SDK outside its package, or call `process.env` inside `createApp`/routes.
 - Do not hardcode model ids, embedding dimensions, ports or origins.
 - Do not let a provider throw mid-stream — yield an `error` event.
-- Do not adopt LangChain/LangGraph or any agent framework before week 5 without an ADR.
+- Do not use LangChain/LangGraph outside `packages/agents`, or add another agent framework without an ADR.
 - Do not import `packages/*` from `apps/web`.
 - Do not use `any`, `@ts-ignore`, `switch-case`, default-exported anonymous components or inline styles.
 - Do not define more than one component per file.
