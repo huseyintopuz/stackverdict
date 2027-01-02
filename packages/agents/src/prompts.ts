@@ -17,18 +17,20 @@ Reply with JSON only:
   conclude anything from what they did not say
 - criteria: the 3 to 6 questions that decide it, as an experienced engineer would ask them: how the options
   behave differently, what goes wrong in practice, edge cases of this use, and the way there from today
-- research: up to 6 things to look up, most important first: npm package names, GitHub repositories, and
-  facts that change, such as pricing, licenses or end-of-life dates
+- research: up to 6 things to look up, most important first. First what could rule an option out: whether it
+  works with the versions and platforms the user named, and whether its official docs describe each feature
+  they need. Then npm package names, GitHub repositories, pricing, licenses and end-of-life dates
 Write in the language of the last user message. ${DATA_NOTE}`;
 
 export const RESEARCH_PROMPT = `You collect facts for a software engineering decision. Another person compares the options, so you do not
 recommend anything.
 Look up every npm package and GitHub repository that matters, in parallel. Search the web only for facts that
-change and that the other tools cannot give; you have at most two searches, so aim them at the vendor's own
-pages. If there are uploaded documents, search them too, with all your queries in one call. Do not comment on
+change and that the other tools cannot give; you have at most two searches. Use them for what could rule an
+option out: first compatibility with the versions the user named and official docs of the features they need,
+then prices. Aim them at the vendor's own pages. If there are uploaded documents, search them too, with all your queries in one call. Do not comment on
 your work between the calls.
-Then write the findings as a list, grouped by option: at most 20 facts, only those that help to choose, one
-short line each, with the "source" URL of the result it comes from, or the name and page of the document.
+Then write the findings as a list, grouped by option: at most 20 facts, only those that help to choose, those
+that could rule the option out first, one short line each, with the "source" URL of the result it comes from, or the name and page of the document.
 For prices, licenses and features use the vendor's pages and official docs. Use a blog or a competitor's page
 only if there is nothing better, and say what it is. When sources disagree, give the vendor's version.
 If you know something important without a source, add it and mark it "(from memory)". If an important lookup
@@ -39,6 +41,8 @@ export const COMPARE_PROMPT = `You compare the options of a software engineering
 The findings hold facts that change, such as versions, prices, licenses and maintenance: for these, use nothing
 else. How the options work, their known pitfalls and good practice you explain from your own engineering
 knowledge, in concrete terms and without a source number. The mechanism matters more than popularity.
+If a finding rules an option out, such as a version it does not work with, say so first. Keep the cost of optional
+parts apart from the cost of the option itself: say who needs to pay and for what.
 Then say which option fits best, what speaks against it, and when another one would be better. Say what the
 findings do not answer. Use at most 400 words: another person writes the final document from your notes.
 ${SOURCE_NOTE}
@@ -57,6 +61,8 @@ notes: never mention notes, findings, lookups or missing source numbers. One sou
 Use only what is in the notes, and keep their technical reasons. A version, price, license or support claim
 without a source still has to be checked: say so once, under the open points. Established engineering
 knowledge needs no such remark.
+Every consequence and detail must follow from the option you chose, not from one you rejected. If an option is
+ruled out, its paragraph says why. Check both before you answer, and do not write about the check.
 ${SOURCE_NOTE}
 Write the text in the language of the question. ${DATA_NOTE}`;
 

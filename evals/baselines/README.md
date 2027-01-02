@@ -112,3 +112,20 @@ while reading the ADRs:
 
 Links, over all six questions: 76 in the ADRs, all returned by a tool or search, none dead; 49 in the chat
 answers, one not returned, two dead.
+
+After reading those mistakes, the research looks first for what could rule an option out, and the writer checks
+that the consequences follow from the decision. Two more questions, chosen by their text before the run:
+
+| File | Question | Chat | ADR |
+|---|---|---|---|
+| `2027-01-02T17-54-50-315Z_adr-rule-out-first.json` | mob-04 | 2 / 3 · 15 s · $0.013 | 3 / 3 · 62 s · $0.031 |
+| `2027-01-02T17-54-50-315Z_adr-rule-out-first.json` | fw-02 | 4 / 4 · 14 s · $0.013 | 4 / 4 · 59 s · $0.030 |
+
+The ADR on mob-04 lists what breaks between NativeWind v2 and v4; the chat answer says it did not check. Two
+questions do not show that ADRs are better in general, only that they are no longer behind here. Still wrong:
+
+- mob-04 says tokens cannot be shared while staying on v2, although the neutral token file it recommends would do that.
+- fw-02 mentions "our lookups" and a claim it does not make, both internal notes. One of its 11 links is dead.
+
+The chat answer on fw-02 wrote its links as HTML, despite the rule in the prompt, and one link was not returned by a
+tool or search. The web app now turns such links into Markdown.

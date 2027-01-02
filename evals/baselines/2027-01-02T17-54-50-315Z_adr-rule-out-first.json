@@ -1,0 +1,436 @@
+{
+  "runId": "2027-01-02T17-54-50-315Z_adr",
+  "results": [
+    {
+      "id": "mob-04",
+      "variant": "chat",
+      "answer": "**Short answer:** Upgrading from v2 to v4 is worth doing, but v4 won't let you use Tailwind CSS v4. For that you need NativeWind v5, which is still a release candidate.\n\n**What the sources say**\n\n- **v4 is the stable line and targets Tailwind 3.** The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated ([npm](https://www.npmjs.com/package/nativewind)). The stable docs still describe v4.2.7 as the Tailwind 3 release ([NativeWind v5 docs](https://www.nativewind.dev/v5)). A third-party guide also says v4 targets Tailwind 3, not 4 ([OpenReplay](https://blog.openreplay.com/tailwind-css-react-native-nativewind/)).\n- **v5 is the Tailwind 4 path, but it is a release candidate.** The v5 docs describe it as a release candidate built on Tailwind v4 and react-native-css, and they say RC0 does not export the v4 `cssInterop` or `remapProps` functions ([NativeWind v5 overview](https://www.nativewind.dev/v5)). The repo's development guide names 5.0.0-rc.1 as the published v5 target and says the stable v4 line is on a separate branch ([GitHub DEVELOPMENT.md](https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md)). The npm \"latest\" tag still points to 4.2.7, so v5 is not the default install.\n- **The repo is active.** It is not archived and was last pushed on 2026-12-31. MIT license ([GitHub](https://github.com/nativewind/nativewind)).\n- **Tailwind itself.** The latest tailwindcss on npm is 4.3.5, MIT, not deprecated ([npm](https://www.npmjs.com/package/tailwindcss)).\n\nI could not check whether v5 has gone stable since the docs were last updated, and I did not verify a v2→v4 migration guide. Check the v5 release notes before committing to it.\n\n**Recommendation: two steps**\n\n1. **Now: move to NativeWind v4 on Tailwind 3.** This gets you off v2 onto a stable, maintained release with low risk.\n2. **Keep tokens in one source of truth.** Store colors, spacing, and type in a neutral format such as JSON or a design-token tool. Generate a Tailwind 3 config for the native app and a Tailwind 4 `@theme` block for the web projects. This gives you shared tokens without depending on which Tailwind version the native side runs.\n3. **Move to v5 when it is stable,** or earlier in a spike if the web projects will soon need a Tailwind 4-only feature that you must share.\n\n**Trade-offs**\n\n- **v4 now:** Lowest risk and works with your current Tailwind 3 setup. The cost is a second migration later, and the native side stays on a different Tailwind major than the web.\n- **v5 now:** Gives the cleanest Tailwind 4 alignment and CSS-first config. The cost is RC stability, an API surface that is still changing (RC0 dropped some v4 exports), and a config model that is different from v2 and v4. Plan for churn.\n- **Staying on v2:** Avoid. Your options are narrower and you take on the maintenance risk.\n\nIf you tell me which NativeWind v2 APIs you use, such as `cssInterop`, custom `tailwind.config.js` plugins, or third-party component mapping, I can estimate how much of the v5 path is blocked.",
+      "usage": {
+        "inputTokens": 20758,
+        "outputTokens": 2472,
+        "webSearches": 1
+      },
+      "latencyMs": 14584,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/nativewind/nativewind",
+        "https://github.com/nativewind/nativewind/releases/tag/nativewind%404.2.7",
+        "https://www.npmjs.com/package/tailwindcss",
+        "https://github.com/tailwindlabs/tailwindcss.git",
+        "https://www.npmjs.com/package/nativewind",
+        "https://github.com/nativewind/nativewind.git",
+        "https://www.nativewind.dev/v5",
+        "https://blog.openreplay.com/tailwind-css-react-native-nativewind/",
+        "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md"
+      ],
+      "cost": 0.0133118,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://blog.openreplay.com/tailwind-css-react-native-nativewind/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/tailwindcss",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "mob-04",
+      "variant": "adr",
+      "answer": "# Upgrading NativeWind v2 to v4 and sharing tokens with Tailwind 4 web projects\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nWe ship a React Native app on NativeWind 2.x with Tailwind 3. Our web projects use Tailwind 4, and we want one set of design tokens for both. The question is whether we should upgrade to NativeWind v4, and whether that setup can run Tailwind 4 so the tokens are shared.\n\n## Options\n\n**Stay on NativeWind v2 with Tailwind 3, tokens separate.** This works today. We found no official maintenance or end-of-life statement for v2, so its support horizon is unverified. A third-party page reports that Tailwind 4 silently produces no styles with v2 [[1]](https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility), but we have not confirmed this. Token sharing with Tailwind 4 web is not possible on this path.\n\n**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 [[2]](https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md). The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [[3]](https://www.npmjs.com/package/nativewind)[[4]](https://github.com/nativewind/nativewind). The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path [[5]](https://v2.nativewind.dev/blog/announcement-nativewind-v4). Layouts that use `rem` may shift [[5]](https://v2.nativewind.dev/blog/announcement-nativewind-v4).\n\n**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 [[6]](https://www.nativewind.dev/v5). Tailwind 4 needs the v5 release candidate, which is not stable [[6]](https://www.nativewind.dev/v5)[[7]](https://uniwind.dev/vs-nativewind). The RC uses CSS-first `@theme` [[8]](https://www.nativewind.dev/v5/core-concepts/tailwindcss). RC0 drops the v4 `cssInterop` and `remapProps` functions [[6]](https://www.nativewind.dev/v5). On native, only utilities that React Native's style engine supports apply [[8]](https://www.nativewind.dev/v5/core-concepts/tailwindcss).\n\n**Drop NativeWind and share tokens through a neutral pipeline.** Tailwind 4 reads `@theme` blocks, so web can consume CSS tokens directly [[9]](https://www.nativewind.dev/v5/core-concepts/functions-and-directives). Native would need its own values, and every className would be rewritten. Uniwind is Tailwind 4-only and drops the Babel preset [[10]](https://docs.uniwind.dev/migration-from-nativewind), but it is not on our list and is unverified.\n\n## Decision\n\nWe choose option 2: upgrade to NativeWind v4 and stay on Tailwind 3. It is the only stable, supported path that runs on native now. Option 3 is not shippable, and option 4 forces a rewrite of every className.\n\nToken sharing goes through one neutral source file. A build step generates a Tailwind 3 config for the app and a CSS `@theme` file for web. This keeps the tokens in one place without requiring the app to run Tailwind 4.\n\nDetails to get right:\n- Set `darkMode: 'dark'` in tailwind.config.js. Without it, the useColorScheme setters throw [[11]](https://www.nativewind.dev/blog/announcement-nativewind-v4).\n- Remove `styled` usages and rewrite them with the new API [[5]](https://v2.nativewind.dev/blog/announcement-nativewind-v4).\n- Audit `rem`-based layouts and check them on device [[5]](https://v2.nativewind.dev/blog/announcement-nativewind-v4).\n- Check the divide and spacing utilities, which were missing at v4 launch [[11]](https://www.nativewind.dev/blog/announcement-nativewind-v4).\n- A third-party guide says v4 needs react-native-reanimated [[12]](https://fixdevs.com/blog/nativewind-not-working/). Confirm this before upgrading.\n\n## Consequences\n\n**Easier:** We stay on a stable, MIT-licensed release [[3]](https://www.npmjs.com/package/nativewind)[[4]](https://github.com/nativewind/nativewind). Tokens live in one file and are no longer tied to a single Tailwind version.\n\n**Harder:** Web does not share Tailwind 4 output directly yet. The native side still needs a build step. The migration touches the Babel/Metro setup, every `styled` usage, and dark-mode code.\n\n**Decide again** when NativeWind v5 is stable and its native utility support is confirmed. Revisit sooner if native styling stays small enough that a full token pipeline is unnecessary.\n\n## Open points\n\n- NativeWind v2 end-of-life and maintenance status are unverified, so the timeline for leaving v2 is unknown.\n- The exact v4 Metro, Babel and PostCSS steps, and whether v2 and v4 can coexist during migration, are not confirmed.\n- The v5 stable date and peer dependencies are unverified. A competitor page claims the RC dropped bare React Native support [[7]](https://uniwind.dev/vs-nativewind). This is unconfirmed.\n- Tailwind 4's default colour format (oklch) and how to convert it to React Native values are from memory and unverified.\n\n## Sources\n\n1. [nativewind-and-tailwind-css-compatibility](https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility)\n2. [nativewind/DEVELOPMENT.md at main · nativewind/nativewind · GitHub](https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md)\n3. [npmjs.com/package/nativewind](https://www.npmjs.com/package/nativewind)\n4. [github.com/nativewind/nativewind](https://github.com/nativewind/nativewind)\n5. [v4 Announcement](https://v2.nativewind.dev/blog/announcement-nativewind-v4)\n6. [Overview](https://www.nativewind.dev/v5)\n7. [Uniwind vs NativeWind](https://uniwind.dev/vs-nativewind)\n8. [Built on Tailwind CSS](https://www.nativewind.dev/v5/core-concepts/tailwindcss)\n9. [Functions & Directives](https://www.nativewind.dev/v5/core-concepts/functions-and-directives)\n10. [Migrate from NativeWind to Uniwind - Uniwind](https://docs.uniwind.dev/migration-from-nativewind)\n11. [v4 Announcement](https://www.nativewind.dev/blog/announcement-nativewind-v4)\n12. [Fix: NativeWind Not Working — Styles Not Applying, Dark Mode Broken, or Metro Bundler Errors - FixDevs](https://fixdevs.com/blog/nativewind-not-working/)\n",
+      "usage": {
+        "inputTokens": 40872,
+        "outputTokens": 13458,
+        "webSearches": 2
+      },
+      "latencyMs": 61848,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/nativewind/nativewind",
+        "https://github.com/nativewind/nativewind/releases/tag/nativewind%404.2.7",
+        "https://www.npmjs.com/package/nativewind",
+        "https://github.com/nativewind/nativewind.git",
+        "https://www.npmjs.com/package/tailwindcss",
+        "https://github.com/tailwindlabs/tailwindcss.git",
+        "https://github.com/tailwindlabs/tailwindcss",
+        "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5",
+        "https://www.npmjs.com/package/@tailwindcss/postcss",
+        "https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility",
+        "https://www.nativewind.dev/docs/guides/themes",
+        "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+        "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+        "https://www.nativewind.dev/blog/announcement-nativewind-v4",
+        "https://fixdevs.com/blog/nativewind-not-working/",
+        "https://www.nativewind.dev/v5",
+        "https://uniwind.dev/vs-nativewind",
+        "https://www.nativewind.dev/v5/core-concepts/tailwindcss",
+        "https://www.nativewind.dev/v5/core-concepts/functions-and-directives",
+        "https://www.nativewind.dev/v5/customization/configuration",
+        "https://docs.uniwind.dev/migration-from-nativewind"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Upgrading NativeWind v2 to v4 and sharing tokens with Tailwind 4 web projects\", \"question\": \"Should we upgrade from NativeWind v2 (with Tailwind 3) to NativeWind v4, and can that setup run Tailwind CSS v4 so design tokens are shared with web projects on Tailwind 4?\", \"options\": [\"Stay on NativeWind v2 with Tailwind 3 and keep tokens separate from web\", \"Upgrade to NativeWind v4 and keep Tailwind 3\", \"Upgrade to NativeWind v4 and adopt Tailwind 4 so tokens can be shared with web\", \"Drop NativeWind and share tokens through a framework-neutral format such as a JSON or CSS token pipeline\"], \"constraints\": [\"Currently on nativewind 2.x and tailwind 3\", \"Target is to share tokens with web projects that use Tailwind 4\", \"Wants a recommendation with trade-offs and source URLs\"], \"criteria\": [\"Does NativeWind v4 officially support Tailwind 4, or only Tailwind 3, and what is the required config and PostCSS/Metro setup for each?\", \"Does the v2 to v4 migration change the styling API (className handling, babel/metro setup, dark mode, theme and config file format) enough that the app needs a significant rewrite?\", \"Can Tailwind 4's CSS-first configuration (@theme, CSS variables) be consumed by the React Native runtime, or does the token sharing break on native platforms where CSS variables and some utilities are unsupported?\", \"What breaks in practice: utilities or color formats that differ between Tailwind 3 and 4, and whether tokens can be exported from one config and consumed by both native and web without duplication?\", \"Is the upgrade path incremental (can v2 and v4 or Tailwind 3 and 4 coexist during migration), and how long does v2 remain maintained?\"], \"research\": [\"NativeWind official docs on Tailwind CSS v4 support and the compatibility matrix with tailwindcss versions, at nativewind.dev\", \"NativeWind v4 installation and migration guide from v2, including required Metro, Babel and PostCSS changes, at nativewind.dev/docs\", \"NativeWind v4 and Tailwind 4 feature support list (CSS variables, @theme, dark mode, platform-specific utilities), checked in the NativeWind GitHub repository (github.com/nativewind/nativewind) issues and release notes\", \"npm package pages for nativewind (v2, v4 and latest), tailwindcss and @tailwindcss/postcss, for current versions, peer dependencies and published dates\", \"Tailwind CSS v4 upgrade guide and theme variable documentation at tailwindcss.com/docs, to confirm differences from v3 that affect token export\", \"NativeWind v2 end-of-life or maintenance status, and the MIT license of nativewind and tailwindcss, to judge long-term risk\"]}",
+          "usage": {
+            "inputTokens": 612,
+            "outputTokens": 1352,
+            "webSearches": 0
+          },
+          "latencyMs": 6459
+        },
+        {
+          "text": "**Findings by option** (no recommendation)\n\n**Lookup gaps:** The npm tool returns only the latest tag, so I could not check the v2 package, the v5 release-candidate tag, or peer dependencies. I did not retrieve the v4 Metro/Babel/PostCSS setup pages, the Tailwind v4 upgrade guide, or a v2 end-of-life notice. Several sources below are third-party and are marked as such.\n\n**1. Stay on NativeWind v2 + Tailwind 3**\n- I found no official v2 maintenance or end-of-life statement. Status: unverified.\n- A third-party skill page says v2 was verified with tailwindcss 3.3.2 and that Tailwind 4 silently produces no styles with v2. Unconfirmed, third-party. Source: https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility\n- NativeWind's themes guide says custom theme values can be extracted to a file shared with tailwind.config. Source: https://www.nativewind.dev/docs/guides/themes\n\n**2. Upgrade to NativeWind v4 + Tailwind 3**\n- Latest npm tag is nativewind 4.2.7, published 2026-09-14, MIT, not deprecated. Source: https://www.npmjs.com/package/nativewind\n- The stable v4 line targets Tailwind v3; the main branch is v5 targeting Tailwind v4. Source: https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md\n- The repo is active (last push 2026-12-31, not archived, MIT). Source: https://github.com/nativewind/nativewind\n- v4 replaced the Babel plugin with a jsxImportSource transform, and styled() has no migration path. Source: https://v2.nativewind.dev/blog/announcement-nativewind-v4\n- v4 changed rem handling, so layouts using rem may shift. Source: https://v2.nativewind.dev/blog/announcement-nativewind-v4\n- useColorScheme setters throw unless darkMode is set to 'dark' in tailwind.config.js. Source: https://www.nativewind.dev/blog/announcement-nativewind-v4\n- divide- and spacing- utilities were unavailable at v4 launch. Current status not verified. Source: https://www.nativewind.dev/blog/announcement-nativewind-v4\n- Third-party guide: v4 needs react-native-reanimated, and mixing NativeWind 4.x with Tailwind 4.x breaks the build. Source: https://fixdevs.com/blog/nativewind-not-working/\n\n**3. Upgrade to NativeWind v4 + Tailwind 4**\n- Stable v4 does not support Tailwind 4. Tailwind 4 requires the v5 release candidate, which is \"not yet stable.\" Source: https://www.nativewind.dev/v5 and https://uniwind.dev/vs-nativewind (competitor page)\n- The v5 RC uses Tailwind CSS v4 and CSS-first configuration with @theme instead of tailwind.config.js. Source: https://www.nativewind.dev/v5/core-concepts/tailwindcss\n- v5 RC0 does not export the v4 cssInterop or remapProps functions. Source: https://www.nativewind.dev/v5\n- Directives changed: @import, @theme, @utility, @custom-variant and @source replace @tailwind, @apply and @layer. Source: https://www.nativewind.dev/v5/core-concepts/tailwindcss\n- v5 setup imports tailwindcss theme/preflight/utilities plus nativewind/theme. Source: https://www.nativewind.dev/v5/core-concepts/functions-and-directives\n- tailwind.config.js is optional in v5 and can be loaded with @config. Source: https://www.nativewind.dev/v5/customization/configuration\n- On native, NativeWind applies only the subset of utilities React Native's style engine supports; web gets the full set. Source: https://www.nativewind.dev/v5/core-concepts/tailwindcss\n- Competitor page: v5 RC dropped bare React Native support, which v4 keeps. Source: https://uniwind.dev/vs-nativewind (competitor)\n- Tailwind latest is 4.3.5, published 2026-11-06, MIT; @tailwindcss/postcss 4.3.5 has the same date. Sources: https://www.npmjs.com/package/tailwindcss and https://www.npmjs.com/package/@tailwindcss/postcss\n\n**4. Drop NativeWind; share tokens via a framework-neutral pipeline**\n- Tailwind 4 theme tokens are defined in CSS @theme blocks, so web and native can read one CSS source. Source: https://www.nativewind.dev/v5/core-concepts/functions-and-directives\n- Tailwind 4's default colour format and any token-transform tooling were not checked; details are from memory (from memory): Tailwind 4 uses oklch colours, so a JSON pipeline must convert to RN-compatible hex/rgb.\n- Uniwind (a competitor, not on your list) is Tailwind 4-only and removes the Babel preset; it is a third-party option, not verified as an official alternative. Source: https://docs.uniwind.dev/migration-from-nativewind",
+          "usage": {
+            "inputTokens": 32843,
+            "outputTokens": 5817,
+            "webSearches": 2
+          },
+          "latencyMs": 27001
+        },
+        {
+          "text": "**Short answer:** Stable NativeWind v4 does not support Tailwind 4. Tailwind 4 needs the NativeWind v5 release candidate, which is not yet stable [S9][S10]. Option 3 is not shippable today.\n\n**1. Stay on v2 + Tailwind 3.** This works now, but I found no official maintenance or end-of-life statement, so its support horizon is unverified. A third-party page reports that Tailwind 4 silently produces no styles with v2 [S1]. This is unconfirmed. Token sharing with Tailwind 4 web is not possible on this path.\n\n**2. Upgrade to v4 + Tailwind 3.** This is the supported stable path. v4 targets Tailwind v3 [S4]. The latest npm tag is 4.2.7, MIT-licensed, and the repo is active [S3][S5].\n- The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path [S6]. Rewrite scope depends on how much `styled` and `rem`-based layout you use.\n- rem handling changed, so some layouts may shift [S6].\n- Dark-mode setters throw unless `darkMode: 'dark'` is set in tailwind.config.js [S7].\n- A third-party guide says v4 needs react-native-reanimated [S8]. This is unconfirmed.\n- Divide and spacing utilities were missing at launch; current status is unverified [S7].\n- Cost: no paid components were found. Everything is MIT.\n\n**3. Upgrade to v4 + Tailwind 4.** Not viable for production now. Tailwind 4 requires the v5 RC, which uses CSS-first `@theme` and new directives (`@import`, `@theme`, `@utility`) and makes tailwind.config.js optional [S11][S13]. RC0 drops the v4 cssInterop and remapProps functions [S9]. On native, only utilities that React Native's style engine supports apply, while web gets the full set [S11]. So `@theme` tokens can be shared as CSS, but native output is a subset. A competitor page claims the RC dropped bare React Native support [S10]; this is unverified.\n\n**4. Drop NativeWind; neutral token pipeline.** This gives the cleanest sharing: one JSON or CSS source generates web CSS variables and a native JS object. Web can read `@theme` [S12]. Native needs RN-friendly values. Tailwind 4 defaults to oklch colours (from memory), so convert during the build. This option means rewriting every className. Uniwind is Tailwind 4-only and drops the Babel preset [S16]; it is not on your list and is unverified.\n\n**Recommendation:** Option 2 now. Keep tokens in a neutral source file that generates a Tailwind 3 config for the app and a CSS `@theme` file for web. This avoids duplication and decouples the design tokens from the Tailwind version. Revisit the native layer when v5 is stable.\n\n**Against it:** Web will not share Tailwind 4 output directly yet, and the native side still needs a build step.\n\n**When another option is better:** If native styling is small, option 4 delivers real sharing sooner. If Tailwind 4 features are needed on native soon, wait for stable v5 or evaluate Uniwind after checking it.\n\n**Not answered by the findings:** v2 end-of-life; whether v2 and v4 can coexist during migration; exact v4 Metro, Babel and PostCSS steps; the v5 RC peer dependencies and stable date; the full Tailwind 3 vs 4 utility and colour differences.",
+          "usage": {
+            "inputTokens": 3029,
+            "outputTokens": 3372,
+            "webSearches": 0
+          },
+          "latencyMs": 15943
+        },
+        {
+          "text": "## Context\n\nWe ship a React Native app on NativeWind 2.x with Tailwind 3. Our web projects use Tailwind 4, and we want one set of design tokens for both. The question is whether we should upgrade to NativeWind v4, and whether that setup can run Tailwind 4 so the tokens are shared.\n\n## Options\n\n**Stay on NativeWind v2 with Tailwind 3, tokens separate.** This works today. We found no official maintenance or end-of-life statement for v2, so its support horizon is unverified. A third-party page reports that Tailwind 4 silently produces no styles with v2 [S1], but we have not confirmed this. Token sharing with Tailwind 4 web is not possible on this path.\n\n**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 [S4]. The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [S3][S5]. The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path [S6]. Layouts that use `rem` may shift [S6].\n\n**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 [S9]. Tailwind 4 needs the v5 release candidate, which is not stable [S9][S10]. The RC uses CSS-first `@theme` [S11]. RC0 drops the v4 `cssInterop` and `remapProps` functions [S9]. On native, only utilities that React Native's style engine supports apply [S11].\n\n**Drop NativeWind and share tokens through a neutral pipeline.** Tailwind 4 reads `@theme` blocks, so web can consume CSS tokens directly [S12]. Native would need its own values, and every className would be rewritten. Uniwind is Tailwind 4-only and drops the Babel preset [S16], but it is not on our list and is unverified.\n\n## Decision\n\nWe choose option 2: upgrade to NativeWind v4 and stay on Tailwind 3. It is the only stable, supported path that runs on native now. Option 3 is not shippable, and option 4 forces a rewrite of every className.\n\nToken sharing goes through one neutral source file. A build step generates a Tailwind 3 config for the app and a CSS `@theme` file for web. This keeps the tokens in one place without requiring the app to run Tailwind 4.\n\nDetails to get right:\n- Set `darkMode: 'dark'` in tailwind.config.js. Without it, the useColorScheme setters throw [S7].\n- Remove `styled` usages and rewrite them with the new API [S6].\n- Audit `rem`-based layouts and check them on device [S6].\n- Check the divide and spacing utilities, which were missing at v4 launch [S7].\n- A third-party guide says v4 needs react-native-reanimated [S8]. Confirm this before upgrading.\n\n## Consequences\n\n**Easier:** We stay on a stable, MIT-licensed release [S3][S5]. Tokens live in one file and are no longer tied to a single Tailwind version.\n\n**Harder:** Web does not share Tailwind 4 output directly yet. The native side still needs a build step. The migration touches the Babel/Metro setup, every `styled` usage, and dark-mode code.\n\n**Decide again** when NativeWind v5 is stable and its native utility support is confirmed. Revisit sooner if native styling stays small enough that a full token pipeline is unnecessary.\n\n## Open points\n\n- NativeWind v2 end-of-life and maintenance status are unverified, so the timeline for leaving v2 is unknown.\n- The exact v4 Metro, Babel and PostCSS steps, and whether v2 and v4 can coexist during migration, are not confirmed.\n- The v5 stable date and peer dependencies are unverified. A competitor page claims the RC dropped bare React Native support [S10]. This is unconfirmed.\n- Tailwind 4's default colour format (oklch) and how to convert it to React Native values are from memory and unverified.",
+          "usage": {
+            "inputTokens": 4388,
+            "outputTokens": 2917,
+            "webSearches": 0
+          },
+          "latencyMs": 12113
+        }
+      ],
+      "cost": 0.030816200000000002,
+      "links": [
+        {
+          "url": "https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://uniwind.dev/vs-nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.nativewind.dev/v5/core-concepts/tailwindcss",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.nativewind.dev/v5/core-concepts/functions-and-directives",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.uniwind.dev/migration-from-nativewind",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.nativewind.dev/blog/announcement-nativewind-v4",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://fixdevs.com/blog/nativewind-not-working/",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "fw-02",
+      "variant": "chat",
+      "answer": "**Recommendation: migrate to Vite, keep React Router, and skip Next.js for this app.**\n\n**Why not stay on CRA:** The React team has deprecated it. They say <a href=\"https://react.dev/blog/2025/02/14/sunsetting-create-react-app\">it has no active maintainers</a> and recommend migrating existing apps to a framework or a build tool such as Vite. It still works in <a href=\"https://github.com/reactjs/react.dev/pull/7624/files\">maintenance mode</a>, but you'd be building on a dead-end toolchain. The npm registry still shows <a href=\"https://www.npmjs.com/package/create-react-app\">create-react-app</a> as not deprecated (latest 5.1.0, published February 2025), which conflicts with the React team's notice. I'd trust the React team's announcement here.\n\n**Why Vite fits your context:**\n- Your app is a client-side SPA with no SEO needs, and it already uses React Router v6. Vite keeps that routing and deploys as static files, which matches your hosting.\n- Vite is actively maintained. The <a href=\"https://github.com/vitejs/vite\">vitejs/vite</a> repo was pushed to on 2026-12-31, and the latest release is <a href=\"https://www.npmjs.com/package/vite\">8.4.6</a> (MIT). Vite 8 requires Node ^20.19.0 or >=22.12.0, so check your CI and Docker Node versions first.\n- Migration is mostly mechanical: remove react-scripts, add Vite and its React plugin, move `index.html` to the project root, and rename `REACT_APP_*` env vars to `VITE_*`. Jest tests usually move to Vitest, which is general knowledge rather than something I checked.\n\n**Why not Next.js:**\n- Next.js is a full framework with its own routing, and the React docs point CRA users to its <a href=\"https://nextjs.org/docs/app/building-your-application/upgrading/from-create-react-app\">CRA migration guide</a>. You would replace react-router with file-based routing, which is the largest rewrite of the two options.\n- Its main benefits (server rendering, server components, and server-side data handling) solve problems you don't have. Your hosting is static files plus a small Express server, so Next would add a Node rendering layer you don't need. Next is healthy too, with <a href=\"https://www.npmjs.com/package/next\">next</a> at 16.5.3 (MIT), but health isn't the deciding factor here.\n- Next's App Router model is a meaningful shift for a team that isn't already using it.\n\n**Trade-offs of the Vite path:**\n- You keep managing routing, code-splitting and data fetching yourself, and you get no built-in server features if you need them later.\n- Your Express server must serve `index.html` for deep links so react-router routes work on refresh. This is a small config item, but people often miss it.\n- If you later want SSR or SEO, a Vite SPA is harder to move to Next than the reverse is to move off Next, so the door is less open.\n\n**Decision rule:** If the admin panel stays client-only and you value a small, low-risk migration, choose Vite. Choose Next.js only if you expect to need server rendering, server-side data or a larger framework soon, and are willing to rewrite routing.\n\nI did not check the current React Router version or its v6 support status, so verify that before you lock in routing choices. I also did not verify any Vite or Next.js breaking changes beyond the Node version requirement.",
+      "usage": {
+        "inputTokens": 21925,
+        "outputTokens": 2377,
+        "webSearches": 1
+      },
+      "latencyMs": 14418,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/vitejs/vite",
+        "https://github.com/vitejs/vite/releases/tag/v8.4.6",
+        "https://www.npmjs.com/package/vite",
+        "https://github.com/vitejs/vite.git",
+        "https://github.com/react/create-react-app",
+        "https://github.com/react/create-react-app/releases/tag/v5.0.1",
+        "https://www.npmjs.com/package/next",
+        "https://www.npmjs.com/package/create-react-app",
+        "https://github.com/facebook/create-react-app.git",
+        "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+        "https://github.com/reactjs/react.dev/pull/7624/files"
+      ],
+      "cost": 0.013381,
+      "links": [
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/reactjs/react.dev/pull/7624/files",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/create-react-app",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/vitejs/vite",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/vite",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://nextjs.org/docs/app/building-your-application/upgrading/from-create-react-app",
+          "status": "live",
+          "returned": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/next",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "fw-02",
+      "variant": "adr",
+      "answer": "# Migrating the admin panel off Create React App\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nOur admin panel is a client-side single-page app built with Create React App and react-router v6. It has no SEO requirements. It is deployed as static hosting plus a small Express server. We need to choose a build tool for it. The real choice is between staying on Create React App and moving to Vite or Next.js.\n\n## Options\n\n**Migrate to Vite, keeping the SPA model and react-router v6.** Vite builds the same static bundle we already host and leaves react-router untouched. The latest release is 8.4.6, under MIT, and it needs Node ^20.19.0 or >=22.12.0 [[1]](https://www.npmjs.com/package/vite). The repository was pushed on 2026-12-31 [[2]](https://github.com/vitejs/vite). The React team recommends Vite as one of the build-tool paths for existing apps [[3]](https://react.dev/blog/2025/02/14/sunsetting-create-react-app).\n\n**Migrate to Next.js, either with static export or a Node server.** Next 16.5.3 is MIT and needs Node >=20.9.0 [[4]](https://www.npmjs.com/package/next). With `output: 'export'`, it generates static HTML for each route [[5]](https://vercel-next-js.mintlify.app/app/guides/static-exports), but the static export cannot run Express. It also rejects rewrites, which we would need for API proxying [[6]](https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams). Route Handlers support only GET in that mode [[5]](https://vercel-next-js.mintlify.app/app/guides/static-exports). Running on a Node server would move our deployment model, and we would still need to decide where Express goes. A test of a static export on Next 16.4.5 failed until two settings were removed [[7]](https://oxypages.com/blog/nextjs-static-export). We have not confirmed whether the current version behaves the same.\n\n**Stay on Create React App.** react-scripts 5.0.1 was last published on 2022-04-12 [[8]](https://www.npmjs.com/package/react-scripts), and its repository was last pushed on 2025-02-15 [[9]](https://github.com/react/create-react-app). The React team has deprecated it because it has no active maintainers [[3]](https://react.dev/blog/2025/02/14/sunsetting-create-react-app). Its dependencies no longer get proactive updates [[10]](https://safeguard.sh/resources/blog/npm-react-scripts). The only stopgap named is npm overrides to force patched transitive packages [[11]](https://safeguard.sh/resources/blog/react-scripts).\n\n## Decision\n\nWe migrate to **Vite**. The deployment stays the same: static files plus the Express service. react-router v6 stays as it is. Next.js would require either moving Express or rewriting its routes, and the static-export limits would apply on top of that.\n\nDetails to get right:\n- Move `index.html` to the project root.\n- Rename `REACT_APP_*` variables to `VITE_*` and read them through `import.meta.env`.\n- Move the dev-server proxy to `server.proxy`.\n- Replace the Jest setup with Vitest.\n- Update CI to Node ^20.19.0 or >=22.12.0 to match Vite 8.4.6 [[1]](https://www.npmjs.com/package/vite).\n\n## Consequences\n\n**Easier:** The build tool is actively maintained and receives security and dependency updates, which CRA no longer does. Routing code does not change. Deployment does not change, so the Express service and hosting setup stay as they are.\n\n**Harder:** We have a one-time migration. Every `REACT_APP_` reference must be renamed, and the test setup must move from Jest to Vitest. Both are contained changes but touch many files.\n\n**Decide again** if the admin panel needs server rendering, server-side data fetching, or a single deployable app that also contains the Express routes. Those needs would change the deployment model, so Next.js should be evaluated then.\n\n## Open points\n\n- We have not confirmed whether react-router v6 is still maintained. Our lookups returned only v7 and v8.\n- The exact Vite migration steps (env renames, proxy, Vitest) come from memory and a secondary summary [[11]](https://safeguard.sh/resources/blog/react-scripts). They have not been checked against Vite's official CRA guide, and the plugin and codemod tooling is unchecked.\n- Hosting and Node runtime prices are unchecked, so we have no cost comparison.\n- Our claim that CRA received a React 19 release has no clear source, so we do not rely on it.\n\n## Sources\n\n1. [npmjs.com/package/vite](https://www.npmjs.com/package/vite)\n2. [github.com/vitejs/vite](https://github.com/vitejs/vite)\n3. [Sunsetting Create React App](https://react.dev/blog/2025/02/14/sunsetting-create-react-app)\n4. [npmjs.com/package/next](https://www.npmjs.com/package/next)\n5. [Static exports - Next.js](https://vercel-next-js.mintlify.app/app/guides/static-exports)\n6. [Next.js output export: generateStaticParams Error Fix](https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams)\n7. [A Static Export Of Next.js: What Works And What Breaks](https://oxypages.com/blog/nextjs-static-export)\n8. [npmjs.com/package/react-scripts](https://www.npmjs.com/package/react-scripts)\n9. [github.com/react/create-react-app](https://github.com/react/create-react-app)\n10. [npm react-scripts Security Review](https://safeguard.sh/resources/blog/npm-react-scripts)\n11. [react-scripts: Security Guide After CRA Deprecation](https://safeguard.sh/resources/blog/react-scripts)\n",
+      "usage": {
+        "inputTokens": 35617,
+        "outputTokens": 12622,
+        "webSearches": 2
+      },
+      "latencyMs": 59361,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/vitejs/vite",
+        "https://github.com/vitejs/vite/releases/tag/v8.4.6",
+        "https://www.npmjs.com/package/next",
+        "https://github.com/react/create-react-app",
+        "https://github.com/react/create-react-app/releases/tag/v5.0.1",
+        "https://github.com/remix-run/react-router",
+        "https://github.com/remix-run/react-router/releases/tag/react-router%408.5.5",
+        "https://www.npmjs.com/package/vite",
+        "https://github.com/vitejs/vite.git",
+        "https://www.npmjs.com/package/react-router",
+        "https://github.com/vercel/next.js",
+        "https://github.com/vercel/next.js/releases/tag/v16.5.3",
+        "https://www.npmjs.com/package/react-router-dom",
+        "https://github.com/remix-run/react-router.git",
+        "https://www.npmjs.com/package/express",
+        "https://github.com/expressjs/express.git",
+        "https://www.npmjs.com/package/react-scripts",
+        "https://github.com/facebook/create-react-app.git",
+        "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+        "https://safeguard.sh/resources/blog/react-scripts",
+        "https://vercel-next-js.mintlify.app/app/guides/static-exports",
+        "https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams",
+        "https://github.com/reactjs/react.dev/pull/7624/files",
+        "https://safeguard.sh/resources/blog/npm-react-scripts",
+        "https://oxypages.com/blog/nextjs-static-export"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Migrating the admin panel off Create React App\", \"question\": \"Should the CRA-based admin panel move to Vite or to Next.js, given that it is a react-router v6 SPA with no SEO needs and is deployed as static hosting plus a small Express server?\", \"options\": [\"Migrate to Vite (keep the SPA model and react-router v6)\", \"Migrate to Next.js (App Router or Pages Router, with static export or a Node server)\", \"Stay on Create React App and change nothing\"], \"constraints\": [\"The admin panel currently runs on Create React App\", \"It is a SPA that uses react-router v6\", \"It has no SEO needs\", \"Deployment is static hosting plus a small Express server\"], \"criteria\": [\"Does the deployment model still work? Next.js static export produces no server, so the Express server and any SSR or API routes must be weighed against what Next.js would need to run\", \"How much of the react-router v6 routing and data setup has to be rewritten? Next.js uses its own file-based routing, while Vite keeps react-router as-is\", \"Migration effort and risk: how many CRA-specific pieces (react-scripts config, env var prefixes, jest setup, proxy config, SVG and asset imports) must change for each option\", \"Build and dev-server behavior: speed, ecosystem support, and how long the chosen tool will receive maintenance\", \"Whether staying on CRA has a real cost now that it is deprecated, such as no updates to its dependencies or security fixes\"], \"research\": [\"The React team's official deprecation notice for Create React App and its recommended migration paths, for example https://react.dev/blog/2025/02/14/sunsetting-create-react-app\", \"Vite's official guide for migrating from Create React App, checking env variable prefixes, index.html location, and proxy config: https://vite.dev/guide/ and the CRA migration section\", \"Next.js static export docs (output: 'export') and its limitations, to confirm what it cannot do for a SPA with an Express backend: https://nextjs.org/docs/app/building-your-application/deploying/static-exports\", \"react-router v6 usage with Vite (createBrowserRouter, data routers) and any known issues when mounting react-router inside Next.js\", \"Current Node.js version requirements and release status for the latest Vite and Next.js versions, and the current support status of react-router v6 (v7 may have changed the recommended path)\", \"Known community migration case studies and tooling for CRA to Vite (such as vite-plugin-react, CRA-to-Vite codemods) with GitHub links and license checks\"]}",
+          "usage": {
+            "inputTokens": 606,
+            "outputTokens": 1150,
+            "webSearches": 0
+          },
+          "latencyMs": 6332
+        },
+        {
+          "text": "**Findings by option**\n\n**Option 1: Migrate to Vite**\n- Vite's latest release is 8.4.6, published 2026-12-24 under MIT, and it needs Node ^20.19.0 or >=22.12.0. Source: https://www.npmjs.com/package/vite\n- The repo is active: last push 2026-12-31, not archived, latest release v8.4.6. Source: https://github.com/vitejs/vite\n- The React team's deprecation post encourages existing apps to move to a framework or to a build tool such as Vite, Parcel, or Rsbuild. Source: https://react.dev/blog/2025/02/14/sunsetting-create-react-app\n- A client-only SPA fits Vite's model, so react-router v6 routing stays as-is and does not need rewriting (reasoning, not checked against Vite docs).\n- CRA-to-Vite steps include moving index.html to the project root and updating env-variable prefixes, per a migration summary that describes the change as usually mechanical. Source: https://safeguard.sh/resources/blog/react-scripts (secondary blog)\n- From memory, not verified on vite.dev: env vars change from REACT_APP_ to VITE_ (read via import.meta.env), the dev proxy moves to server.proxy, and Jest needs a separate setup (e.g. Vitest). The vite.dev CRA guide was not fetched.\n\n**Option 2: Migrate to Next.js**\n- Next's latest release is 16.5.3, published 2026-12-17, MIT, Node >=20.9.0. Source: https://www.npmjs.com/package/next\n- The repo is active: last push 2027-01-02, latest release v16.5.3. Source: https://github.com/vercel/next.js\n- With output: 'export', next build generates an HTML file per route, which enables deployment to any static host. Source: https://vercel-next-js.mintlify.app/app/guides/static-exports (mirror of Next docs, not nextjs.org)\n- Static export rejects dynamic routes without generateStaticParams(), along with rewrites, redirects, headers, Proxy, Server Actions, and the default image loader. Source: https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams (third-party blog)\n- Route Handlers in a static export support only GET requests. Source: https://vercel-next-js.mintlify.app/app/guides/static-exports (mirror)\n- A fresh Next 16 project failed with output: 'export' until cacheComponents and partialPrefetching were removed, per a test on Next 16.4.5. Source: https://oxypages.com/blog/nextjs-static-export (third-party, could not confirm against the nextjs.org docs)\n- Express cannot run inside a static export. The Express server would stay on a separate Node host, or its routes would move to Next Route Handlers or a Node runtime (reasoning, not verified).\n- Next's own CRA migration guide exists and is linked from the React post: Next.js' Create React App migration guide. Source: https://github.com/reactjs/react.dev/pull/7624/files\n- Running react-router v6 inside Next's file-based routing was not verified (from memory: possible as a client-only island, but it adds a second router).\n\n**Option 3: Stay on Create React App**\n- react-scripts 5.0.1 was last published 2022-04-12 under MIT, with Node >=14.0.0. Source: https://www.npmjs.com/package/react-scripts\n- The CRA repo's last push was 2025-02-15, and its latest release is v5.0.1 from 2022. Source: https://github.com/react/create-react-app\n- The React team says CRA currently has no active maintainers, which is why it was deprecated. Source: https://react.dev/blog/2025/02/14/sunsetting-create-react-app\n- CRA continues in maintenance mode, and a version was published to work with React 19. Source: https://github.com/reactjs/react.dev/pull/7624/files\n- Security cost: react-scripts no longer receives proactive dependency updates. Source: https://safeguard.sh/resources/blog/npm-react-scripts (secondary blog)\n- The only stopgap named in that source is npm overrides to force patched transitive dependencies. Source: https://safeguard.sh/resources/blog/react-scripts (secondary blog)\n\n**Shared facts**\n- react-router-dom latest is 7.18.8 (published 2026-12-16, MIT). react-router latest is 8.5.5, which requires Node >=22.22.0. Source: https://www.npmjs.com/package/react-router-dom and https://www.npmjs.com/package/react-router\n- The react-router repo is active, with its latest release react-router@8.5.5 on 2026-12-16. Source: https://github.com/remix-run/react-router\n- The React post links React Router's framework adoption guide as a migration path. Source: https://react.dev/blog/2025/02/14/sunsetting-create-react-app\n- Express latest is 5.3.0 (published 2026-10-09, MIT, Node >=18). It stays a separate Node service under Vite or Next. Source: https://www.npmjs.com/package/express\n\n**Gaps**\n- react-router v6 support status was not looked up. The npm lookups returned v7 and v8 only, so v6's maintenance status is unverified.\n- No prices were looked up (hosting, Vercel, Node runtimes). No prices are reported.\n- Vite's CRA migration guide on vite.dev and Next's docs on nextjs.org were not fetched. Several claims above come from mirrors or third-party blogs.\n- Jest/plugin packages (for example @vitejs/plugin-react) and CRA-to-Vite codemod repos were not looked up.",
+          "usage": {
+            "inputTokens": 27541,
+            "outputTokens": 7177,
+            "webSearches": 2
+          },
+          "latencyMs": 33253
+        },
+        {
+          "text": "**Ruled out or blocked first:** Next.js with `output: 'export'` cannot run the Express server. Static export also rejects rewrites, which are the usual way to proxy API calls in dev and prod [S8]. Next.js therefore only works here if Express moves to a separate Node host or its routes move into Next Route Handlers, which is a larger change. Route Handlers in static export support only GET [S7]. The Next 16 static-export failure in [S9] was tested on 16.4.5, not the current 16.5.3, so it is unconfirmed for the version you would install.\n\n**Criteria**\n\n- **Deployment model:** Vite keeps static hosting plus the Express service unchanged. Next.js needs either a separate Node host for Express or a move to a Node runtime, which changes the deployment.\n- **Routing:** Vite keeps react-router v6 as-is. This is reasoning, not verified against Vite docs. Next.js uses file-based routing, and running react-router inside it was not verified. It would add a second router.\n- **Migration effort:** For Vite, the likely changes are moving `index.html` to the root, renaming `REACT_APP_` to `VITE_`, moving the dev proxy to `server.proxy`, and switching Jest to Vitest. These are from memory and the vite.dev CRA guide was not fetched [S4 is a secondary summary]. Next.js adds the static-export restrictions above, plus `generateStaticParams` for any dynamic routes [S8].\n- **Build, dev, maintenance:** Vite 8.4.6 is MIT, requires Node ^20.19.0 or >=22.12.0, and its repo was pushed 2026-12-31 [S1][S2]. Next 16.5.3 is MIT, requires Node >=20.9.0, and was pushed 2027-01-02 [S5][S6]. Build-speed comparisons are not in the findings.\n- **Cost of staying on CRA:** Real. react-scripts 5.0.1 was last published 2022-04-12 [S11], and its repo was last pushed 2025-02-15 [S12]. The React team says CRA has no active maintainers [S3]. Dependency and security fixes are no longer delivered [S13]. The only stopgap named is npm overrides [S4].\n\n**Recommendation: Migrate to Vite.** It fits the current deployment, keeps react-router v6, and avoids the static-export limits. Its cost is the migration work itself. Vite and its plugins are free under MIT. Who pays for hosting or Node runtimes was not looked up, so no costs are reported.\n\n**What speaks against Vite:** It needs a test-runner change (Vitest) and env-variable renames across the codebase. Those are modest but real.\n\n**When Next.js would be better:** If the admin panel later needs server rendering, server-side data fetching, or wants to absorb the Express routes into one deployable app. Those needs would change the deployment model, so they are a separate decision.\n\n**Open points the findings do not answer:**\n- Whether react-router v6 is still maintained. Lookups returned only v7 and v8.\n- Exact Vite and Next migration steps from official docs (both were not fetched).\n- Prices for hosting, Vercel, or Node runtimes.\n- The React 19 CRA version claim is cited to [S10], which is the Next.js migration guide link, so the source is unclear.",
+          "usage": {
+            "inputTokens": 3096,
+            "outputTokens": 2071,
+            "webSearches": 0
+          },
+          "latencyMs": 9626
+        },
+        {
+          "text": "## Context\n\nOur admin panel is a client-side single-page app built with Create React App and react-router v6. It has no SEO requirements. It is deployed as static hosting plus a small Express server. We need to choose a build tool for it. The real choice is between staying on Create React App and moving to Vite or Next.js.\n\n## Options\n\n**Migrate to Vite, keeping the SPA model and react-router v6.** Vite builds the same static bundle we already host and leaves react-router untouched. The latest release is 8.4.6, under MIT, and it needs Node ^20.19.0 or >=22.12.0 [S1]. The repository was pushed on 2026-12-31 [S2]. The React team recommends Vite as one of the build-tool paths for existing apps [S3].\n\n**Migrate to Next.js, either with static export or a Node server.** Next 16.5.3 is MIT and needs Node >=20.9.0 [S5]. With `output: 'export'`, it generates static HTML for each route [S7], but the static export cannot run Express. It also rejects rewrites, which we would need for API proxying [S8]. Route Handlers support only GET in that mode [S7]. Running on a Node server would move our deployment model, and we would still need to decide where Express goes. A test of a static export on Next 16.4.5 failed until two settings were removed [S9]. We have not confirmed whether the current version behaves the same.\n\n**Stay on Create React App.** react-scripts 5.0.1 was last published on 2022-04-12 [S11], and its repository was last pushed on 2025-02-15 [S12]. The React team has deprecated it because it has no active maintainers [S3]. Its dependencies no longer get proactive updates [S13]. The only stopgap named is npm overrides to force patched transitive packages [S4].\n\n## Decision\n\nWe migrate to **Vite**. The deployment stays the same: static files plus the Express service. react-router v6 stays as it is. Next.js would require either moving Express or rewriting its routes, and the static-export limits would apply on top of that.\n\nDetails to get right:\n- Move `index.html` to the project root.\n- Rename `REACT_APP_*` variables to `VITE_*` and read them through `import.meta.env`.\n- Move the dev-server proxy to `server.proxy`.\n- Replace the Jest setup with Vitest.\n- Update CI to Node ^20.19.0 or >=22.12.0 to match Vite 8.4.6 [S1].\n\n## Consequences\n\n**Easier:** The build tool is actively maintained and receives security and dependency updates, which CRA no longer does. Routing code does not change. Deployment does not change, so the Express service and hosting setup stay as they are.\n\n**Harder:** We have a one-time migration. Every `REACT_APP_` reference must be renamed, and the test setup must move from Jest to Vitest. Both are contained changes but touch many files.\n\n**Decide again** if the admin panel needs server rendering, server-side data fetching, or a single deployable app that also contains the Express routes. Those needs would change the deployment model, so Next.js should be evaluated then.\n\n## Open points\n\n- We have not confirmed whether react-router v6 is still maintained. Our lookups returned only v7 and v8.\n- The exact Vite migration steps (env renames, proxy, Vitest) come from memory and a secondary summary [S4]. They have not been checked against Vite's official CRA guide, and the plugin and codemod tooling is unchecked.\n- Hosting and Node runtime prices are unchecked, so we have no cost comparison.\n- Our claim that CRA received a React 19 release has no clear source, so we do not rely on it.",
+          "usage": {
+            "inputTokens": 4374,
+            "outputTokens": 2224,
+            "webSearches": 0
+          },
+          "latencyMs": 10123
+        }
+      ],
+      "cost": 0.029872700000000002,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/vite",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/vitejs/vite",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/next",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://vercel-next-js.mintlify.app/app/guides/static-exports",
+          "status": "dead",
+          "returned": true
+        },
+        {
+          "url": "https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://oxypages.com/blog/nextjs-static-export",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-scripts",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/react/create-react-app",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://safeguard.sh/resources/blog/npm-react-scripts",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://safeguard.sh/resources/blog/react-scripts",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}

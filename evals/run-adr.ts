@@ -16,7 +16,7 @@ import { formatLinks, formatUsage, summarizeLinks } from "./summary.js";
 import { Question, type Answer } from "./types.js";
 
 /** Two searches for each variant, and their tokens. */
-const MAX_COST_PER_QUESTION = 0.05;
+const MAX_COST_PER_QUESTION = 0.06;
 
 const { values } = parseArgs({ args: process.argv.slice(2).filter((arg) => arg !== "--"), options: { ids: { type: "string" }, budget: { type: "string" } } });
 const ids = z.string({ error: "--ids is required" }).parse(values.ids).split(",");

@@ -33,7 +33,7 @@ pnpm eval --dataset fresh --tools   # fresh facts, graded automatically
 pnpm eval --dataset documents --documents  # searches the handbook; needs pnpm db:up and DATABASE_URL
 pnpm eval:memory                    # project memory; --no-memory asks only the final questions
 pnpm eval:saving 20                 # looks for facts in each message 20 times, without answering
-pnpm eval:adr --ids pay-01 --budget 0.1    # chat answer and ADR side by side, up to $0.05 per question
+pnpm eval:adr --ids pay-01 --budget 0.1    # chat answer and ADR side by side, up to $0.06 per question
 LLM_PROVIDER=mock pnpm eval --tools # test the runner without API spend
 pnpm --filter @stackverdict/evals check:links baselines/*.json  # links in saved runs, free
 ```
