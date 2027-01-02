@@ -60,14 +60,17 @@ Model `claude-haiku-5-5`, `dataset.memory.v0.yaml`, one run per scenario, web se
 | `2027-01-02T09-19-56-264Z_no-memory.json` | `--no-memory`: only the final questions | mem-01 to mem-04 |
 | `2027-01-02T09-20-18-280Z_memory-first-prompt.json` | memory, first wording of prompt and tool | mem-01 to mem-06 |
 | `2027-01-02T09-23-15-399Z_memory.json` | memory, final wording | mem-01 to mem-06 |
+| `2027-01-02T10-54-42-423Z_memory-own-request.json` | memory, facts found by a request of their own | mem-01 to mem-09 |
+| `2027-01-02T10-54-39-705Z_saving.json` | `eval:saving 20`: only the saving, 20 tries per message | mem-01 to mem-09 |
 
-The last run is the one in the README. Two checks were changed after reading the first answers:
+The README uses the last two and the run without memory. mem-07 to mem-09 were added after mem-07's
+sentence was not saved on the live site. Two checks were changed after reading the first answers:
 
 - mem-04 passed although "We use MySQL 8" was never saved, so replacing it was not tested. `saved` now
   looks at every conversation, not only the last.
 - mem-03 passed without memory because of a general remark on sending data abroad. It now looks for
   "Laravel". The saved no-memory file still says `usedFact: true` there; by the new check it is false.
 
-The model does not save every fact. Repeating the first message of mem-04, it saved the fact in 4 of 7
+The answering model did not save every fact. Repeating the first message of mem-04, it saved the fact in 4 of 7
 tries with the first wording and in 5 of 7 with the final one. That is too few to call it better.
 These repeats stopped after the save or at 700 tokens and were not kept as files.

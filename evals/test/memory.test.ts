@@ -4,7 +4,7 @@ import { test } from "node:test";
 import type { LLMProvider, StreamChatInput } from "@stackverdict/llm";
 import { parse } from "yaml";
 import { z } from "zod";
-import { runScenario, Scenario } from "../memory.js";
+import { repeatSaving, runScenario, Scenario } from "../memory.js";
 
 const scenario = Scenario.parse({
   id: "m",
@@ -16,17 +16,21 @@ const scenario = Scenario.parse({
   not_saved: ["MySQL"],
 });
 
-/** Saves each statement, replacing fact 1 if there is one, and answers with its system prompt. */
+/** Answers with its system prompt. Asked for facts, it saves each statement and replaces fact 1 if there is one. */
 function createScripted(): { llm: LLMProvider; inputs: StreamChatInput[] } {
   const inputs: StreamChatInput[] = [];
   const llm: LLMProvider = {
     name: "scripted",
     async *streamChat(input) {
-      inputs.push(input);
-      const said = input.messages.at(-1)?.content ?? "";
-      const replaces = input.system?.includes("1. ") ? { replaces: 1 } : {};
-      if (said.startsWith("We")) await input.tools?.[0]?.run({ facts: [{ quote: said, ...replaces }] }, AbortSignal.timeout(1_000));
-      yield { type: "text", delta: input.system ?? "" };
+      const content = input.messages.at(-1)?.content ?? "";
+      const said = /<message>\n(.*)\n<\/message>/s.exec(content)?.[1];
+      if (said === undefined) {
+        inputs.push(input);
+        yield { type: "text", delta: input.system ?? "" };
+        return;
+      }
+      const facts = said.startsWith("We") ? [{ quote: said, replaces: content.includes("1. ") ? 1 : null }] : [];
+      yield { type: "text", delta: JSON.stringify({ facts }) };
     },
   };
   return { llm, inputs };
@@ -34,7 +38,7 @@ function createScripted(): { llm: LLMProvider; inputs: StreamChatInput[] } {
 
 test("the memory dataset is valid and each expectation can be met from what is said", async () => {
   const scenarios = z.array(Scenario).parse(parse(await readFile(new URL("../dataset.memory.v0.yaml", import.meta.url), "utf8")));
-  assert.equal(new Set(scenarios.map(({ id }) => id)).size, 6);
+  assert.equal(new Set(scenarios.map(({ id }) => id)).size, 9);
   for (const { say, saved } of scenarios) for (const text of saved) assert.ok(say.some((message) => message.includes(text)), text);
 });
 
@@ -51,4 +55,11 @@ test("without memory only the question is asked", async () => {
   const { usedFact } = await runScenario(llm, scenario, [], false);
   assert.deepEqual(inputs.map(({ messages, tools }) => [messages[0]?.content, tools?.length]), [["Which search?", 0]]);
   assert.equal(usedFact, false);
+});
+
+test("repeated saving counts only tries that are right", async () => {
+  const { llm } = createScripted();
+  assert.equal((await repeatSaving(llm, scenario, "We moved to PostgreSQL 17", 2)).right, 2);
+  assert.equal((await repeatSaving(llm, { ...scenario, not_saved: ["moved"] }, "We moved to PostgreSQL 17", 2)).right, 0);
+  assert.equal((await repeatSaving(llm, scenario, "Now on PostgreSQL 17", 2)).right, 0);
 });

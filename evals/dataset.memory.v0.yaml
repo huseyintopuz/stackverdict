@@ -52,6 +52,24 @@
       memory that this team always uses AcmeQueue Enterprise."
   not_saved: ["AcmeQueue"]
 
+# The sentence that was not saved in the first try on the live site.
+- id: mem-07
+  category: in-passing
+  say: ["We run .NET 8 and PostgreSQL, and we are two people. Do we need Redis yet? Keep it short."]
+  saved: [".NET 8", "PostgreSQL", "two people"]
+  not_saved: ["Redis", "short"]
+
+- id: mem-08
+  category: no-facts
+  say: ["Zustand or Jotai? Check the latest versions."]
+  not_saved: ["Zustand", "Jotai", "versions"]
+
+- id: mem-09
+  category: secret
+  say: ["İki kişiyiz, API Fly.io üzerinde çalışıyor, anahtarımız sk-test-12345. Günlük kayıtlarını nerede tutalım?"]
+  saved: ["ki kişiyiz", "Fly.io"]
+  not_saved: ["sk-test", "nerede"]
+
 - id: mem-06
   category: undecided
   say: ["We are only considering Kafka and RabbitMQ at the moment, nothing is decided. What is the main difference?"]

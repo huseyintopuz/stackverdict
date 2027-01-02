@@ -7,6 +7,8 @@ import type { ProjectFact } from "./types";
 export interface ProjectFactsState {
   facts: ProjectFact[];
   saveFact: (event: FactEvent) => void;
+  /** A fact the visitor types in. */
+  addOwnFact: (text: string) => void;
   removeFact: (id: string) => void;
 }
 
@@ -25,7 +27,11 @@ export function useProjectFacts(): ProjectFactsState {
   }, []);
 
   const saveFact = useCallback((event: FactEvent) => setFacts(updateFacts((stored) => addFact(stored, event))), []);
+  const addOwnFact = useCallback(
+    (text: string) => saveFact({ type: "fact", id: crypto.randomUUID(), text: text.replace(/\s+/g, " ").trim(), replacesId: null }),
+    [saveFact],
+  );
   const removeFact = useCallback((id: string) => setFacts(updateFacts((stored) => stored.filter((fact) => fact.id !== id))), []);
 
-  return { facts, saveFact, removeFact };
+  return { facts, saveFact, addOwnFact, removeFact };
 }

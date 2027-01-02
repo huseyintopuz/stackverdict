@@ -13,7 +13,7 @@ export const ChatBody = z.object({
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(MAX_MESSAGE_CHARS) }))
     .min(1)
     .max(MAX_MESSAGES),
-  /** Missing means the client cannot remember facts, so the model is not offered the tool. */
+  /** Missing means the client cannot remember facts, so none are looked for. */
   facts: z.array(ProjectFact).max(MAX_FACTS).optional(),
 });
 

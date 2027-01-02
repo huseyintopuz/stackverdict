@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { applyStreamEvent } from "../app/apply-stream-event";
 import { ChatMessage } from "../app/chat-message";
 import { FACTS_STORAGE_KEY, MAX_FACTS } from "../app/constants";
+import { ProjectFactList } from "../app/project-fact-list";
 import { addFact, readFacts, updateFacts } from "../app/project-facts";
 import { parseStreamEvent, type FactEvent } from "../app/stream-event";
 
@@ -42,4 +43,13 @@ test("the answer says what was saved", () => {
   const message = applyStreamEvent({ role: "assistant", content: "Answer" }, parsed);
   const html = renderToStaticMarkup(<ChatMessage message={message} isStreaming={false} />);
   assert.match(html, /Saved to your project: “two &lt;b&gt;people/);
+});
+
+test("the list can be added to while empty, but not when it is full", () => {
+  const render = (count: number): string => {
+    const facts = Array.from({ length: count }, (_, i) => ({ id: `${i}`, text: `fact ${i}` }));
+    return renderToStaticMarkup(<ProjectFactList facts={facts} onAdd={() => {}} onRemove={() => {}} />);
+  };
+  assert.match(render(0), /<form/);
+  assert.doesNotMatch(render(MAX_FACTS), /<form/);
 });

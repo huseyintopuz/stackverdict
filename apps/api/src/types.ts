@@ -1,7 +1,7 @@
 import type { Context, Hono } from "hono";
 import type { DocumentStore } from "@stackverdict/db";
 import type { Embedder } from "@stackverdict/documents";
-import type { LLMProvider, LLMTool } from "@stackverdict/llm";
+import type { LLMProvider, LLMTool, StreamEvent } from "@stackverdict/llm";
 import type { UsageLimiter } from "@stackverdict/limits";
 
 /**
@@ -14,6 +14,9 @@ export interface FactEvent {
   text: string;
   replacesId: string | null;
 }
+
+/** Everything the chat stream can carry. */
+export type ChatEvent = StreamEvent | FactEvent;
 
 /** What document uploads need; built in compose.ts. */
 export interface DocumentDeps {

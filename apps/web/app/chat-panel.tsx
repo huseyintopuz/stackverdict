@@ -23,7 +23,7 @@ interface ChatPanelProps {
 export function ChatPanel({ children }: ChatPanelProps) {
   const keys = useApiKey();
   const files = useDocuments();
-  const { facts, saveFact, removeFact } = useProjectFacts();
+  const { facts, saveFact, addOwnFact, removeFact } = useProjectFacts();
   const { chats, save, update, remove } = useChatHistory();
   const stream = useChatStream({ apiKey: keys.apiKey, hasDocuments: files.documents.length > 0, onFact: saveFact, save, update });
   const { chat, busy, show } = stream;
@@ -52,7 +52,7 @@ export function ChatPanel({ children }: ChatPanelProps) {
         <button type="button" onClick={() => open(null)} className="cursor-pointer rounded-[10px] border border-border px-3 py-2 text-left font-bold">
           {NEW_CHAT_TEXT}
         </button>
-        <ProjectFactList facts={facts} onRemove={removeFact} />
+        <ProjectFactList facts={facts} onAdd={addOwnFact} onRemove={removeFact} />
         <ChatHistory chats={chats} currentId={chat.id} onOpen={handleOpen} onRemove={handleRemove} />
       </SidePanel>
       <main className="mx-auto max-w-190 px-4 pt-6 pb-72">

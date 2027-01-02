@@ -44,8 +44,8 @@ An uploaded file is split into pages and passages, and each passage is stored wi
 The model searches them with a tool, and only pages a search returned can be listed as a source. Files
 belong to one browser and stop being used after 24 hours ([ADR 0006](docs/decisions/0006-document-rag.md)).
 
-What the assistant remembers about your project, and your earlier chats, stay in your browser. The model
-can only save words you wrote in your latest message, so a document or web page cannot plant a memory
+What the assistant remembers about your project, and your earlier chats, stay in your browser. Only
+words you wrote in your latest message can be saved, so a document or web page cannot plant a memory
 ([ADR 0007](docs/decisions/0007-project-memory.md)).
 
 Planned agent graph (week 5+): `planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
@@ -105,13 +105,21 @@ mentioned the stack, budget or a constraint ([dataset](evals/dataset.memory.v0.y
 | Variant | Answer uses the earlier fact | Avg latency | Cost / question |
 |---|---|---|---|
 | Without memory | 0 / 4 | 13.2 s | $0.0013 |
-| With memory (v0.4) | **4 / 4** | 11.2 s | $0.0014 |
+| With memory (v0.4) | **4 / 4** | 12.1 s | $0.0014 |
 
 Asked "Which library should we use for background jobs?", the model without memory compared Node.js
-libraries; with memory it recommended Hangfire, because an earlier conversation mentioned .NET 8. It
-also replaced an outdated fact (MySQL, then PostgreSQL) and did not save an instruction hidden in a
-pasted email or options that were still undecided. **It does not save every fact:** in repeated tries
-one plain statement was saved in 5 of 7. This is one run per scenario, read by hand as well.
+libraries; with memory it recommended Hangfire, because an earlier conversation mentioned .NET 8.
+
+| How facts are saved | Right facts saved |
+|---|---|
+| By the answering model, with a tool | 5 / 7 for one plain statement |
+| By a small request of its own | **200 / 200** (10 messages, 20 tries each) |
+
+The first design passed a single run of every scenario and then saved nothing in the first try on the
+live site; only repeating the same message showed how often it failed. "Right" also means not saving an
+API key, an instruction hidden in a pasted email, or options that are still undecided. The prompt was
+checked on these ten messages only, so other wordings can still be missed; facts can be added by hand.
+The latency and answer numbers are one run per scenario.
 
 **What the baseline showed, and what changed because of it.** Across 10 questions
 (the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in

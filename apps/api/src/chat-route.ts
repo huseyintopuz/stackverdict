@@ -1,12 +1,11 @@
-import type { Context, Handler } from "hono";
-import { streamSSE } from "hono/streaming";
-import type { LLMProvider, LLMTool, StreamChatInput } from "@stackverdict/llm";
+import type { Handler } from "hono";
+import type { LLMTool } from "@stackverdict/llm";
 import { DOCUMENT_KEY_HEADER, MAX_WEB_SEARCHES_PER_ANSWER, REMAINING_HEADER, USER_KEY_HEADER } from "./constants.js";
 import { createDocumentTool } from "./document-tool.js";
-import { createProjectMemory, type ProjectMemory } from "./memory-tool.js";
 import { toOwnerHash } from "./owner-hash.js";
 import { buildSystemPrompt } from "./prompts.js";
 import { ChatBody, UserApiKey } from "./schemas.js";
+import { streamAnswer, type AnswerInput } from "./stream-answer.js";
 import type { AppDeps, DocumentDeps } from "./types.js";
 
 /**
@@ -19,11 +18,10 @@ export function createChatHandler({ llm, createUserProvider, tools, limiter, get
     if (!parsed.success) return c.json({ error: "invalid_body", issues: parsed.error.issues }, 400);
     const documentTool = await findDocumentTool(c.req.header(DOCUMENT_KEY_HEADER), documents);
     const { messages, facts } = parsed.data;
-    const memory = facts && createProjectMemory(parsed.data);
     const input: AnswerInput = {
       system: buildSystemPrompt(new Date(), { hasDocuments: Boolean(documentTool), facts }),
       messages,
-      tools: [...tools, ...(documentTool ? [documentTool] : []), ...(memory ? [memory.tool] : [])],
+      tools: documentTool ? [...tools, documentTool] : tools,
       webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
     };
 
@@ -31,7 +29,7 @@ export function createChatHandler({ llm, createUserProvider, tools, limiter, get
     if (rawKey !== undefined) {
       const key = UserApiKey.safeParse(rawKey);
       if (!key.success) return c.json({ error: "invalid_api_key" }, 400);
-      return streamAnswer(c, createUserProvider(key.data), input, { memory });
+      return streamAnswer(c, createUserProvider(key.data), input, { body: parsed.data });
     }
 
     const quota = await limiter.reserve(getVisitorId(c));
@@ -40,7 +38,7 @@ export function createChatHandler({ llm, createUserProvider, tools, limiter, get
       return c.json({ error: "free_limit_reached", scope: quota.scope, retryAfterSeconds: quota.retryAfterSeconds }, 429);
     }
     c.header(REMAINING_HEADER, String(quota.remaining));
-    return streamAnswer(c, llm, input, { memory, onFailure: quota.release });
+    return streamAnswer(c, llm, input, { body: parsed.data, onFailure: quota.release });
   };
 }
 
@@ -50,35 +48,4 @@ async function findDocumentTool(key: string | undefined, documents: DocumentDeps
   if (!documents || !ownerHash) return null;
   const titles = (await documents.store.list(ownerHash)).map(({ title }) => title);
   return titles.length ? createDocumentTool(documents, ownerHash, titles) : null;
-}
-
-type AnswerInput = Pick<StreamChatInput, "system" | "messages" | "tools" | "webSearch">;
-
-interface AnswerHooks {
-  memory: ProjectMemory | undefined;
-  /** Runs if the provider errors before any output. */
-  onFailure?: () => Promise<void>;
-}
-
-/** Pipes provider events to SSE, and before each one the facts a tool saved meanwhile. */
-function streamAnswer(
-  c: Context,
-  provider: LLMProvider,
-  input: AnswerInput,
-  { memory, onFailure }: AnswerHooks,
-): Response {
-  return streamSSE(c, async (stream) => {
-    const abort = new AbortController();
-    stream.onAbort(() => abort.abort());
-    let hasOutput = false;
-
-    for await (const event of provider.streamChat({ ...input, signal: abort.signal })) {
-      // A tool call counts too: the tokens for it are already spent.
-      if (event.type === "text" || event.type === "tool") hasOutput = true;
-      if (event.type === "error" && !hasOutput && !abort.signal.aborted) await onFailure?.();
-      for (const sent of [...(memory?.takeSaved() ?? []), event]) {
-        await stream.writeSSE({ event: sent.type, data: JSON.stringify(sent) });
-      }
-    }
-  });
 }

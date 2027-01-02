@@ -1,16 +1,17 @@
-import { FACTS_HELP, FACTS_LABEL } from "./constants";
+import { FACTS_FULL_TEXT, FACTS_HELP, FACTS_LABEL, MAX_FACTS } from "./constants";
 import { MessageMeta } from "./message-meta";
+import { ProjectFactForm } from "./project-fact-form";
 import { RemoveButton } from "./remove-button";
 import type { ProjectFact } from "./types";
 
 interface ProjectFactListProps {
   facts: ProjectFact[];
+  onAdd: (text: string) => void;
   onRemove: (id: string) => void;
 }
 
-/** What the assistant remembers about the visitor's project; nothing until there is a fact. */
-export function ProjectFactList({ facts, onRemove }: ProjectFactListProps) {
-  if (!facts.length) return null;
+/** What the assistant remembers about the visitor's project. The visitor can add what it missed. */
+export function ProjectFactList({ facts, onAdd, onRemove }: ProjectFactListProps) {
   return (
     <section aria-label={FACTS_LABEL} className="rounded-[10px] border border-border px-3 py-2">
       <h2 className="font-bold">{FACTS_LABEL}</h2>
@@ -22,6 +23,7 @@ export function ProjectFactList({ facts, onRemove }: ProjectFactListProps) {
           </li>
         ))}
       </ul>
+      {facts.length < MAX_FACTS ? <ProjectFactForm onAdd={onAdd} /> : <MessageMeta text={FACTS_FULL_TEXT} />}
       <MessageMeta text={FACTS_HELP} />
     </section>
   );

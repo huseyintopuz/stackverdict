@@ -34,7 +34,10 @@ export const MAX_PASSAGES = 8;
 /** With Voyage's limit used up, a visitor's whole text is sent if it is this small: about one full document. */
 export const MAX_FALLBACK_PASSAGES = 24;
 
-export const MEMORY_TOOL_NAME = "remember_project";
+/** For the request that looks for project facts; its reply is a short JSON list. */
+export const MEMORY_MAX_TOKENS = 2048;
+/** A search for facts that takes longer is given up, so it cannot hold back the end of an answer. */
+export const MEMORY_TIMEOUT_MS = 15_000;
 /** Facts about the visitor's project, sent with every question (ADR 0007). */
 export const MAX_FACTS = 20;
 export const MAX_FACT_CHARS = 200;
