@@ -18,7 +18,7 @@ each step live, and gives you a Markdown file to copy or download into your repo
 
 *A replay of a recorded run of the real model, which took 59 seconds; its four steps are shown 4× faster.*
 
-Every change to the prompt has to be measured. The command asks 20 questions on a developer's machine and a judge
+Every change to the chat prompt has to be measured. The command asks 20 questions on a developer's machine and a judge
 model grades the answers; GitHub only checks the committed score, so it needs no API key:
 
 ![Terminal: the eval covers 83.1% of the points and passes; after a prompt change the check fails, first because nothing was measured and then because coverage fell to 44.2%](docs/demo/v0.6.gif)
@@ -102,7 +102,7 @@ GitHub's rate limit. CI fails below 74%, so it catches a broken prompt but not a
 documents and web search are not part of this score.
 
 A second check opens every linked page and asks whether it backs the sentence next to the link. Of 181 linked claims in
-12 answers, 145 were backed, 4 pages could not be read and 32 got a warning. Read by hand, 8 of those were real problems,
+12 answers, 145 were backed, 4 pages could not be read and 32 got a warning. Claude read those against the pages: 8 were real problems,
 17 false alarms and 7 faults of the tool, since fixed. One ADR gave a payment provider's fee as 2.49% while its source
 says "from 2.19%". Because of the false alarms this check is a list of links to look at, not part of the CI gate
 ([all runs](evals/baselines/README.md)).
