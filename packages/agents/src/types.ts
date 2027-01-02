@@ -33,6 +33,8 @@ export interface Brief {
   question: string;
   options: string[];
   constraints: string[];
+  /** The questions that decide it. */
+  criteria: string[];
   /** What has to be looked up. */
   research: string[];
 }

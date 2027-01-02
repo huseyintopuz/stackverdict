@@ -14,6 +14,7 @@ export const PLAN = JSON.stringify({
   question: "Which job library fits the API?",
   options: ["Hangfire", "Quartz.NET"],
   constraints: ["two people"],
+  criteria: ["What happens to jobs when the server restarts?"],
   research: ["HangfireIO/Hangfire"],
 });
 

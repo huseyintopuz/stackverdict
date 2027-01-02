@@ -7,6 +7,9 @@ export const STEP_MAX_TOKENS: Record<AdrStep, number> = { plan: 4096, research: 
 export const WORKFLOW_TIMEOUT_MS = 240_000;
 
 export const MAX_OPTIONS = 4;
+export const MAX_CRITERIA = 6;
 export const MAX_RESEARCH_ITEMS = 6;
 export const MAX_CONSTRAINTS = 12;
 export const MAX_TITLE_CHARS = 120;
+/** Page titles can be whole posts. */
+export const MAX_SOURCE_TITLE_CHARS = 120;

@@ -1,4 +1,5 @@
-import type { LLMProvider, LLMTool, StreamChatInput } from "@stackverdict/llm";
+import type { WorkflowEvent } from "@stackverdict/agents";
+import type { LLMProvider, LLMTool, StreamChatInput, StreamEvent } from "@stackverdict/llm";
 import type { Tool } from "@stackverdict/tools";
 import { MAX_WEB_SEARCHES_PER_ANSWER } from "../apps/api/src/constants.js";
 import { buildSystemPrompt } from "../apps/api/src/prompts.js";
@@ -24,13 +25,12 @@ export async function answerQuestion(llm: LLMProvider, question: Question, tools
       webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
     }),
   };
-  return { ...(await collectAnswer(llm, input, returned)), returnedUrls: [...returned] };
+  return { ...(await collectAnswer(llm.streamChat(input), returned)), returnedUrls: [...returned] };
 }
 
-/** Runs one request to the end. URLs of web sources are added to `returned`. */
+/** Reads the events of an answer or an ADR to the end. URLs of web sources are added to `returned`. */
 export async function collectAnswer(
-  llm: LLMProvider,
-  input: StreamChatInput,
+  events: AsyncIterable<StreamEvent | WorkflowEvent>,
   returned = new Set<string>(),
 ): Promise<Omit<Answer, "returnedUrls">> {
   const answer: Omit<Answer, "returnedUrls"> = {
@@ -42,7 +42,7 @@ export async function collectAnswer(
     citedPages: [],
   };
 
-  for await (const event of llm.streamChat(input)) {
+  for await (const event of events) {
     if (event.type === "text") answer.text += event.delta;
     if (event.type === "tool" && event.status !== "running") answer.toolCalls.push(`${event.name}:${event.status}`);
     if (event.type === "source") returned.add(event.url);
@@ -55,7 +55,7 @@ export async function collectAnswer(
   return answer;
 }
 
-function recordUrls(tool: Tool, returned: Set<string>): Tool {
+export function recordUrls(tool: Tool, returned: Set<string>): Tool {
   return {
     ...tool,
     run: async (input, signal) => {

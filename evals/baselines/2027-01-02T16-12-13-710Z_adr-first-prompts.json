@@ -1,0 +1,279 @@
+{
+  "runId": "2027-01-02T16-12-13-710Z_adr",
+  "results": [
+    {
+      "id": "cal-01",
+      "variant": "chat",
+      "answer": "**Recommendation: FullCalendar Premium**, if your budget covers a paid license. It has a purpose-built horizontal timeline, which is the view you need. react-big-calendar is free and MIT-licensed, but it doesn't provide a villa-by-day timeline, so you would be building one yourself.\n\n**Why FullCalendar fits**\n- Its timeline is a Premium feature, not part of the MIT core. The [FullCalendar pricing page](https://fullcalendar.io/pricing) lists Premium from $480 with timeline and resource views, for 1–10 developers, with renewal at 50% off.\n- The [resource-timeline package](https://www.npmjs.com/package/@fullcalendar/resource-timeline) is listed under a custom license (\"SEE LICENSE IN LICENSE.md\"), not MIT. Its [UNPKG license file](https://app.unpkg.com/@fullcalendar/resource-timeline@5.9.0/files/LICENSE.md) (an older version) says the package is tri-licensed: commercial, CC BY-NC-ND, or GPLv3. For a commercial product, you need the commercial license.\n- The core is actively maintained. The [FullCalendar repo](https://github.com/fullcalendar/fullcalendar) had its latest release (v7.2.0) and last push on 2026-12-17, with about 20.9k stars.\n\n**Why react-big-calendar is the weaker fit here**\n- It is [MIT-licensed](https://www.npmjs.com/package/react-big-calendar) with about 1.25M weekly downloads, and it is free for commercial use.\n- Its [resources prop](https://coreui.io/compare/best-react-scheduler-components/) exists, but as far as I know its resource view puts resources in columns within a day or week view. It is not a timeline with days as columns and one row per villa. Multi-day booking bars, horizontal scrolling across months, and row-level drag would all be custom code.\n- Maintenance looks slower. The [GitHub repo](https://github.com/bigcalendar/react-big-calendar) last pushed on 2026-06-01, about seven months before today.\n\n**Trade-offs of FullCalendar Premium**\n- Cost: a paid, per-developer license, with renewal discounts. Check whether the price you see matches your current quote. One third-party page describes the purchase as one-time with a year of support, which conflicts with the renewal model on FullCalendar's own page.\n- Redistribution: if you ship this to clients (for example, as an agency or a SaaS product used by many owners), the license terms differ. Standard Premium allows minified redistribution only, and full redistribution needs the OEM tier. Check this with FullCalendar before you commit.\n- Lock-in: you get the timeline and ecosystem, but you depend on one vendor's license terms.\n\n**Alternatives if FullCalendar's license doesn't work**\n- Bryntum Scheduler Community is reported to be MIT and to provide a resource timeline, and DayPilot Lite is reported as Apache-2.0 with a horizontal timeline. Both are third-party summaries from [CoreUI](https://coreui.io/compare/best-react-scheduler-components/). I did not verify their license files or feature limits directly, so check them before relying on either.\n\n**Caveats**\n- The npm package version for resource-timeline (6.1.22) does not match the core GitHub release (v7.2.0). Confirm which version matches the v7 line before you install.\n- I could not check the current license file or the current price on the vendor's checkout page directly. The pricing details come from the pricing page and third-party summaries, so confirm them before you budget.",
+      "usage": {
+        "inputTokens": 16968,
+        "outputTokens": 3106,
+        "webSearches": 1
+      },
+      "latencyMs": 17371,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/fullcalendar/fullcalendar",
+        "https://github.com/fullcalendar/fullcalendar/releases/tag/v7.2.0",
+        "https://github.com/bigcalendar/react-big-calendar",
+        "https://github.com/bigcalendar/react-big-calendar/releases/tag/v1.20.0",
+        "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+        "https://github.com/fullcalendar/fullcalendar-workspace.git",
+        "https://www.npmjs.com/package/react-big-calendar",
+        "https://github.com/bigcalendar/react-big-calendar.git",
+        "https://fullcalendar.io/pricing",
+        "https://app.unpkg.com/@fullcalendar/resource-timeline@5.9.0/files/LICENSE.md",
+        "https://coreui.io/compare/best-react-scheduler-components/"
+      ],
+      "cost": 0.013249799999999999,
+      "links": [
+        {
+          "url": "https://fullcalendar.io/pricing",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://app.unpkg.com/@fullcalendar/resource-timeline@5.9.0/files/LICENSE.md",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/fullcalendar/fullcalendar",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-calendar",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://coreui.io/compare/best-react-scheduler-components/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/bigcalendar/react-big-calendar",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "cal-01",
+      "variant": "adr",
+      "answer": "# Calendar library for the multi-property availability timeline\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nWe need a commercial availability calendar with one row per villa and days as columns. That is a resource timeline. Because the project is commercial, licensing terms matter as much as the feature set. The question is whether to use FullCalendar with its resource timeline, react-big-calendar with a resource-row extension, or a custom grid built on a general-purpose library.\n\n## Options\n\n- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 [[1]](https://www.npmjs.com/package/@fullcalendar/react)[[2]](https://www.npmjs.com/package/@fullcalendar/core). The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked [[3]](https://www.npmjs.com/package/@fullcalendar/resource-timeline). The timeline is a Premium feature, and the MIT edition does not include it [[4]](https://simplecalendarjs.com/blog/best-javascript-scheduler)[[5]](https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n). Prices conflict. One source gives $480 for 1–10 developers [[4]](https://simplecalendarjs.com/blog/best-javascript-scheduler). Another gives USD 480 for one developer and USD 720 for two [[6]](https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/). A third gives $1,560 for 5 developers and $2,400 for 10 [[5]](https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n). A free evaluation does not permit commercial production use [[7]](https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/)[[8]](https://roseram.com/reviews/scams/fullcalendar-scam-review).\n\n- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars [[9]](https://www.npmjs.com/package/react-big-calendar)[[10]](https://github.com/bigcalendar/react-big-calendar). It has no resource timeline [[11]](https://svar.dev/blog/best-react-calendars-for-event-scheduling/). A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this. The `resourceGroupingLayout` option does not appear to give one row per resource [[12]](https://coreui.io/compare/best-react-scheduler-components/). I found no maintained add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline [[13]](https://www.npmjs.com/package/react-big-schedule)[[14]](https://github.com/ansulagrawal/react-big-schedule). It has about 2,268 weekly downloads, and its virtualization claim is the vendor's own [[14]](https://github.com/ansulagrawal/react-big-schedule).\n\n- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked. Bryntum Community is MIT at 8.0.4 [[15]](https://www.npmjs.com/package/@bryntum/scheduler-community), but commercial apps need an OEM subscription priced on request [[16]](https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/). DHTMLX's resource timeline is in PRO, from $599, and React integration is from $1,299 [[11]](https://svar.dev/blog/best-react-calendars-for-event-scheduling/). Planby has a custom license whose terms were not checked [[17]](https://www.npmjs.com/package/planby).\n\nNo performance data for 100 villas over 365 days was found for any option.\n\n## Decision\n\nChoose FullCalendar with the Premium resource timeline, conditional on verifying the license. It is the only option checked that gives a native one-row-per-resource timeline on an actively maintained MIT core [[1]](https://www.npmjs.com/package/@fullcalendar/react)[[18]](https://github.com/fullcalendar/fullcalendar). react-big-calendar has no such feature [[11]](https://svar.dev/blog/best-react-calendars-for-event-scheduling/). A custom build has unknown effort, since no library was evaluated for it.\n\n## Consequences\n\n**Easier:** A native timeline and an active codebase. The repository was last pushed 2026-12-17 [[18]](https://github.com/fullcalendar/fullcalendar).\n\n**Harder:**\n- Cost scales with developer seats. Sources disagree on whether an agency needs a separate license per client project [[4]](https://simplecalendarjs.com/blog/best-javascript-scheduler)[[19]](https://softwarefinder.com/collaboration-productivity-software/fullcalendar).\n- Core needs the temporal-polyfill peer dependency [[20]](https://exa.ai/exapedia/react-fullcalendar-libraries).\n- The resource-timeline package's version must match core's, so check compatibility before pinning [[3]](https://www.npmjs.com/package/@fullcalendar/resource-timeline).\n\n**Decide again when:**\n- The license does not fit your company's structure, for example if agency use is restricted.\n- A performance test at 100 × 365 fails. Then get a Bryntum quote, or verify DHTMLX or Planby.\n\n## Open points\n\n- FullCalendar's pricing page, timeline docs and license text were not fetched. All FullCalendar price and license facts come from third-party sites.\n- Your seat count, and whether the company is an agency. These decide the cost.\n- Performance at 100 villas × 365 days, for all options. (From memory, resource rows are plain DOM without virtualization. I did not confirm this.)\n- Bryntum and DHTMLX vendor pricing, and Planby's license terms.\n- react-big-schedule's maintenance status beyond its release date and download count.\n- The effort estimate for a custom build.\n\n## Sources\n\n1. [npmjs.com/package/@fullcalendar/react](https://www.npmjs.com/package/@fullcalendar/react)\n2. [npmjs.com/package/@fullcalendar/core](https://www.npmjs.com/package/@fullcalendar/core)\n3. [npmjs.com/package/@fullcalendar/resource-timeline](https://www.npmjs.com/package/@fullcalendar/resource-timeline)\n4. [Best JavaScript Scheduler Libraries in 2026, Ranked by Use Case](https://simplecalendarjs.com/blog/best-javascript-scheduler)\n5. [How React resource timeline schedulers are licensed in 2026 (and what 1, 5, 10 developers pay) - DEV Community](https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n)\n6. [FullCalendar — UI library · TastefulKit](https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/)\n7. [React FullCalendar vs Big Calendar - Bryntum](https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/)\n8. [FullCalendar Review: Standard vs Premium, Licensing and Event Data](https://roseram.com/reviews/scams/fullcalendar-scam-review)\n9. [npmjs.com/package/react-big-calendar](https://www.npmjs.com/package/react-big-calendar)\n10. [github.com/bigcalendar/react-big-calendar](https://github.com/bigcalendar/react-big-calendar)\n11. [Best React Calendars for Event Scheduling in 2026](https://svar.dev/blog/best-react-calendars-for-event-scheduling/)\n12. [Best React Scheduler Components in 2026: 10 Libraries Compared · CoreUI](https://coreui.io/compare/best-react-scheduler-components/)\n13. [npmjs.com/package/react-big-schedule](https://www.npmjs.com/package/react-big-schedule)\n14. [GitHub - ansulagrawal/react-big-schedule: React Big Schedule is a powerful and intuitive scheduler and resource planning solution built with React. · GitHub](https://github.com/ansulagrawal/react-big-schedule)\n15. [npmjs.com/package/@bryntum/scheduler-community](https://www.npmjs.com/package/@bryntum/scheduler-community)\n16. [Compare the Best React Scheduler Components for 2025-2026](https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/)\n17. [npmjs.com/package/planby](https://www.npmjs.com/package/planby)\n18. [github.com/fullcalendar/fullcalendar](https://github.com/fullcalendar/fullcalendar)\n19. [FullCalendar: Pricing, Free Demo & Features](https://softwarefinder.com/collaboration-productivity-software/fullcalendar)\n20. [Best React fullcalendar libraries, with code examples](https://exa.ai/exapedia/react-fullcalendar-libraries)\n",
+      "usage": {
+        "inputTokens": 65799,
+        "outputTokens": 13403,
+        "webSearches": 2
+      },
+      "latencyMs": 64037,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/bigcalendar/react-big-calendar",
+        "https://github.com/bigcalendar/react-big-calendar/releases/tag/v1.20.0",
+        "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+        "https://github.com/fullcalendar/fullcalendar-workspace.git",
+        "https://www.npmjs.com/package/react-big-calendar",
+        "https://github.com/bigcalendar/react-big-calendar.git",
+        "https://www.npmjs.com/package/@fullcalendar/react",
+        "https://github.com/fullcalendar/fullcalendar.git",
+        "https://www.npmjs.com/package/@dhtmlx/trial-react-scheduler",
+        "https://github.com/DHTMLX/scheduler.git",
+        "https://www.npmjs.com/package/@bryntum/scheduler",
+        "https://github.com/fullcalendar/fullcalendar",
+        "https://github.com/fullcalendar/fullcalendar/releases/tag/v7.2.0",
+        "https://www.npmjs.com/package/planby",
+        "https://github.com/karolkozer/planby",
+        "https://www.npmjs.com/package/@fullcalendar/core",
+        "https://www.npmjs.com/package/@bryntum/scheduler-community",
+        "https://www.npmjs.com/package/react-big-schedule",
+        "https://github.com/ansulagrawal/react-big-schedule.git",
+        "https://simplecalendarjs.com/blog/best-javascript-scheduler",
+        "https://svar.dev/blog/best-react-calendars-for-event-scheduling/",
+        "https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n",
+        "https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/",
+        "https://softwarefinder.com/collaboration-productivity-software/fullcalendar",
+        "https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/",
+        "https://roseram.com/reviews/scams/fullcalendar-scam-review",
+        "https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/",
+        "https://exa.ai/exapedia/react-fullcalendar-libraries",
+        "https://simplecalendarjs.com/blog/how-to-add-calendar-to-react-app",
+        "https://coreui.io/compare/best-react-scheduler-components/",
+        "https://github.com/ansulagrawal/react-big-schedule",
+        "https://planby.app/"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Calendar library for the multi-property availability timeline\", \"question\": \"Should we use FullCalendar (with its resource timeline view) or react-big-calendar for a commercial availability calendar that shows one row per villa and days as columns?\", \"options\": [\"FullCalendar with the resource timeline plugin (commercial license)\", \"react-big-calendar with a custom or community resource-row extension\", \"Build a custom timeline grid on a general-purpose UI or grid library\"], \"constraints\": [\"The view is a resource timeline: properties as rows, days as columns\", \"The project is commercial, so licensing terms matter\", \"The calendar shows multi-property availability, one row per villa\"], \"research\": [\"FullCalendar resource timeline plugin docs and the premium (Scheduler) license terms and current pricing: https://fullcalendar.io/pricing and https://fullcalendar.io/docs/timeline-view\", \"react-big-calendar GitHub repository (jquense/react-big-calendar): open issues on resource or timeline support, last release date, and maintenance activity\", \"Community resource-view extensions for react-big-calendar, such as the resource-timeline forks or add-ons on npm, and their maintenance status\", \"FullCalendar license text for commercial use, including whether the resource timeline requires a paid license and what the per-developer or per-domain terms are\", \"Performance data for rendering many resources times many days (for example 100 villas over 365 days) in FullCalendar versus react-big-calendar\", \"Bryntum Scheduler and DHTMLX Gantt/Scheduler licensing and pricing, as commercial alternatives that natively support resource timelines\"]}",
+          "usage": {
+            "inputTokens": 463,
+            "outputTokens": 796,
+            "webSearches": 0
+          },
+          "latencyMs": 4142
+        },
+        {
+          "text": "I'll start with the package and repository lookups, which can run in parallel.\n\nThe package lookups returned. Next I'll check the FullCalendar repo and run my two permitted searches: one for current licensing and pricing, one for react-big-calendar resource-view add-ons.\n\nI've used both searches. I'll check the remaining community and commercial packages directly.\n\nFindings are grouped by option. Pricing figures come mostly from third-party comparison sites, and I did not fetch FullCalendar's own pricing or license pages, so treat the prices as unverified against the vendor.\n\n**Option 1: FullCalendar with the resource timeline plugin (commercial license)**\n\n- Source: https://www.npmjs.com/package/@fullcalendar/react. The React wrapper (`@fullcalendar/react`) is at 7.2.0, MIT, published 2026-12-17, not deprecated.\n- Source: https://www.npmjs.com/package/@fullcalendar/core. Core is at 7.2.0, MIT, published 2026-12-17.\n- Source: https://www.npmjs.com/package/@fullcalendar/resource-timeline. The resource-timeline package is at 6.1.22, published 2026-10-16, with license \"SEE LICENSE IN LICENSE.md\" rather than a standard SPDX identifier. Its major version (6) differs from core (7), so check compatibility before pinning.\n- Source: https://github.com/fullcalendar/fullcalendar. Repository has 20,870 stars, is not archived, was last pushed 2026-12-17, and its latest release is v7.2.0.\n- The timeline view, vertical resource view and printer-friendly rendering are **Premium**, from **$480 for 1–10 developers**. Source: https://simplecalendarjs.com/blog/best-javascript-scheduler. The same page says the timeline and resource views are Premium features.\n- The MIT standard edition does not include the timeline. Source: https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n (this page also lists a Dec 2026 pricing check).\n- Seat-based tiers: one developer at USD 480, two at USD 720, and the site lists 5 and 10 tiers. Source: https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/. That page also says the official purchase form confirms these one-time tiers. A different site lists 5 developers at $1,560 and 10 at $2,400. Source: https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n. The figures differ across sources, so verify on the vendor checkout.\n- Seat counting: a seat is a developer who works with the Premium JS/CSS API or source, and seats are not tied to named individuals. One license can cover several projects in the same company. Source: https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n\n- Licence term: the one-time purchase gives perpetual use of the last eligible version, plus one year of support and upgrades. Renewal is optional at 50% off before expiry and 25% after. Source: https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/\n- Agencies: one source says an agency needs a separate Premium license for each client project. Source: https://simplecalendarjs.com/blog/best-javascript-scheduler. Another says redistribution depends on whether clients may edit source; minified delivery needs fewer rights than source-editing. Source: https://softwarefinder.com/collaboration-productivity-software/fullcalendar\n- Free use: registered non-profits and fully AGPLv3-compliant open-source projects can use Premium without a commercial fee. Source: https://simplecalendarjs.com/blog/best-javascript-scheduler\n- Trial: Premium has an unlimited trial, but a free evaluation does not permit commercial production use. Sources: https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/ (a competitor's blog) and https://roseram.com/reviews/scams/fullcalendar-scam-review\n- OEM: custom pricing for redistribution. Source: https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/\n- Dependency: @fullcalendar/core needs temporal-polyfill as a peer dependency. Source: https://exa.ai/exapedia/react-fullcalendar-libraries\n- Bundle: FullCalendar with plugins is about 43 KB and up. Source: https://simplecalendarjs.com/blog/how-to-add-calendar-to-react-app (third-party estimate).\n- Not verified: I did not find performance data for 100 resources over 365 days for FullCalendar. (from memory) Resource timeline rows are rendered as DOM elements and there is no built-in virtualization, but I did not confirm this against a source.\n\n**Option 2: react-big-calendar with a custom or community resource-row extension**\n\n- Source: https://www.npmjs.com/package/react-big-calendar. Version 1.20.0, MIT, published 2026-06-01, about 1.25 million weekly downloads.\n- Source: https://github.com/bigcalendar/react-big-calendar. 8,765 stars, 137 open issues and PRs, not archived, last pushed 2026-06-01, latest release v1.20.0 on the same date.\n- Resource timeline request: issue #1844 asks for a FullCalendar-style resource timeline and was closed as \"not planned\". Source: https://github.com/jquense/react-big-calendar/issues/1844. The issue is old (about six years).\n- There is no built-in recurrence engine or resource timeline, so those must be implemented around the component. Source: https://svar.dev/blog/best-react-calendars-for-event-scheduling/\n- The core has a `resources` prop and a `resourceGroupingLayout` option. Source: https://coreui.io/compare/best-react-scheduler-components/ This grouping goes resource-then-day or day-then-resource, which is not the same as one row per resource. (from memory: I did not confirm the exact layout in the docs.)\n- Drag-and-drop is a community-maintained addon. Source: https://coreui.io/compare/best-react-scheduler-components/\n- Community extension: react-big-schedule (a separate library, not an add-on to react-big-calendar) is at 10.2.1, MIT, published 2026-12-07, with about 2,268 weekly downloads. Source: https://www.npmjs.com/package/react-big-schedule. It provides a resource timeline. Source: https://github.com/ansulagrawal/react-big-schedule\n- react-big-schedule's site claims virtual rendering for large data. Source: https://github.com/ansulagrawal/react-big-schedule (vendor claim, not independently verified).\n- Not found: I found no maintained react-big-calendar resource-row fork or add-on on npm. I did not search npm for one by name.\n\n**Option 3: Build a custom timeline grid on a general-purpose UI or grid library**\n\n- No general-purpose grid library was looked up. The findings below are about commercial timeline components, which are the alternatives the brief asked about.\n- Bryntum: the `@bryntum/scheduler` npm name is a deprecated placeholder. Source: https://www.npmjs.com/package/@bryntum/scheduler. The active packages are scheduler-community and scheduler-enterprise.\n- `@bryntum/scheduler-community` is at 8.0.4, published 2026-12-22, MIT, about 5,259 weekly downloads. Source: https://www.npmjs.com/package/@bryntum/scheduler-community. Its npm entry lists no repository.\n- Bryntum Scheduler Community is a resource timeline. Source: https://coreui.io/compare/best-react-scheduler-components/\n- Bryntum's Core tier has only basic features, and the full suite requires Enterprise. Source: https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/ Commercial apps need an OEM subscription priced on request. The same source says licenses are tied to one person. Bryntum's own comparison lists FullCalendar Premium at $480 per developer. Source: https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/\n- DHTMLX: `@dhtmlx/trial-react-scheduler` is at 7.2.16, published 2026-11-26, with license \"SEE LICENSE IN license.txt\". Source: https://www.npmjs.com/package/@dhtmlx/trial-react-scheduler. Its JS Scheduler Standard is GPLv2. PRO is from $599, and React integration is from $1,299. Source: https://svar.dev/blog/best-react-calendars-for-event-scheduling/ The resource timeline is in PRO. Source: same page.\n- Planby: `planby` is at 2.1.0, published 2026-08-23, with a \"Custom License\", about 1,994 weekly downloads. Source: https://www.npmjs.com/package/planby. Its terms were not checked. Planby is described as a one-time license. Source: https://planby.app/ Its virtualization claim is from the vendor's site.\n\n**Failed or missing lookups**\n\n- The FullCalendar pricing page (https://fullcalendar.io/pricing), the timeline docs page, and the license text were not fetched directly. All FullCalendar pricing and license facts come from third-party sites.\n- The performance comparison (100 resources by 365 days) was not found for any library.\n- The search budget was used up, so I did not check the DHTMLX or Bryntum vendor pricing pages.",
+          "usage": {
+            "inputTokens": 55990,
+            "outputTokens": 7348,
+            "webSearches": 2
+          },
+          "latencyMs": 37046
+        },
+        {
+          "text": "## Decision: FullCalendar Premium resource timeline, pending license verification\n\n**Criteria that decide it**\n\n1. **Native one-row-per-villa timeline.** This is the core requirement.\n2. **License terms and cost for commercial use.** The timeline is a paid feature.\n3. **Maintenance and release health.**\n4. **Scale (100 villas × 365 days).** Not yet measured for any option.\n\n**How each option does**\n\n- **FullCalendar + resource timeline (Premium).** Native timeline support. The core packages are active: @fullcalendar/react and core 7.2.0, published 2026-12-17 [S1][S2]. The repo has 20,870 stars and was pushed 2026-12-17 [S4]. The timeline and resource views are Premium only [S5], and the MIT standard edition does not include them [S6]. Prices conflict: one developer is USD 480 [S7], and 5 and 10 developers are $1,560 and $2,400 [S6], while [S5] says $480 covers 1–10 developers. Licenses are per developer seat with a one-year support term, and renewal is optional [S7]. Evaluation use does not cover commercial production [S9][S10]. The resource-timeline package is at 6.1.22 while core is at 7.x, so check compatibility [S3].\n- **react-big-calendar + resource-row extension.** Weak fit. It is MIT, at 1.20.0, and active, with 8,765 stars [S14][S15]. However, it has no resource timeline [S16]. The request for one (#1844) was closed as \"not planned\" [S15]. Its `resourceGroupingLayout` does not produce one row per resource, as far as I could tell [S17]. I found no maintained fork or add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline [S18][S19], but its 2,268 weekly downloads are low, and its virtualization claim is the vendor's own [S19].\n- **Custom grid on a general UI or grid library.** Not evaluated. No general-purpose library was looked up, so effort and risk are unknown. Commercial timeline kits are the alternatives checked:\n  - Bryntum: the Community package is MIT at 8.0.4 [S21], but commercial apps need an OEM subscription priced on request, and licenses are tied to one person [S11].\n  - DHTMLX: the resource timeline is in PRO, from $599, with React from $1,299 [S16]. Those figures come from a third-party site.\n  - Planby: custom license, terms unchecked [S23].\n\n**Recommendation:** FullCalendar Premium is the best fit on current evidence. It is the only option that natively gives one row per villa with an active, MIT-core codebase.\n\n**Against it**\n- Cost scales with developer seats. If you are an agency, the terms may require a separate license per client project [S5], which multiplies the cost. The sources disagree on this [S8].\n- Pricing and terms come from third-party sites, not the vendor. The figures conflict (see above).\n- No performance data for 100 × 365. I recall that resource rows are plain DOM without virtualization, but I did not confirm this against a source.\n- Core needs the temporal-polyfill peer dependency [S12].\n\n**When another option would be better**\n- **Bryntum** if you need OEM or redistribution terms, or heavier scheduling features, and can get a quote.\n- **DHTMLX or Planby** if FullCalendar's agency or per-seat terms don't fit, or if their licenses are cheaper once checked. Their terms and pricing still need verification.\n- **A custom build** only if the rendering performance test fails for every library and you have the team to maintain it.\n- **react-big-calendar** only if you can drop the resource rows. It does not fit this brief.\n\n**What the findings do not answer**\n- FullCalendar's own pricing page, docs, and license text were not fetched. All FullCalendar license facts are third-party.\n- Performance at 100 villas × 365 days, for any library.\n- Whether your company is an agency, and how many seats you need. This decides the cost.\n- Vendor pricing for Bryntum and DHTMLX.\n- Planby's license terms.\n- Maintenance status of react-big-schedule beyond its release date and download count.\n- Effort estimate for a custom build.",
+          "usage": {
+            "inputTokens": 3891,
+            "outputTokens": 2356,
+            "webSearches": 0
+          },
+          "latencyMs": 11374
+        },
+        {
+          "text": "## Context\n\nWe need a commercial availability calendar with one row per villa and days as columns. That is a resource timeline. Because the project is commercial, licensing terms matter as much as the feature set. The question is whether to use FullCalendar with its resource timeline, react-big-calendar with a resource-row extension, or a custom grid built on a general-purpose library.\n\n## Options\n\n- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 [S1][S2]. The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked [S3]. The timeline is a Premium feature, and the MIT edition does not include it [S5][S6]. Prices conflict. One source gives $480 for 1–10 developers [S5]. Another gives USD 480 for one developer and USD 720 for two [S7]. A third gives $1,560 for 5 developers and $2,400 for 10 [S6]. A free evaluation does not permit commercial production use [S9][S10].\n\n- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars [S14][S15]. It has no resource timeline [S16]. A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this. The `resourceGroupingLayout` option does not appear to give one row per resource [S17]. I found no maintained add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline [S18][S19]. It has about 2,268 weekly downloads, and its virtualization claim is the vendor's own [S19].\n\n- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked. Bryntum Community is MIT at 8.0.4 [S21], but commercial apps need an OEM subscription priced on request [S11]. DHTMLX's resource timeline is in PRO, from $599, and React integration is from $1,299 [S16]. Planby has a custom license whose terms were not checked [S23].\n\nNo performance data for 100 villas over 365 days was found for any option.\n\n## Decision\n\nChoose FullCalendar with the Premium resource timeline, conditional on verifying the license. It is the only option checked that gives a native one-row-per-resource timeline on an actively maintained MIT core [S1][S4]. react-big-calendar has no such feature [S16]. A custom build has unknown effort, since no library was evaluated for it.\n\n## Consequences\n\n**Easier:** A native timeline and an active codebase. The repository was last pushed 2026-12-17 [S4].\n\n**Harder:**\n- Cost scales with developer seats. Sources disagree on whether an agency needs a separate license per client project [S5][S8].\n- Core needs the temporal-polyfill peer dependency [S12].\n- The resource-timeline package's version must match core's, so check compatibility before pinning [S3].\n\n**Decide again when:**\n- The license does not fit your company's structure, for example if agency use is restricted.\n- A performance test at 100 × 365 fails. Then get a Bryntum quote, or verify DHTMLX or Planby.\n\n## Open points\n\n- FullCalendar's pricing page, timeline docs and license text were not fetched. All FullCalendar price and license facts come from third-party sites.\n- Your seat count, and whether the company is an agency. These decide the cost.\n- Performance at 100 villas × 365 days, for all options. (From memory, resource rows are plain DOM without virtualization. I did not confirm this.)\n- Bryntum and DHTMLX vendor pricing, and Planby's license terms.\n- react-big-schedule's maintenance status beyond its release date and download count.\n- The effort estimate for a custom build.",
+          "usage": {
+            "inputTokens": 5455,
+            "outputTokens": 2903,
+            "webSearches": 0
+          },
+          "latencyMs": 11390
+        }
+      ],
+      "cost": 0.0332814,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/react",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/core",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://simplecalendarjs.com/blog/best-javascript-scheduler",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://roseram.com/reviews/scams/fullcalendar-scam-review",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-calendar",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/bigcalendar/react-big-calendar",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://svar.dev/blog/best-react-calendars-for-event-scheduling/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://coreui.io/compare/best-react-scheduler-components/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-schedule",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ansulagrawal/react-big-schedule",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@bryntum/scheduler-community",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/planby",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/fullcalendar/fullcalendar",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://softwarefinder.com/collaboration-productivity-software/fullcalendar",
+          "status": "unknown",
+          "returned": true
+        },
+        {
+          "url": "https://exa.ai/exapedia/react-fullcalendar-libraries",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}

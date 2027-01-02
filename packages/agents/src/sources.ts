@@ -1,3 +1,5 @@
+import { MAX_SOURCE_TITLE_CHARS } from "./constants.js";
+import { shorten, toOneLine } from "./text.js";
 import type { Source } from "./types.js";
 
 /** A Markdown link or image, a list of source numbers like [S1, S2], or a bare URL. */
@@ -58,7 +60,7 @@ export class CitationWriter {
     if (!this.cited.length) return "No sources were found, so nothing above has been checked.";
     return this.cited
       .flatMap((index) => this.sources[index] ?? [])
-      .map(({ url, title }, i) => `${i + 1}. ${url === null ? escapeText(title) : `[${escapeText(title)}](${url})`}`)
+      .map(({ url, title }, i) => `${i + 1}. ${url === null ? formatTitle(title) : `[${formatTitle(title)}](${url})`}`)
       .join("\n");
   }
 
@@ -101,8 +103,10 @@ function joinParts(space: string, label: string | undefined, marker: string): st
   return parts.length ? space + parts.join(" ") : "";
 }
 
-function escapeText(text: string): string {
-  return text.replace(/\s+/g, " ").replace(/[\\[\]<>]/g, "\\$&");
+function formatTitle(text: string): string {
+  // Some pages leave tags or comments in their title.
+  const title = shorten(toOneLine(text.replace(/<[^>]*>/g, "")), MAX_SOURCE_TITLE_CHARS);
+  return title.replace(/[\\[\]<>]/g, "\\$&");
 }
 
 /** A page on the web is its URL, a page of a document its title. */

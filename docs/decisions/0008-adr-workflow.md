@@ -26,6 +26,9 @@ equally convincing whether it is real or not.
 - **The model cites numbers, and code writes the links.** Pages that a tool or a search really returned
   become `[S1]`, `[S2]`, …; the later steps see only these. While the ADR is written, known numbers turn
   into links and a source list is added at the end. Every other link, URL or number is removed.
+- **Facts that change need a source; engineering knowledge does not.** Versions, prices, licenses and support
+  come only from the research. How the options work may come from the model. The first version allowed only
+  looked-up facts, and its ADRs missed points that the plain chat answer made.
 - **The ADR is a separate action.** The normal chat stays as it is: most questions do not need four steps.
 - **One ADR counts as two free answers.** It has the same cap of 2 web searches as a chat answer, and those
   are most of the cost. Both are reserved together or not at all, from the same counters, so the daily cap

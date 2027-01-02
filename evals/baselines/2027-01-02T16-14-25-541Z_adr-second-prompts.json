@@ -1,0 +1,405 @@
+{
+  "runId": "2027-01-02T16-14-25-541Z_adr",
+  "results": [
+    {
+      "id": "form-01",
+      "variant": "chat",
+      "answer": "**Recommendation: React Hook Form + Zod for new forms.** Keep Formik only where an existing app already uses it.\n\n**Maintenance and React 19**\n- Formik's latest release is 2.4.9, published <a href=\"https://www.npmjs.com/package/formik\">on npm</a> in November 2025, and its <a href=\"https://github.com/jaredpalmer/formik\">GitHub repo</a> has not been pushed since that date. Formik did get React 19 fixes in 2.4.8 and 2.4.9 (see the <a href=\"https://github.com/mikemtdev/Portfolios/pull/19\">release notes quoted in this PR</a>), but the original maintainer said he had not maintained it since 2020 (<a href=\"https://x.com/jaredpalmer/status/1986851141645443151\">Jared Palmer's post</a>). An earlier <a href=\"https://github.com/jaredpalmer/formik/issues/4039\">issue</a> asked whether the project was still maintained.\n- React Hook Form is active: version 7.95.0 was <a href=\"https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0\">released on 31 December 2026</a>, and it has about 45k GitHub stars and roughly 59M weekly npm downloads.\n- Zod is at 4.6.7 on <a href=\"https://www.npmjs.com/package/zod\">npm</a>, MIT licensed.\n- Yup is at 1.7.1 (<a href=\"https://www.npmjs.com/package/yup\">npm</a>), last published in September 2025. It still works, but it gets less attention than Zod.\n- Secondary blogs (not verified against the maintainers) describe Formik as in maintenance mode and not recommended for new work, e.g. <a href=\"https://tomodahinata.com/en/blog/react-hook-form-vs-formik-vs-tanstack-form-comparison-guide\">this comparison</a>. I could not confirm an official Formik maintenance announcement, so treat that framing as the community view.\n\n**Trade-offs for your forms**\n\n| Concern | React Hook Form + Zod | Formik + Yup |\n|---|---|---|\n| Re-renders | Uncontrolled inputs by default; fewer re-renders | Controlled by default; more re-renders on large forms |\n| Type safety | Types inferred from the Zod schema | Yup types are weaker; you usually declare them separately |\n| Bundle | Smaller | Larger |\n| Ecosystem momentum | Active | Slowing |\n| Migration cost | Learning a new API | Familiar if the team already knows Formik |\n\n**How your requirements map**\n- **Booking forms:** Either library handles them. Zod's schema can be shared with the server, which matters for bookings.\n- **Phone input:** Wrap third-party phone inputs with `Controller` (RHF) or `useController`. Formik needs a custom `Field` wrapper. Validate with a Zod refinement or a library such as libphonenumber, and check that library's own license and maintenance status before you adopt it.\n- **Date range:** Use a Zod `refine` or `superRefine` to check that the end date is not before the start date. Cross-field rules are straightforward in both libraries.\n- **Multi-step:** With RHF, keep one `useForm` across steps and validate each step's fields with `trigger(fields)` against that step's schema, or use a separate schema per step. Formik can do this too, but it tends to be more code.\n\n**When Formik still makes sense:** you already have a large Formik codebase that works. Migrate it gradually, not all at once.\n\n**Caveat:** I did not check the current version of `@hookform/resolvers` or confirm which Zod major version it supports. Check that before you install.",
+      "usage": {
+        "inputTokens": 21758,
+        "outputTokens": 2517,
+        "webSearches": 1
+      },
+      "latencyMs": 14494,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/jaredpalmer/formik",
+        "https://github.com/jaredpalmer/formik/releases/tag/formik%402.4.9",
+        "https://github.com/react-hook-form/react-hook-form",
+        "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0",
+        "https://www.npmjs.com/package/react-hook-form",
+        "https://www.npmjs.com/package/zod",
+        "https://github.com/colinhacks/zod.git",
+        "https://www.npmjs.com/package/yup",
+        "https://github.com/jquense/yup.git",
+        "https://www.npmjs.com/package/formik",
+        "https://github.com/jaredpalmer/formik.git",
+        "https://github.com/mikemtdev/Portfolios/pull/19",
+        "https://x.com/jaredpalmer/status/1986851141645443151",
+        "https://github.com/jaredpalmer/formik/issues/4039",
+        "https://tomodahinata.com/en/blog/react-hook-form-vs-formik-vs-tanstack-form-comparison-guide"
+      ],
+      "cost": 0.0134343,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/formik",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/mikemtdev/Portfolios/pull/19",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik/issues/4039",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/zod",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/yup",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://tomodahinata.com/en/blog/react-hook-form-vs-formik-vs-tanstack-form-comparison-guide",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "form-01",
+      "variant": "adr",
+      "answer": "# Form library for new forms in a React 19 app\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nWe are building new booking forms in a React 19 app. The forms include a phone input, a date range and several steps. No existing forms need migrating. The question is whether to build them with Formik and Yup or with React Hook Form and Zod.\n\n## Options\n\n**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated [[1]](https://www.npmjs.com/package/formik). Version 2.4.8 added React 19 support [[2]](https://x.com/jaredpalmer/status/1986851141645443151)[[3]](https://github.com/mikemtdev/Portfolios/pull/19). However, the maintainer has said he has not maintained Formik since 2020 [[2]](https://x.com/jaredpalmer/status/1986851141645443151). An open issue from September 2025 reports React 19 incompatibilities, including types [[4]](https://github.com/jaredpalmer/formik/issues/4039). A 2026 blog says Formik is in maintenance mode [[5]](https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode), but we could not confirm this on a Formik-owned page. Yup 1.7.1 has about 11.5M weekly downloads [[6]](https://www.npmjs.com/package/yup).\n\n**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads [[7]](https://www.npmjs.com/package/react-hook-form). Its repository was last pushed on 2027-01-02 [[8]](https://github.com/react-hook-form/react-hook-form). A 2026 blog calls it the default choice for new React projects [[5]](https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode). Zod 4.6.7 was published on 2026-10-12 [[9]](https://www.npmjs.com/package/zod)[[10]](https://github.com/colinhacks/zod). Its React 19 support is not verified.\n\n**Shared parts.** libphonenumber-js 1.13.19 [[11]](https://www.npmjs.com/package/libphonenumber-js) and react-phone-number-input 3.4.18 [[12]](https://www.npmjs.com/package/react-phone-number-input) can handle phone input with either option. react-day-picker 10.0.3 [[13]](https://www.npmjs.com/package/react-day-picker) is a calendar component, not a form field, so it must be wired into the form. Neither Yup nor Zod provides phone or date-range validation out of the box (from memory), so both options need custom rules.\n\n## Decision\n\nWe choose React Hook Form with Zod. The deciding factor is Formik's maintenance state. The maintainer has stepped away [[2]](https://x.com/jaredpalmer/status/1986851141645443151), there are known React 19 issues [[4]](https://github.com/jaredpalmer/formik/issues/4039), and a third-party source reports maintenance mode [[5]](https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode). React Hook Form is far more widely used [[7]](https://www.npmjs.com/package/react-hook-form) and is actively maintained [[8]](https://github.com/react-hook-form/react-hook-form). Because the forms are new, there is no existing Formik code to protect.\n\nTwo conditions apply. First, pin a stable 7.x release, because the v8 line is still in beta (v8.0.0-beta.3) [[5]](https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode). Second, confirm that @hookform/resolvers supports Zod 4 before we adopt it [[14]](https://www.npmjs.com/package/@hookform/resolvers).\n\n## Consequences\n\n**Easier:** We get a widely used, actively maintained form library with a TypeScript-first schema validator. Zod schemas can be reused for validation on the server.\n\n**Harder:** Phone and date-range rules must be written by hand. Multi-step handling needs to be built and checked against the docs. We must track the v8 release and decide when to upgrade.\n\n**Revisit when:** v8 reaches stable with breaking changes, or when the resolver does not support Zod 4.\n\n## Open points\n\n- React Hook Form's React 19 support has not been checked against its own docs.\n- Its multi-step guidance has not been checked. From memory, it uses one form instance with per-step validation.\n- @hookform/resolvers' support for Zod 4 has not been checked against its README.\n- Formik's maintenance status has not been confirmed on an official Formik page.\n\n## Sources\n\n1. [npmjs.com/package/formik](https://www.npmjs.com/package/formik)\n2. [Jared Palmer on X: \"Formik 2.4.8 is now available with React 19 support (long overdue ofc). I haven’t maintained Formik since 2020, but it presents a wonderful playground to dogfood the latest @GitHub Copilot features, especially for some legit migrations. In just the last hour or so I’ve upgrad… / X](https://x.com/jaredpalmer/status/1986851141645443151)\n3. [Update dependency formik to v2.4.9 by renovate\\[bot\\] · Pull Request #19 · mikemtdev/Portfolios · GitHub](https://github.com/mikemtdev/Portfolios/pull/19)\n4. [Is the project still maintained? (The last merge was a year ago, and there are React 19 incompatibilities.) · Issue #4039 · jaredpalmer/formik · GitHub](https://github.com/jaredpalmer/formik/issues/4039)\n5. [React Hook Form 2026: v8 Beta, Formik Maintenance Mode\\<!-- --\\>](https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode)\n6. [npmjs.com/package/yup](https://www.npmjs.com/package/yup)\n7. [npmjs.com/package/react-hook-form](https://www.npmjs.com/package/react-hook-form)\n8. [github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form)\n9. [npmjs.com/package/zod](https://www.npmjs.com/package/zod)\n10. [github.com/colinhacks/zod](https://github.com/colinhacks/zod)\n11. [npmjs.com/package/libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js)\n12. [npmjs.com/package/react-phone-number-input](https://www.npmjs.com/package/react-phone-number-input)\n13. [npmjs.com/package/react-day-picker](https://www.npmjs.com/package/react-day-picker)\n14. [npmjs.com/package/@hookform/resolvers](https://www.npmjs.com/package/@hookform/resolvers)\n",
+      "usage": {
+        "inputTokens": 46021,
+        "outputTokens": 11570,
+        "webSearches": 2
+      },
+      "latencyMs": 51178,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/formik",
+        "https://github.com/jaredpalmer/formik.git",
+        "https://github.com/jaredpalmer/formik",
+        "https://github.com/jaredpalmer/formik/releases/tag/formik%402.4.9",
+        "https://github.com/react-hook-form/react-hook-form",
+        "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0",
+        "https://www.npmjs.com/package/react-hook-form",
+        "https://www.npmjs.com/package/yup",
+        "https://github.com/jquense/yup.git",
+        "https://www.npmjs.com/package/zod",
+        "https://github.com/colinhacks/zod.git",
+        "https://github.com/catamphetamine/libphonenumber-js",
+        "https://github.com/catamphetamine/libphonenumber-js/releases/tag/0.2.2",
+        "https://github.com/gpbl/react-day-picker",
+        "https://github.com/gpbl/react-day-picker/releases/tag/v10.0.3",
+        "https://www.npmjs.com/package/libphonenumber-js",
+        "https://gitlab.com/catamphetamine/libphonenumber-js.git",
+        "https://github.com/colinhacks/zod",
+        "https://github.com/colinhacks/zod/releases/tag/v4.6.7",
+        "https://www.npmjs.com/package/@hookform/resolvers",
+        "https://github.com/react-hook-form/resolvers.git",
+        "https://www.npmjs.com/package/react-day-picker",
+        "https://github.com/gpbl/react-day-picker.git",
+        "https://www.npmjs.com/package/react-phone-number-input",
+        "https://gitlab.com/catamphetamine/react-phone-number-input.git",
+        "https://github.com/jaredpalmer/formik/issues/4039",
+        "https://x.com/jaredpalmer/status/1986851141645443151",
+        "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+        "https://github.com/mikemtdev/Portfolios/pull/19"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Form library for new forms in a React 19 app\", \"question\": \"For new booking forms in a React 19 app (phone input, date range, multi-step), should we use Formik with Yup or React Hook Form with Zod?\", \"options\": [\"Formik + Yup\", \"React Hook Form + Zod\"], \"constraints\": [\"The app uses React 19\", \"The forms are new, not existing ones to migrate\", \"The forms are booking forms\", \"The forms include a phone input\", \"The forms include a date range\", \"The forms are multi-step\"], \"research\": [\"Formik's current maintenance status and whether it officially supports React 19 (github.com/jaredpalmer/formik, npmjs.com/package/formik)\", \"Latest React Hook Form release, its React 19 support, and its multi-step form guidance (react-hook-form.com, github.com/react-hook-form/react-hook-form)\", \"Zod's current major version and whether @hookform/resolvers supports it (zod.dev, npmjs.com/package/@hookform/resolvers)\", \"Bundle size and download trends for react-hook-form, formik, yup and zod (bundlephobia.com, npmtrends.com)\", \"Phone input options that work with RHF and Formik, such as libphonenumber-js validation or react-phone-number-input (github.com/catamphetamine/libphonenumber-js)\", \"Date range picker libraries compatible with controlled form inputs, such as react-day-picker (daypicker.dev)\"]}",
+          "usage": {
+            "inputTokens": 454,
+            "outputTokens": 777,
+            "webSearches": 0
+          },
+          "latencyMs": 3899
+        },
+        {
+          "text": "**Formik + Yup**\n\n- Formik 2.4.9, published 2025-11-10, Apache-2.0, not deprecated, about 4.1M weekly downloads. Source: https://www.npmjs.com/package/formik\n- Formik's GitHub repo was last pushed 2025-11-10 and had 844 open issues and PRs at lookup. Source: https://github.com/jaredpalmer/formik\n- Formik 2.4.8 added React 19 support, and 2.4.9 fixed a JSX ref issue for React 19. Sources: https://x.com/jaredpalmer/status/1986851141645443151 and the release notes quoted at https://github.com/mikemtdev/Portfolios/pull/19 (a third-party page quoting Formik's notes).\n- Formik doesn't seem to work properly with React 19 (types and some other bugs have been reported by other developers). This is an open-issue report from September 2025. Source: https://github.com/jaredpalmer/formik/issues/4039\n- The maintainer's own post says he hasn't maintained Formik since 2020. Source: https://x.com/jaredpalmer/status/1986851141645443151\n- A 2026 third-party blog says the maintainers declared Formik in maintenance mode, with security and critical fixes only. I could not confirm this on a Formik-owned page. Source: https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode\n- Yup 1.7.1, published 2025-09-21, MIT, about 11.5M weekly downloads. Source: https://www.npmjs.com/package/yup\n- Phone and date-range validation are not built into Yup; they need custom tests (from memory).\n\n**React Hook Form + Zod**\n\n- React Hook Form 7.95.0, published 2026-12-31, MIT, about 59.3M weekly downloads, last pushed 2027-01-02. Sources: https://www.npmjs.com/package/react-hook-form and https://github.com/react-hook-form/react-hook-form\n- A 2026 third-party blog describes React Hook Form has cemented itself as the default choice for new React projects. Source: https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode\n- The same blog reports v8.0.0-beta.3 landed on July 10, 2026. This is a beta, not a stable release. Source: https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode\n- React Hook Form's React 19 support and its multi-step guidance were not confirmed on the vendor's docs (lookup failed). From memory, its docs cover multi-step forms with one form instance and per-step validation.\n- Zod 4.6.7, published 2026-10-12, MIT, about 417.8M weekly downloads, 44,818 GitHub stars. Sources: https://www.npmjs.com/package/zod and https://github.com/colinhacks/zod\n- @hookform/resolvers 7.1.2, published 2026-12-31, MIT, about 48.5M weekly downloads. Source: https://www.npmjs.com/package/@hookform/resolvers\n- Whether @hookform/resolvers supports Zod 4 was not confirmed (lookup failed). Check its README before deciding.\n\n**Phone input (applies to both options)**\n\n- libphonenumber-js 1.13.19, published 2026-12-17, MIT, about 39.7M weekly downloads. Source: https://www.npmjs.com/package/libphonenumber-js\n- Its GitHub \"latest release\" tag is 0.2.2 from 2016, so npm is the real version channel. Source: https://github.com/catamphetamine/libphonenumber-js\n- react-phone-number-input 3.4.18, published 2026-08-20, MIT, about 3.6M weekly downloads. Its npm metadata points to a GitLab repo, which I did not fetch. Source: https://www.npmjs.com/package/react-phone-number-input\n- Neither package's React 19 or RHF/Formik integration behavior was verified (from memory: both work as controlled inputs or through `Controller`/`Field`).\n\n**Date range (applies to both options)**\n\n- react-day-picker 10.0.3, published 2026-12-13, MIT, about 48.8M weekly downloads, 7,010 GitHub stars, last pushed 2026-12-28. Sources: https://www.npmjs.com/package/react-day-picker and https://github.com/gpbl/react-day-picker\n- It is a calendar component, not a form field. Range selection and wiring into RHF `Controller` or Formik `setFieldValue` are from memory and not verified against its docs.\n\n**Not retrieved**\n\n- Bundle sizes (bundlephobia) and download trends (npmtrends) were not looked up.\n- Vendor pages for Formik's maintenance status and React Hook Form's multi-step guidance were not retrieved. The only maintenance-mode claim comes from a third-party blog.",
+          "usage": {
+            "inputTokens": 39324,
+            "outputTokens": 6051,
+            "webSearches": 2
+          },
+          "latencyMs": 28058
+        },
+        {
+          "text": "**Criteria that decide it**\n\n1. **Maintenance and React 19 fit**\n   - *Formik + Yup:* Formik 2.4.9 (published 2025-11-10) is not deprecated [S1], and 2.4.8 added React 19 support [S3][S4]. However, the maintainer says he hasn't maintained Formik since 2020 [S3], and a September 2025 issue reports React 19 incompatibilities, including types [S5]. A 2026 blog says Formik is in maintenance mode [S6], but I could not confirm this on a Formik page.\n   - *RHF + Zod:* React Hook Form 7.95.0 was published 2026-12-31 and last pushed 2027-01-02 [S8][S9]. Its React 19 support is not verified.\n\n2. **Adoption:** React Hook Form has about 59.3M weekly downloads [S8], versus about 4.1M for Formik [S1]. Yup has about 11.5M [S7] and Zod about 417.8M [S10]. A 2026 blog calls React Hook Form the default for new React projects [S6].\n\n3. **Phone and date-range validation:** Neither Yup nor Zod provides these built in (from memory), so both options need custom rules. This does not separate them. libphonenumber-js 1.13.19 [S13] can serve either option, though the integration is unverified. react-day-picker 10.0.3 [S16] is a calendar component and needs wiring into the form.\n\n4. **Multi-step forms:** Not verified for either option. From memory, React Hook Form uses one form instance with per-step validation.\n\n**Best fit:** React Hook Form + Zod, for the maintenance and adoption reasons above.\n\n**Conditions:**\n- Pin a stable 7.x release. The v8 release is a beta (v8.0.0-beta.3) [S6].\n- Confirm that @hookform/resolvers supports Zod 4 before committing. Its Zod 4 support is unverified [S12].\n\n**Against it:** React 19 support and multi-step guidance for React Hook Form are unverified. Zod 4 resolver support is unverified. Version churn is a risk because of the v8 beta.\n\n**When Formik would be better:** Only if the team already has substantial Formik and Yup code to reuse and accepts the maintenance risk. The question concerns new forms, so this seems unlikely to apply.\n\n**What the findings do not answer:**\n- React Hook Form's React 19 support and its multi-step documentation (vendor lookup failed).\n- Whether @hookform/resolvers supports Zod 4.\n- Formik's maintenance status from an official source.\n- Bundle sizes and download trends.\n- Working phone and date-range integration code for either option.",
+          "usage": {
+            "inputTokens": 2579,
+            "outputTokens": 2146,
+            "webSearches": 0
+          },
+          "latencyMs": 9014
+        },
+        {
+          "text": "## Context\n\nWe are building new booking forms in a React 19 app. The forms include a phone input, a date range and several steps. No existing forms need migrating. The question is whether to build them with Formik and Yup or with React Hook Form and Zod.\n\n## Options\n\n**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated [S1]. Version 2.4.8 added React 19 support [S3][S4]. However, the maintainer has said he has not maintained Formik since 2020 [S3]. An open issue from September 2025 reports React 19 incompatibilities, including types [S5]. A 2026 blog says Formik is in maintenance mode [S6], but we could not confirm this on a Formik-owned page. Yup 1.7.1 has about 11.5M weekly downloads [S7].\n\n**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads [S8]. Its repository was last pushed on 2027-01-02 [S9]. A 2026 blog calls it the default choice for new React projects [S6]. Zod 4.6.7 was published on 2026-10-12 [S10][S11]. Its React 19 support is not verified.\n\n**Shared parts.** libphonenumber-js 1.13.19 [S13] and react-phone-number-input 3.4.18 [S15] can handle phone input with either option. react-day-picker 10.0.3 [S16] is a calendar component, not a form field, so it must be wired into the form. Neither Yup nor Zod provides phone or date-range validation out of the box (from memory), so both options need custom rules.\n\n## Decision\n\nWe choose React Hook Form with Zod. The deciding factor is Formik's maintenance state. The maintainer has stepped away [S3], there are known React 19 issues [S5], and a third-party source reports maintenance mode [S6]. React Hook Form is far more widely used [S8] and is actively maintained [S9]. Because the forms are new, there is no existing Formik code to protect.\n\nTwo conditions apply. First, pin a stable 7.x release, because the v8 line is still in beta (v8.0.0-beta.3) [S6]. Second, confirm that @hookform/resolvers supports Zod 4 before we adopt it [S12].\n\n## Consequences\n\n**Easier:** We get a widely used, actively maintained form library with a TypeScript-first schema validator. Zod schemas can be reused for validation on the server.\n\n**Harder:** Phone and date-range rules must be written by hand. Multi-step handling needs to be built and checked against the docs. We must track the v8 release and decide when to upgrade.\n\n**Revisit when:** v8 reaches stable with breaking changes, or when the resolver does not support Zod 4.\n\n## Open points\n\n- React Hook Form's React 19 support has not been checked against its own docs.\n- Its multi-step guidance has not been checked. From memory, it uses one form instance with per-step validation.\n- @hookform/resolvers' support for Zod 4 has not been checked against its README.\n- Formik's maintenance status has not been confirmed on an official Formik page.",
+          "usage": {
+            "inputTokens": 3664,
+            "outputTokens": 2596,
+            "webSearches": 0
+          },
+          "latencyMs": 10116
+        }
+      ],
+      "cost": 0.0303871,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/formik",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/mikemtdev/Portfolios/pull/19",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik/issues/4039",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/yup",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-hook-form",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/react-hook-form/react-hook-form",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/zod",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/colinhacks/zod",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/libphonenumber-js",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-phone-number-input",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-day-picker",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@hookform/resolvers",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "book-02",
+      "variant": "chat",
+      "answer": "**Recommendation: use a PostgreSQL exclusion constraint on the booking's date range.** It's the safest option because the database itself rejects overlaps, so no application code path can bypass the check.\n\nI didn't run any searches for this. It's long-standing PostgreSQL behavior, so I'm answering from knowledge rather than a current source. Check the PostgreSQL docs for your version (the `btree_gist` extension and `EXCLUDE` syntax) before deploying.\n\n```sql\nCREATE EXTENSION IF NOT EXISTS btree_gist;\n\nCREATE TABLE bookings (\n  id         bigserial PRIMARY KEY,\n  villa_id   bigint NOT NULL,\n  stay       daterange NOT NULL,          -- [check_in, check_out)\n  status     text NOT NULL DEFAULT 'confirmed',\n  EXCLUDE USING gist (\n    villa_id WITH =,\n    stay     WITH &&\n  ) WHERE (status <> 'cancelled')\n);\n```\n\n**Why this works**\n- Ranges are half-open (`[check_in, check_out)`), so a guest checking out on the 10th doesn't conflict with one checking in on the 10th.\n- The check runs inside the insert, under concurrency, so two simultaneous requests can't both pass it.\n- A violation raises SQLSTATE `23P01` (`exclusion_violation`). Catch it and return \"villa no longer available\" instead of a 500.\n- The `WHERE` clause lets cancelled bookings free their dates without deleting history.\n\n**Trade-offs**\n- Needs the `btree_gist` extension. Check that your deployment role is allowed to create it.\n- Conflict handling moves into error-handling code. Every insert path has to map `23P01` correctly.\n- Overlap rules that depend on other data (e.g., minimum stay, blackout dates, or a per-villa capacity above one) are harder to express. Those may need a separate table or triggers.\n- Under heavy peak traffic, many concurrent inserts for the same villa will contend on the index and return errors. That's correct behavior, but the UI should handle it gracefully.\n\n**Alternatives and when to pick them**\n- **`SELECT ... FOR UPDATE` on the villa row, then check and insert in one transaction.** Simple and works in READ COMMITTED. It serializes bookings per villa, and it only stays safe if every code path takes the lock. Choose this if you need custom logic that's hard to put in a constraint.\n- **SERIALIZABLE isolation with retry on `40001`.** Correct, but peak-season contention causes many retries. Usually a worse fit than the constraint.\n- **One row per villa per night, with a unique key on `(villa_id, night)`.** Very explicit and easy to report on, but creates more rows and needs a multi-row insert per booking. Good if you also track nightly pricing or inventory.\n\n**Bottom line:** Use the exclusion constraint as the hard guarantee, and add an application-level availability check only for a good user experience. The constraint is what actually prevents double bookings.",
+      "usage": {
+        "inputTokens": 3795,
+        "outputTokens": 1783,
+        "webSearches": 0
+      },
+      "latencyMs": 8689,
+      "stopReason": "end_turn",
+      "toolCalls": [],
+      "citedPages": [],
+      "returnedUrls": [],
+      "cost": 0.001271,
+      "links": []
+    },
+    {
+      "id": "book-02",
+      "variant": "adr",
+      "answer": "# Preventing double bookings of a villa in PostgreSQL\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nOur booking service runs on PostgreSQL and must never let two checkouts book the same villa for overlapping dates. Peak season brings many concurrent checkouts for the same popular villas, so the guarantee has to hold under concurrency, not only in the common case. We need a mechanism that the database enforces, that fits our migrations, and that we can roll out to a live booking table.\n\n## Options\n\n**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it. The EXCLUDE syntax and the range overlap operator are documented [[1]](https://www.postgresql.org/docs/current/sql-createtable.html)[[2]](https://www.postgresql.org/docs/current/ddl-constraints.html). Matching a plain `villa_id` with GiST needs the btree_gist extension [[3]](https://www.postgresql.org/docs/current/btree-gist.html)[[4]](https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm).\n\n**Row lock with SELECT … FOR UPDATE.** It serializes checkouts per villa, but only if every booking path takes the lock. The lock is held for the whole transaction, so requests queue on popular villas. (From memory; the locking docs still need checking.)\n\n**SERIALIZABLE with client retry.** It is correct if the application retries on SQLSTATE 40001. At peak, retries add load exactly when traffic is highest. (From memory; still to be checked.)\n\n**Application check, no database enforcement.** A check followed by an insert is racy under concurrent checkouts, so it cannot guarantee no overlap. (From memory.)\n\n## Decision\n\nWe adopt the exclusion constraint on `villa_id WITH =` and `daterange(check_in, check_out) WITH &&`, with btree_gist installed [[1]](https://www.postgresql.org/docs/current/sql-createtable.html)[[3]](https://www.postgresql.org/docs/current/btree-gist.html). It is the only option that guarantees the rule at the database level for every writer, whatever the application does. Conflicting inserts fail at once, with no application retry logic needed at peak. We reject the application-only check.\n\nIf cancelled bookings must not block rebooking, we add a partial `WHERE` predicate to the constraint, as one blog describes [[5]](https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/). We verify that before use.\n\nIf we use Prisma, its migrations cannot express this natively, so the constraint goes in a custom SQL migration [[6]](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features)[[7]](https://github.com/prisma/orm/issues/15173).\n\n## Consequences\n\n**Easier:** Overlap bugs become impossible at the database level, with no retry loops. The constraint creates its own GiST index [[2]](https://www.postgresql.org/docs/current/ddl-constraints.html), which also serves overlap queries.\n\n**Harder:** Adding the constraint to a large live table may take an AccessExclusiveLock while rows are checked, blocking reads and writes. This is a third-party claim that we have not checked against vendor docs. One tool reports that exclusion constraints cannot be added as NOT VALID [[8]](https://github.com/exploreomni/prisma-strong-migrations), so we cannot avoid a full check. We will schedule the migration in a low-traffic window. One migration tool has dropped application-owned `_no_overlap` constraints [[9]](https://github.com/duarteplesteves/fasti/issues/335), so we verify the constraint exists after every migration.\n\n**Revisit when:** The ORM cannot express the constraint cleanly, or the migration lock is unacceptable. Then we use a per-villa row lock or advisory lock as an interim measure, provided every write path takes it. We reconsider SERIALIZABLE only if booking logic grows much more complex.\n\n## Open points\n\n- Isolation, row-lock and advisory-lock behaviour is from memory. We must check it against the PostgreSQL docs before finalising any interim plan.\n- Whether our ORM or driver supports exclusion constraints and range types (Sequelize, Django) is not yet checked.\n- The lock impact of the migration depends on table size, which we have not measured.\n- Peak-season traffic figures are unknown, so lock-wait trade-offs are unquantified.\n\n## Sources\n\n1. [PostgreSQL: Documentation: 19: CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)\n2. [PostgreSQL: Documentation: 19: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)\n3. [PostgreSQL: Documentation: 19: F.8. btree_gist — GiST operator classes with B-tree behavior](https://www.postgresql.org/docs/current/btree-gist.html)\n4. [PostgreSQL - CONSTRAINTS](https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm)\n5. [Preventing Overlapping Data in PostgreSQL - What Goes Into an Exclusion Constraint](https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/)\n6. [Prisma Migrate: Unsupported database features (Prisma ORM v6)](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features)\n7. [`Gist` index not supported on prisma schema (Exclusion constraint) · Issue #15173 · prisma/orm · GitHub](https://github.com/prisma/orm/issues/15173)\n8. [GitHub - exploreomni/prisma-strong-migrations: Catch unsafe Prisma migrations before they run. Detects dangerous operations like dropping columns, adding indexes without CONCURRENTLY, and more. Inspired by strong_migrations for Rails. · GitHub](https://github.com/exploreomni/prisma-strong-migrations)\n9. [Prevent Prisma’s backstopStep from dropping application-owned exclusion constraints · Issue #335 · duarteplesteves/fasti · GitHub](https://github.com/duarteplesteves/fasti/issues/335)\n",
+      "usage": {
+        "inputTokens": 34211,
+        "outputTokens": 10400,
+        "webSearches": 2
+      },
+      "latencyMs": 48184,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/prisma",
+        "https://github.com/prisma/prisma-cli.git",
+        "https://www.npmjs.com/package/pg",
+        "https://www.npmjs.com/package/sequelize",
+        "https://github.com/sequelize/sequelize.git",
+        "https://www.postgresql.org/docs/current/sql-createtable.html",
+        "https://www.postgresql.org/docs/current/ddl-constraints.html",
+        "https://www.postgresql.org/docs/current/btree-gist.html",
+        "https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm",
+        "https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/",
+        "https://www.dbgorilla.com/learn/postgres/temporal-constraints-vs-exclusion-constraints-in-postgres-18/",
+        "https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features",
+        "https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features",
+        "https://github.com/prisma/orm/issues/15173",
+        "https://github.com/exploreomni/prisma-strong-migrations",
+        "https://github.com/duarteplesteves/fasti/issues/335"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Preventing double bookings of a villa in PostgreSQL\", \"question\": \"Which mechanism should guarantee that two concurrent checkouts cannot book the same villa for overlapping dates in PostgreSQL, given peak-season traffic?\", \"options\": [\"Exclusion constraint on the booking date range (GiST index, btree_gist extension)\", \"Row lock on the villa with SELECT ... FOR UPDATE inside the booking transaction\", \"SERIALIZABLE isolation with client-side retry on serialization failure\", \"Application-level check before insert, with no database enforcement (change nothing)\"], \"constraints\": [\"Database is PostgreSQL\", \"Traffic includes peak-season concurrent checkouts\", \"Must prevent overlapping bookings for the same villa\", \"User asked for the safest approach with trade-offs and source URLs\"], \"research\": [\"PostgreSQL documentation on exclusion constraints (CREATE TABLE ... EXCLUDE USING gist) and the btree_gist extension: https://www.postgresql.org/docs/current/sql-createtable.html and https://www.postgresql.org/docs/current/btree-gist.html\", \"PostgreSQL range types and overlap operator (&&) for daterange and tstzrange: https://www.postgresql.org/docs/current/rangetypes.html\", \"PostgreSQL transaction isolation levels and serialization failure behavior: https://www.postgresql.org/docs/current/transaction-iso.html\", \"PostgreSQL explicit row-locking documentation (SELECT ... FOR UPDATE): https://www.postgresql.org/docs/current/explicit-locking.html\", \"PostgreSQL advisory locks documentation for per-villa locking alternatives: https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS\", \"Check whether the ORM or driver in use supports exclusion constraints and range types in migrations (for example Prisma, Sequelize, or Django docs) and note any known limitations\"]}",
+          "usage": {
+            "inputTokens": 474,
+            "outputTokens": 911,
+            "webSearches": 0
+          },
+          "latencyMs": 4254
+        },
+        {
+          "text": "**Findings for PostgreSQL villa double-booking.** I ran two web searches (one was used for the ORM question) and looked up the npm packages. I did not retrieve the isolation, row-lock, or advisory-lock pages, so those points are from memory and marked as such.\n\n**Shared facts**\n- The PostgreSQL 19 docs say a `WITHOUT OVERLAPS` key behaves like `EXCLUDE USING GIST` with equality on the key and `&&` on the period. Source: https://www.postgresql.org/docs/current/sql-createtable.html\n- The PostgreSQL docs advise using EXCLUDE, UNIQUE, or FOREIGN KEY constraints where possible for cross-row restrictions. Source: https://www.postgresql.org/docs/current/ddl-constraints.html\n- The docs say adding an exclusion constraint automatically creates an index of the declared type. Source: https://www.postgresql.org/docs/current/ddl-constraints.html\n- Plain scalar equality such as `room_id WITH =` in a GiST exclusion needs the `btree_gist` extension. Source: https://www.postgresql.org/docs/current/btree-gist.html (the docs say this extension \"may be useful in combination with an exclusion constraint\"). A secondary page also notes the need to run `CREATE EXTENSION btree_gist` once per database: https://www.postgresql.org/docs/current/btree-gist.html and https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm (tutorial, not vendor)\n- A secondary blog shows a partial exclusion with a `WHERE (predicate)` clause, which could exclude cancelled bookings: https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/ (blog, not vendor)\n\n**Option 1: Exclusion constraint (GiST + btree_gist)**\n- Enforced by the database for every writer, regardless of application code or concurrency. (from memory)\n- Example pattern: `EXCLUDE USING gist (villa_id WITH =, daterange(check_in, check_out) WITH &&)`. Source for the pattern: https://www.postgresql.org/docs/current/sql-createtable.html (syntax) and https://www.dbgorilla.com/learn/postgres/temporal-constraints-vs-exclusion-constraints-in-postgres-18/ (secondary, example table)\n- Adding one to a large live table takes an AccessExclusiveLock while rows are checked, blocking reads and writes. Source: https://devscampus.com/technologies/postgresql/learn/module-5-advanced-data-types/postgresql-gist-exclusion-constraints (third-party; the vendor docs were not retrieved for this point).\n- The docs describe the exclusion constraint as a PostgreSQL extension, not standard SQL. Source: https://www.postgresql.org/docs/current/sql-createtable.html\n\n**Option 2: Row lock with SELECT … FOR UPDATE**\n- Serializes concurrent checkouts for one villa, but only if every booking path takes the lock. (from memory; the explicit-locking page was not retrieved)\n- Needs a villa row to lock, and holds the lock for the whole transaction. (from memory)\n\n**Option 3: SERIALIZABLE with client retry**\n- The application must retry on serialization failure (SQLSTATE 40001), which adds retry load at peak. (from memory; the transaction-iso page was not retrieved)\n\n**Option 4: Application check with no database enforcement**\n- A check-then-insert is racy under concurrent checkouts, so it cannot guarantee no overlap. (from memory)\n\n**ORM and driver facts**\n- Prisma npm: latest 8.0.2, published 2026-12-31, Apache-2.0, not deprecated. Source: https://www.npmjs.com/package/prisma\n- Prisma Migrate docs (v6) say features the schema cannot express, such as triggers and views, must be added through a customised migration. Source: https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features\n- Prisma's v7 docs add partial indexes via the schema's `where` argument but do not list exclusion constraints. Source: https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features\n- A Prisma GitHub issue reports that a GiST index on a `tstzrange` column fails schema validation, and it links a tracking issue for exclusion constraints. Source: https://github.com/prisma/orm/issues/15173\n- A third-party tool reports that exclusion constraints cannot be added as NOT VALID. Source: https://github.com/exploreomni/prisma-strong-migrations (third-party)\n- A Fasti issue (against Prisma 8.0.1) reports a tool dropping application-owned `_no_overlap` exclusion constraints during migration. Source: https://github.com/duarteplesteves/fasti/issues/335 (third-party, 5 days old)\n- Sequelize npm: 6.37.8, published 2026-03-07, MIT. I did not check its exclusion-constraint or range-type support. Source: https://www.npmjs.com/package/sequelize\n- node-postgres (`pg`) npm: 8.23.1, published 2026-09-30, MIT. Raw SQL works, so DDL for the constraint does not depend on the driver. Source: https://www.npmjs.com/package/pg\n\n**Not covered (lookup failed or budget exhausted)**\n- Transaction isolation and serialization-failure docs, explicit-locking and advisory-lock docs, and Django/Sequelize docs were not retrieved. Points on those are from memory.",
+          "usage": {
+            "inputTokens": 26729,
+            "outputTokens": 4459,
+            "webSearches": 2
+          },
+          "latencyMs": 21908
+        },
+        {
+          "text": "**Decisive criteria:** (1) correctness under concurrent writers, (2) behaviour at peak load, (3) fit with the ORM and migrations, (4) risk of applying the change to a live table.\n\n**Option 1: Exclusion constraint (GiST + btree_gist)**\n- **Correctness:** The database enforces it for every writer, whatever the application code does (from memory).\n- **Peak load:** Conflicting inserts are rejected without application retries (from memory).\n- **Setup:** `villa_id WITH =` needs `btree_gist` [S3][S4]. A partial `WHERE` clause could exclude cancelled bookings [S5, blog].\n- **Migration risk:** Adding it to a large live table takes an AccessExclusiveLock, which blocks reads and writes (third-party claim, vendor docs not checked). The constraint cannot be added as NOT VALID [S11, third-party].\n- **ORM fit:** Prisma Migrate cannot express it natively and needs custom SQL [S8][S10]. One tool reported dropping `_no_overlap` constraints during migration [S12, third-party, 5 days old].\n\n**Option 2: SELECT … FOR UPDATE on the villa row**\n- **Correctness:** Serializes checkouts per villa, but only if every booking path takes the lock (from memory).\n- **Peak load:** Lock is held for the whole transaction, so requests queue on popular villas (from memory).\n\n**Option 3: SERIALIZABLE with client retry**\n- **Correctness:** Sound if the application retries on SQLSTATE 40001 (from memory).\n- **Peak load:** Retries add load exactly when traffic is highest (from memory).\n\n**Option 4: Application check, no database enforcement**\n- Racy under concurrent checkouts, so it cannot guarantee no overlap (from memory). Reject.\n\n**Best fit:** Option 1. It is the only option that guarantees the rule at the database level for all writers.\n\n**Against it:** The migration lock on a live table, and limited ORM support.\n\n**When another is better:** If the ORM cannot express the constraint and migrations cannot be run as raw SQL, use Option 2 (or a per-villa advisory lock) as an interim measure, provided every write path takes the lock. Use Option 3 if booking logic is already complex and retries are acceptable.\n\n**Not answered by the findings:**\n- Isolation, row-lock, and advisory-lock docs were not retrieved. Those points are from memory.\n- Which ORM or driver the project uses, and whether Sequelize or Django support exclusion constraints (not checked).\n- Peak-season traffic figures, so throughput and lock-wait trade-offs are unquantified.\n- Lock-level impact of the migration on this table's size.\n- Source URLs are omitted here. Use the lookup list to find the pages behind labels S1–S14.",
+          "usage": {
+            "inputTokens": 2933,
+            "outputTokens": 1875,
+            "webSearches": 0
+          },
+          "latencyMs": 9091
+        },
+        {
+          "text": "## Context\n\nOur booking service runs on PostgreSQL and must never let two checkouts book the same villa for overlapping dates. Peak season brings many concurrent checkouts for the same popular villas, so the guarantee has to hold under concurrency, not only in the common case. We need a mechanism that the database enforces, that fits our migrations, and that we can roll out to a live booking table.\n\n## Options\n\n**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it. The EXCLUDE syntax and the range overlap operator are documented [S1][S2]. Matching a plain `villa_id` with GiST needs the btree_gist extension [S3][S4].\n\n**Row lock with SELECT … FOR UPDATE.** It serializes checkouts per villa, but only if every booking path takes the lock. The lock is held for the whole transaction, so requests queue on popular villas. (From memory; the locking docs still need checking.)\n\n**SERIALIZABLE with client retry.** It is correct if the application retries on SQLSTATE 40001. At peak, retries add load exactly when traffic is highest. (From memory; still to be checked.)\n\n**Application check, no database enforcement.** A check followed by an insert is racy under concurrent checkouts, so it cannot guarantee no overlap. (From memory.)\n\n## Decision\n\nWe adopt the exclusion constraint on `villa_id WITH =` and `daterange(check_in, check_out) WITH &&`, with btree_gist installed [S1][S3]. It is the only option that guarantees the rule at the database level for every writer, whatever the application does. Conflicting inserts fail at once, with no application retry logic needed at peak. We reject the application-only check.\n\nIf cancelled bookings must not block rebooking, we add a partial `WHERE` predicate to the constraint, as one blog describes [S5]. We verify that before use.\n\nIf we use Prisma, its migrations cannot express this natively, so the constraint goes in a custom SQL migration [S8][S10].\n\n## Consequences\n\n**Easier:** Overlap bugs become impossible at the database level, with no retry loops. The constraint creates its own GiST index [S2], which also serves overlap queries.\n\n**Harder:** Adding the constraint to a large live table may take an AccessExclusiveLock while rows are checked, blocking reads and writes. This is a third-party claim that we have not checked against vendor docs. One tool reports that exclusion constraints cannot be added as NOT VALID [S11], so we cannot avoid a full check. We will schedule the migration in a low-traffic window. One migration tool has dropped application-owned `_no_overlap` constraints [S12], so we verify the constraint exists after every migration.\n\n**Revisit when:** The ORM cannot express the constraint cleanly, or the migration lock is unacceptable. Then we use a per-villa row lock or advisory lock as an interim measure, provided every write path takes it. We reconsider SERIALIZABLE only if booking logic grows much more complex.\n\n## Open points\n\n- Isolation, row-lock and advisory-lock behaviour is from memory. We must check it against the PostgreSQL docs before finalising any interim plan.\n- Whether our ORM or driver supports exclusion constraints and range types (Sequelize, Django) is not yet checked.\n- The lock impact of the migration depends on table size, which we have not measured.\n- Peak-season traffic figures are unknown, so lock-wait trade-offs are unquantified.",
+          "usage": {
+            "inputTokens": 4075,
+            "outputTokens": 3155,
+            "webSearches": 0
+          },
+          "latencyMs": 12906
+        }
+      ],
+      "cost": 0.0286211,
+      "links": [
+        {
+          "url": "https://www.postgresql.org/docs/current/sql-createtable.html",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/btree-gist.html",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/prisma/orm/issues/15173",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/exploreomni/prisma-strong-migrations",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/duarteplesteves/fasti/issues/335",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}

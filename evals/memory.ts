@@ -52,7 +52,7 @@ export async function runScenario(llm: LLMProvider, scenario: Scenario, tools: T
     const messages = [{ role: "user" as const, content: message }];
     const system = buildSystemPrompt(new Date(), { facts });
     const [answer, found] = await Promise.all([
-      collectAnswer(llm, { system, messages, tools }),
+      collectAnswer(llm.streamChat({ system, messages, tools })),
       facts && findNewFacts(llm, { messages, facts }, AbortSignal.timeout(MEMORY_TIMEOUT_MS)),
     ]);
     answer.usage.inputTokens += found?.usage.inputTokens ?? 0;

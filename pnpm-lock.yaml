@@ -88,6 +88,9 @@ importers:
 
   evals:
     dependencies:
+      '@stackverdict/agents':
+        specifier: workspace:*
+        version: link:../packages/agents
       '@stackverdict/db':
         specifier: workspace:*
         version: link:../packages/db

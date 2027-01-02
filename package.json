@@ -14,6 +14,7 @@
     "db:generate": "pnpm --filter @stackverdict/db generate",
     "db:migrate": "pnpm --filter @stackverdict/db migrate",
     "eval": "pnpm --filter @stackverdict/evals run:eval",
+    "eval:adr": "pnpm --filter @stackverdict/evals run:adr",
     "eval:saving": "pnpm --filter @stackverdict/evals run:saving",
     "eval:memory": "pnpm --filter @stackverdict/evals run:memory"
   },

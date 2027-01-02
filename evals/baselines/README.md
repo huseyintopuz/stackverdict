@@ -74,3 +74,21 @@ sentence was not saved on the live site. Two checks were changed after reading t
 The answering model did not save every fact. Repeating the first message of mem-04, it saved the fact in 4 of 7
 tries with the first wording and in 5 of 7 with the final one. That is too few to call it better.
 These repeats stopped after the save or at 700 tokens and were not kept as files.
+
+## v0.5 — chat answer vs ADR (2027-01-02, unfinished)
+
+Model `claude-haiku-5-5`, `dataset.v0.yaml`, `pnpm eval:adr`: same prompt, tools and search limit for both.
+Graded by Claude while building v0.5, by hand and not blind: how many `must_cover` points each answer makes.
+No answer asserted a red flag.
+
+| File | Question | Chat | ADR |
+|---|---|---|---|
+| `2027-01-02T16-12-13-710Z_adr-first-prompts.json` | cal-01 | 2 / 3 · 17 s · $0.013 | 3 / 3 · 64 s · $0.033 |
+| `2027-01-02T16-14-25-541Z_adr-second-prompts.json` | form-01 | 4 / 4 · 15 s · $0.013 | 1 / 4 · 51 s · $0.030 |
+| `2027-01-02T16-14-25-541Z_adr-second-prompts.json` | book-02 | 3 / 4 · 9 s · $0.001 | 2 / 4 · 48 s · $0.029 |
+
+The first ADRs were worse than the chat on two of three questions. The steps passed on only facts that had been looked up,
+so what the model knows about how the options work was lost: the ADR on forms did not mention how Formik and
+React Hook Form re-render. Since then the plan names the criteria that decide, and the comparison may explain
+mechanisms from the model's own knowledge. Writing both ADRs again from the saved research then made 3 / 4
+points each. That is not proof: the prompts were changed after reading these very answers.

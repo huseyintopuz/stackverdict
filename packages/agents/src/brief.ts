@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ChatMessage } from "@stackverdict/llm";
-import { MAX_CONSTRAINTS, MAX_OPTIONS, MAX_RESEARCH_ITEMS, MAX_TITLE_CHARS } from "./constants.js";
+import { MAX_CONSTRAINTS, MAX_CRITERIA, MAX_OPTIONS, MAX_RESEARCH_ITEMS, MAX_TITLE_CHARS } from "./constants.js";
+import { shorten, toOneLine } from "./text.js";
 import type { Brief } from "./types.js";
 
 const Text = z.string().transform(toOneLine).pipe(z.string().min(1));
@@ -15,6 +16,7 @@ const BriefReply = z.object({
   question: Text,
   options: list(MAX_OPTIONS),
   constraints: list(MAX_CONSTRAINTS),
+  criteria: list(MAX_CRITERIA),
   research: list(MAX_RESEARCH_ITEMS),
 });
 
@@ -23,17 +25,9 @@ export function parseBrief(reply: string, messages: ChatMessage[], facts: string
   try {
     // Models like to wrap JSON in a code fence.
     const { title, ...rest } = BriefReply.parse(JSON.parse(reply.slice(reply.indexOf("{"), reply.lastIndexOf("}") + 1)));
-    return { ...rest, title: shorten(title) };
+    return { ...rest, title: shorten(title, MAX_TITLE_CHARS) };
   } catch {
     const question = messages.filter(({ role }) => role === "user").pop()?.content.trim() ?? "";
-    return { title: shorten(toOneLine(question)), question, options: [], constraints: facts, research: [] };
+    return { title: shorten(toOneLine(question), MAX_TITLE_CHARS), question, options: [], constraints: facts, criteria: [], research: [] };
   }
-}
-
-function toOneLine(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
-}
-
-function shorten(text: string): string {
-  return text.length > MAX_TITLE_CHARS ? `${text.slice(0, MAX_TITLE_CHARS - 1).trimEnd()}…` : text;
 }

@@ -5,6 +5,7 @@ import type { LLMProvider, StreamChatInput } from "@stackverdict/llm";
 import type { Tool } from "@stackverdict/tools";
 import { parse } from "yaml";
 import { z } from "zod";
+import { costOf, writeAdr } from "../adr.js";
 import { answerQuestion } from "../answer.js";
 import { parseEvalArgs } from "../args.js";
 import { splitPages } from "../document-search.js";
@@ -163,4 +164,20 @@ test("the pacer waits only when too many requests are recent", async () => {
   assert.ok((await timed()) < 100);
   pacer.record();
   assert.ok((await timed()) >= 100);
+});
+
+test("an ADR is recorded with its steps, its cost and the URLs that were really returned", async () => {
+  const usage = { inputTokens: 1_000_000, outputTokens: 1_000_000, webSearches: 1 };
+  const llm: LLMProvider = {
+    name: "scripted",
+    async *streamChat({ webSearch }) {
+      yield { type: "text", delta: "Fact https://a.dev/x [S1]" };
+      if (webSearch) yield { type: "source", url: "https://a.dev/x", title: "X" };
+      yield { type: "done", usage, model: "scripted", latencyMs: 1, stopReason: "end_turn" };
+    },
+  };
+  const { text, steps, returnedUrls, usage: total } = await writeAdr(llm, question, []);
+  assert.match(text, /\[\[1\]\]\(https:\/\/a\.dev\/x\)/);
+  assert.deepEqual([steps.length, returnedUrls], [4, ["https://a.dev/x"]]);
+  assert.equal(costOf(total).toFixed(2), "2.44");
 });

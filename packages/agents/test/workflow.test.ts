@@ -29,7 +29,7 @@ test("each step gets the work of the ones before it, and only research gets tool
   await collect(llm, { facts: ["We run .NET 8"], tools: [tool], webSearch: { maxUses: 2 } });
   assert.match(prompt("plan"), /We run \.NET 8[\s\S]*Which job library\?/);
   assert.match(prompt("research"), /Which job library fits the API\?[\s\S]*HangfireIO\/Hangfire/);
-  assert.match(prompt("compare"), /two people[\s\S]*findings/);
+  assert.match(prompt("compare"), /two people[\s\S]*when the server restarts\?[\s\S]*findings/);
   assert.match(prompt("write"), /findings[\s\S]*comparison/);
   assert.deepEqual(inputs.research?.webSearch, { maxUses: 2 });
   assert.equal(inputs.research?.tools?.length, 1);
@@ -76,6 +76,20 @@ test("a page of an uploaded document is a source without a link", async () => {
   assert.match(prompt("write"), /Backups run daily \[S1\][\s\S]*handbook\.pdf, page 7: \[S2\]/);
   assert.match(text, /daily \[1\]\.\n\n## Sources\n\n1\. handbook\.pdf, page 6\n$/);
   assert.equal(events.filter(({ type }) => type === "passage").length, 2);
+});
+
+test("source titles lose tags, line breaks and excess length", async () => {
+  const title = `Jobs <!-- --> [2026]\n${"long ".repeat(60)}`;
+  const { llm } = createScripted({
+    async *research() {
+      yield { type: "text", delta: "Fact" };
+      yield { type: "source", url: "https://a.dev/post", title };
+    },
+    write: "Fact [S1].",
+  });
+  const line = (await collect(llm)).text.split("## Sources\n\n")[1] ?? "";
+  assert.match(line, /^1\. \[Jobs \\\[2026\\\] long .*…\]\(https:\/\/a\.dev\/post\)\n$/);
+  assert.ok(line.length < 180);
 });
 
 test("an ADR without sources says so", async () => {
