@@ -8,14 +8,19 @@ documents, then writes an [Architecture Decision Record](https://adr.github.io/)
 every claim links to a source. Answers are checked by a verifier and the whole system
 is measured against a public eval set.
 
-> 🚧 Built in public, one layer per week. Current: **v0.4 — project memory**. See [ROADMAP](docs/ROADMAP.md).
+> 🚧 Built in public, one layer per week. Current: **v0.5 — ADR workflow**. See [ROADMAP](docs/ROADMAP.md).
 
 **[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
 
-Mention your stack, team size or budget once. Later conversations use it, and the side panel shows
-what is remembered, so you can delete it:
+**Write ADR** turns a question into a decision record. It plans, researches, compares and writes, shows
+each step live, and gives you a Markdown file to copy or download into your repository:
 
-![StackVerdict v0.4 remembering the stack in one chat and using it in the next](docs/demo/v0.4.gif)
+![StackVerdict v0.5 researching a question step by step and writing an ADR with sources](docs/demo/v0.5.gif)
+
+*A replay of a recorded run of the real model, which took 59 seconds; its four steps are shown 4× faster.*
+
+Mention your stack, team size or budget once. Later conversations use it, and the side panel shows
+what is remembered, so you can delete it ([v0.4 demo](docs/demo/v0.4.gif)).
 
 Add a PDF or text file and ask about it. The answer names the page it used, even when the document
 is in another language ([v0.3 demo](docs/demo/v0.3.gif)). For everything else it looks up npm, GitHub
@@ -33,6 +38,9 @@ for your context, a verifier for claims, and evals to prove it.
 ```
 apps/web  (Next.js)  ──SSE──▶  apps/api  (Hono, Node)
                                    │
+                                   ├──▶  packages/agents  (LangGraph.js)
+                                   │     plan → research → compare → write
+                                   │
        ┌──────────────┬────────────┴──┬────────────────┬───────────────────┐
  packages/llm   packages/tools  packages/limits  packages/documents   packages/db
  LLMProvider    npm + GitHub    free answers     PDF text, chunks,    Postgres + pgvector
@@ -48,7 +56,12 @@ What the assistant remembers about your project, and your earlier chats, stay in
 words you wrote in your latest message can be saved, so a document or web page cannot plant a memory
 ([ADR 0007](docs/decisions/0007-project-memory.md)).
 
-Planned agent graph (week 5+): `planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
+An ADR is written in four fixed steps, one model call each, and only the research step has tools. The model cites
+numbered sources; code turns the numbers into links and removes every URL that no tool or search
+returned ([ADR 0008](docs/decisions/0008-adr-workflow.md)).
+
+Planned for v1.0: parallel researchers and a verifier,
+`planner → [web researcher ‖ doc analyst ‖ ecosystem stats] → comparator → verifier → ADR writer`.
 
 ## Evals
 
@@ -121,6 +134,26 @@ API key, an instruction hidden in a pasted email, or options that are still unde
 checked on these ten messages only, so other wordings can still be missed; facts can be added by hand.
 The latency and answer numbers are one run per scenario.
 
+**What the ADR workflow adds (v0.5).** The same questions as a chat answer and as an ADR, with the same tools
+and search limit. Five questions that were not used to write the prompts
+([all runs](evals/baselines/README.md)):
+
+| Variant | Points covered | Avg latency | Cost / question |
+|---|---|---|---|
+| Chat answer | 16 / 19 | 18 s | $0.020 |
+| ADR (v0.5) | 16 / 19 | 61 s | $0.031 |
+
+**An ADR is not a better answer.** It covers as much as a chat answer, takes three times as long and costs half
+as much again. What it adds is a document: the options, the decision, its consequences and what is still
+unchecked, in one file. Its links are also safer. Over all eight questions, all 99 links in the ADRs came from a
+tool or search and 1 was dead; in the chat answers 2 of 62 did not and 2 were dead.
+
+The first versions were worse than the chat (6 against 9 of 11 points), because the steps passed on only looked-up
+facts and lost what the model knows about how the options work. The prompts changed once more between the third
+and fourth of these five questions. The points were graded by Claude, which also built this, by hand and not
+blind; the v0.6 judge replaces that. ADRs still contain mistakes, such as a consequence that does not fit the
+decision, so read one before you commit it.
+
 **What the baseline showed, and what changed because of it.** Across 10 questions
 (the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in
 [`evals/baselines`](evals/baselines)) the raw model hit **zero red flags**. It does not
@@ -141,6 +174,7 @@ pnpm db:migrate               # create the tables
 pnpm dev                      # web → :3000, api → :8787
 pnpm test                     # unit tests, no API spend
 pnpm eval --limit 3           # baseline eval run (add --tools for v0.2)
+pnpm eval:adr --ids pay-01    # a chat answer and an ADR side by side, up to $0.06
 ```
 
 Without `VOYAGE_API_KEY`, local uploads work but use mock embeddings, so search results mean little.

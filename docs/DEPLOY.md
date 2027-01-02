@@ -64,7 +64,8 @@ the API's CORS setting.
 
 - **Spend guard (ADR 0003, 0004, 0005):** 5 free answers per visitor per 24 h, 20 per UTC day.
   Each answer may make 2 web searches at $0.01 each, so searches cost at most $0.40/day
-  on top of the tokens (well under a cent per answer on Haiku 5.5). Visitors can add
+  on top of the tokens (well under a cent per answer on Haiku 5.5). An ADR costs about
+  3 cents and counts as two answers, so it stays within the same limits. Visitors can add
   their own Anthropic key to keep going.
 - **Preview deployments** have their own URLs, which CORS does not allow; only the web
   production URL works against the API.

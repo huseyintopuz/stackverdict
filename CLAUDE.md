@@ -1,7 +1,7 @@
 # StackVerdict — Project Intelligence
 
 Sourced, evaluated tech decisions as ADRs — a multi-agent research assistant, built in weekly layers.
-Current layer: **v0.4 — project memory and chat history** (see `docs/ROADMAP.md`).
+Current layer: **v0.5 — ADR workflow** (see `docs/ROADMAP.md`).
 
 ## Stack
 - pnpm 10 workspaces monorepo · Node ≥ 22 (`.nvmrc`) · TypeScript 5.9 (`strict`, `noUncheckedIndexedAccess`)
@@ -188,6 +188,7 @@ pnpm build                      # all workspaces
 pnpm db:generate / db:migrate   # Drizzle migrations
 pnpm eval --limit 3             # baseline eval run
 pnpm eval:memory / eval:saving  # project memory: is it used / is it saved every time
+pnpm eval:adr --ids pay-01      # chat answer vs ADR, up to $0.06 per question
 ```
 
 - Deploy: two Vercel projects, web (root `apps/web`) and API (root `apps/api`, `vercel.json`) — see `docs/DEPLOY.md`. New API env vars must also be set in the API's Vercel project.
