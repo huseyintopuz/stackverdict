@@ -5,6 +5,10 @@ import { MAX_FACT_CHARS, MAX_FACTS, MEMORY_TOOL_NAME, MIN_FACT_CHARS } from "./c
 import type { ChatBody, ProjectFact } from "./schemas.js";
 import type { FactEvent } from "./types.js";
 
+const MEMORY_TOOL_DESCRIPTION = `Saves lasting facts about the user's project, in the user's own words. Later conversations know
+only what was saved here. Call it first whenever the latest message contains a statement like "we use X", "we moved to Y",
+"there are N of us" or "we cannot Z" that is not saved yet, also when the message is mainly a question about something else.`;
+
 const Input = z.object({
   facts: z
     .array(
@@ -54,7 +58,7 @@ export function createProjectMemory({ messages, facts = [] }: ChatBody): Project
   return {
     tool: {
       name: MEMORY_TOOL_NAME,
-      description: "Remembers lasting facts about the user's project for later conversations, in the user's own words.",
+      description: MEMORY_TOOL_DESCRIPTION,
       inputSchema: { ...z.toJSONSchema(Input), type: "object" },
       run: async (raw) => {
         const parsed = Input.safeParse(raw);

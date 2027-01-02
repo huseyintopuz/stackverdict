@@ -24,6 +24,15 @@ export async function answerQuestion(llm: LLMProvider, question: Question, tools
       webSearch: { maxUses: MAX_WEB_SEARCHES_PER_ANSWER },
     }),
   };
+  return { ...(await collectAnswer(llm, input, returned)), returnedUrls: [...returned] };
+}
+
+/** Runs one request to the end. URLs of web sources are added to `returned`. */
+export async function collectAnswer(
+  llm: LLMProvider,
+  input: StreamChatInput,
+  returned = new Set<string>(),
+): Promise<Omit<Answer, "returnedUrls">> {
   const answer: Omit<Answer, "returnedUrls"> = {
     text: "",
     usage: { inputTokens: 0, outputTokens: 0, webSearches: 0 },
@@ -43,7 +52,7 @@ export async function answerQuestion(llm: LLMProvider, question: Question, tools
       Object.assign(answer, { usage: event.usage, latencyMs: event.latencyMs, stopReason: event.stopReason });
     }
   }
-  return { ...answer, returnedUrls: [...returned] };
+  return answer;
 }
 
 function recordUrls(tool: Tool, returned: Set<string>): Tool {

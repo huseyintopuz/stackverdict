@@ -13,7 +13,8 @@
     "db:up": "docker compose up -d db",
     "db:generate": "pnpm --filter @stackverdict/db generate",
     "db:migrate": "pnpm --filter @stackverdict/db migrate",
-    "eval": "pnpm --filter @stackverdict/evals run:eval"
+    "eval": "pnpm --filter @stackverdict/evals run:eval",
+    "eval:memory": "pnpm --filter @stackverdict/evals run:memory"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

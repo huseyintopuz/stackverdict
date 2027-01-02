@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "run:eval": "tsx --env-file-if-exists=../.env run.ts",
+    "run:memory": "tsx --env-file-if-exists=../.env run-memory.ts",
     "check:links": "tsx check-links.ts",
     "test": "node --import tsx --test \"test/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",

@@ -94,6 +94,20 @@ answers, not by asking the model again. An earlier run pasted Turkish sentences 
 into an English answer; the prompt now asks for the model's own words, and this run had none. This is
 one short document, one run per question, read by hand as well as graded automatically.
 
+**What project memory adds (v0.4).** Four questions asked in a new conversation, after an earlier one
+mentioned the stack, budget or a constraint ([dataset](evals/dataset.memory.v0.yaml), web search off):
+
+| Variant | Answer uses the earlier fact | Avg latency | Cost / question |
+|---|---|---|---|
+| Without memory | 0 / 4 | 13.2 s | $0.0013 |
+| With memory (v0.4) | **4 / 4** | 11.2 s | $0.0014 |
+
+Asked "Which library should we use for background jobs?", the model without memory compared Node.js
+libraries; with memory it recommended Hangfire, because an earlier conversation mentioned .NET 8. It
+also replaced an outdated fact (MySQL, then PostgreSQL) and did not save an instruction hidden in a
+pasted email or options that were still undecided. **It does not save every fact:** in repeated tries
+one plain statement was saved in 5 of 7. This is one run per scenario, read by hand as well.
+
 **What the baseline showed, and what changed because of it.** Across 10 questions
 (the 5 above plus mob-03, mob-04, edit-01, pay-01, cal-01; raw runs in
 [`evals/baselines`](evals/baselines)) the raw model hit **zero red flags**. It does not

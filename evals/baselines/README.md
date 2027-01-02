@@ -50,3 +50,24 @@ answers through the fixed matching gives 6 / 6; the model was not asked again.
 An earlier raw-model run is left out: three of its questions could be hit by listing common practice
 ("often 50%"), so they were replaced with questions that have unusual values. The raw model's
 answers to doc-07 and doc-08 are not counted in the README, because it had no document to check.
+
+## v0.4 — project memory (2027-01-02)
+
+Model `claude-haiku-5-5`, `dataset.memory.v0.yaml`, one run per scenario, web search off.
+
+| File | Variant | Scenarios |
+|---|---|---|
+| `2027-01-02T09-19-56-264Z_no-memory.json` | `--no-memory`: only the final questions | mem-01 to mem-04 |
+| `2027-01-02T09-20-18-280Z_memory-first-prompt.json` | memory, first wording of prompt and tool | mem-01 to mem-06 |
+| `2027-01-02T09-23-15-399Z_memory.json` | memory, final wording | mem-01 to mem-06 |
+
+The last run is the one in the README. Two checks were changed after reading the first answers:
+
+- mem-04 passed although "We use MySQL 8" was never saved, so replacing it was not tested. `saved` now
+  looks at every conversation, not only the last.
+- mem-03 passed without memory because of a general remark on sending data abroad. It now looks for
+  "Laravel". The saved no-memory file still says `usedFact: true` there; by the new check it is false.
+
+The model does not save every fact. Repeating the first message of mem-04, it saved the fact in 4 of 7
+tries with the first wording and in 5 of 7 with the final one. That is too few to call it better.
+These repeats stopped after the save or at 700 tokens and were not kept as files.

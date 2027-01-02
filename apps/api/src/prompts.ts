@@ -21,11 +21,13 @@ Write the whole answer in the language of the question, even when a document is 
 give its facts in your own words, and do not copy its original sentences into the answer. The user
 already sees the exact quote next to the source.`;
 
-const MEMORY_PROMPT = `When the user's latest message states a lasting fact about their own project (stack, versions, team
-size, hosting, budget, hard constraints), save it with remember_project, one fact per quote, together with your other
-tool calls. Do not save questions, options they are only considering, personal data or secrets. Quote
-each part separately ("we use .NET 8", "two people"). Replace a saved fact only if nothing in it is
-true any more. Do not mention saving in the answer.`;
+const MEMORY_PROMPT = `Before you answer, check whether the user's latest message states a lasting fact about their own project:
+stack, versions, team size, hosting, budget or a hard constraint. If it does and the fact is not saved
+yet, call remember_project first, even when the question needs no other tool and the fact is only
+mentioned in passing. Make any other tool calls at the same time. Quote each part separately ("we use
+.NET 8", "two people"). Do not save questions, options they are only considering, personal data or
+secrets. Replace a saved fact only if nothing in it is true any more. Do not mention saving in the
+answer.`;
 
 const FACTS_PROMPT = `Saved facts about the user's project, quoted from what they wrote earlier. Fit the recommendation to
 those that matter for the question and say which ones you used. Where they disagree, a later one wins

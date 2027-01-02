@@ -22,11 +22,15 @@ the true value when the eval runs.
 `dataset.documents.v0.yaml` — 8 questions about `documents/handbook.md`, the handbook of a made-up
 company. `expected_pages` lists the pages the answer has to cite.
 
+`dataset.memory.v0.yaml` — 6 scenarios of one or two earlier conversations and, in four of them, a
+question in a new one. Two check that pasted instructions and undecided options are not remembered.
+
 ```bash
 pnpm eval --limit 3                 # baseline: raw model, no tools
 pnpm eval --tools                   # same prompt, tools and search limit as the live API
 pnpm eval --dataset fresh --tools   # fresh facts, graded automatically
 pnpm eval --dataset documents --documents  # searches the handbook; needs pnpm db:up and DATABASE_URL
+pnpm eval:memory                    # project memory; --no-memory asks only the final questions
 LLM_PROVIDER=mock pnpm eval --tools # test the runner without API spend
 pnpm --filter @stackverdict/evals check:links baselines/*.json  # links in saved runs, free
 ```
