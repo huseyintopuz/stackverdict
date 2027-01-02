@@ -5,10 +5,9 @@
 Ask a stack question — *"Auth.js, Clerk or Better Auth for a Next.js App Router app?"* —
 and StackVerdict researches docs, changelogs, GitHub issues, npm data and your own
 documents, then writes an [Architecture Decision Record](https://adr.github.io/) where
-every claim links to a source. Answers are checked by a verifier and the whole system
-is measured against a public eval set.
+facts link to a source. A public eval set measures the answers, and CI fails when they get worse.
 
-> 🚧 Built in public, one layer per week. Current: **v0.5 — ADR workflow**. See [ROADMAP](docs/ROADMAP.md).
+> 🚧 Built in public, one layer per week. Current: **v0.6 — automatic grading**. See [ROADMAP](docs/ROADMAP.md).
 
 **[Try the live demo](https://stackverdictt.vercel.app)** (5 free answers per day, or bring your own Anthropic key).
 
@@ -18,6 +17,13 @@ each step live, and gives you a Markdown file to copy or download into your repo
 ![StackVerdict v0.5 researching a question step by step and writing an ADR with sources](docs/demo/v0.5.gif)
 
 *A replay of a recorded run of the real model, which took 59 seconds; its four steps are shown 4× faster.*
+
+Every change to the prompt has to be measured. The command asks 20 questions on a developer's machine and a judge
+model grades the answers; GitHub only checks the committed score, so it needs no API key:
+
+![Terminal: the eval covers 83.1% of the points and passes; after a prompt change the check fails, first because nothing was measured and then because coverage fell to 44.2%](docs/demo/v0.6.gif)
+
+*Recorded output, shortened. The prompt was made worse on purpose, on a copy of the repository.*
 
 Mention your stack, team size or budget once. Later conversations use it, and the side panel shows
 what is remembered, so you can delete it ([v0.4 demo](docs/demo/v0.4.gif)).
@@ -72,12 +78,34 @@ correct answer must cover and **red flags** — factually wrong claims that fail
 
 | Variant | Questions | Coverage | Red-flag rate | Avg output tokens | Avg latency | Cost / question | Unverifiable sources |
 |---|---|---|---|---|---|---|---|
-| v0.1 baseline (no tools) | 5 | graded in v0.6 | graded in v0.6 | 2,847 | 13.5 s | $0.0014 | 4 / 5 answers |
+| v0.1 baseline (no tools) | 5 | 17 / 20 points | 0 / 5 answers | 2,847 | 13.5 s | $0.0014 | 4 / 5 answers |
 
 Model: `claude-haiku-5-5`. *Cost* is computed from recorded token usage at list price
 ($0.10 / $0.50 per million input / output tokens); all 10 baseline questions cost $0.014 in total.
 *Unverifiable sources* = the model itself states it cannot check the URLs it cites.
-This is the gap v0.2 (web search + tool calling) is built to close. Filled in as each layer lands.
+This is the gap v0.2 (web search + tool calling) is built to close. Coverage and red flags were graded
+later, by the v0.6 judge.
+
+**How answers are graded (v0.6).** A judge model decides for each point whether the answer makes it, and has to
+quote the answer. Code checks that the quote is really there; if not, the point does not count.
+
+| Check of the judge | Result |
+|---|---|
+| Same decision as a human (the project owner, 10 answers, not told which were ADRs) | 37 / 38 points |
+| Same decision when it grades the same answers twice | 97 / 99 points |
+| Red flags in short made-up answers: 6 that assert one, 6 that deny it | 12 / 12 right |
+| Cost | $0.0006 per answer |
+
+The current chat prompt covers **64 of 77 points (83%) with no red flags**, on all 20 questions with npm and GitHub
+lookups but no web search, for $0.047. Two more runs of the same prompt covered 61 and 62, both with some lookups refused by
+GitHub's rate limit. CI fails below 74%, so it catches a broken prompt but not a drop of a few points. ADRs,
+documents and web search are not part of this score.
+
+A second check opens every linked page and asks whether it backs the sentence next to the link. Of 181 linked claims in
+12 answers, 145 were backed, 4 pages could not be read and 32 got a warning. Read by hand, 8 of those were real problems,
+17 false alarms and 7 faults of the tool, since fixed. One ADR gave a payment provider's fee as 2.49% while its source
+says "from 2.19%". Because of the false alarms this check is a list of links to look at, not part of the CI gate
+([all runs](evals/baselines/README.md)).
 
 **What tools changed (v0.2).** Five questions with one exact, time-sensitive answer, such as
 "What is the latest stable version of zustand?" or "When does PostgreSQL 14 reach end of
@@ -92,8 +120,8 @@ The gain is in the three version questions; the raw model already knew both end-
 and said so when it could not check something. Its links mostly work too: 56 of the 59 in the
 v0.1 baseline open. What tools add is current facts and links the model really looked up, for
 about 3 seconds and half a cent more. This is n=5, one run each, on questions chosen to need
-fresh data. It does not show better answers to architecture questions; that needs the v0.6
-judge. An open link is also not proof that the page supports the claim.
+fresh data. It does not show better answers to architecture questions. An open link is also not
+proof that the page supports the claim; v0.6 checks that separately.
 
 **What documents add (v0.3).** Eight questions about the [handbook of a made-up company](evals/documents/handbook.md)
 in Turkish and English ([dataset](evals/dataset.documents.v0.yaml)), six with an answer in it and
@@ -151,7 +179,8 @@ tool or search and 1 was dead; in the chat answers 2 of 62 did not and 2 were de
 The first versions were worse than the chat (6 against 9 of 11 points), because the steps passed on only looked-up
 facts and lost what the model knows about how the options work. The prompts changed once more between the third
 and fourth of these five questions. The points were graded by Claude, which also built this, by hand and not
-blind; the v0.6 judge replaces that. ADRs still contain mistakes, such as a consequence that does not fit the
+blind. The v0.6 judge graded the same answers twice, against a list with one more point: 16 and 17 of 20 for the chat,
+18 and 17 for the ADRs, so the conclusion stays the same. ADRs still contain mistakes, such as a consequence that does not fit the
 decision, so read one before you commit it.
 
 **What the baseline showed, and what changed because of it.** Across 10 questions
@@ -175,6 +204,8 @@ pnpm dev                      # web → :3000, api → :8787
 pnpm test                     # unit tests, no API spend
 pnpm eval --limit 3           # baseline eval run (add --tools for v0.2)
 pnpm eval:adr --ids pay-01    # a chat answer and an ADR side by side, up to $0.06
+pnpm eval:score               # ask and grade all 20 questions, about $0.05
+pnpm eval:check               # what CI checks, free
 ```
 
 Without `VOYAGE_API_KEY`, local uploads work but use mock embeddings, so search results mean little.

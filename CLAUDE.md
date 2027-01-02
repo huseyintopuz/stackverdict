@@ -1,7 +1,7 @@
 # StackVerdict — Project Intelligence
 
 Sourced, evaluated tech decisions as ADRs — a multi-agent research assistant, built in weekly layers.
-Current layer: **v0.5 — ADR workflow** (see `docs/ROADMAP.md`).
+Current layer: **v0.6 — automatic grading** (see `docs/ROADMAP.md`).
 
 ## Stack
 - pnpm 10 workspaces monorepo · Node ≥ 22 (`.nvmrc`) · TypeScript 5.9 (`strict`, `noUncheckedIndexedAccess`)
@@ -33,7 +33,7 @@ packages/
   tools/              # Read-only lookups for the model: npm, GitHub (ADR 0005)
   documents/          # Uploaded files: text, chunks, embeddings (ADR 0006)
   agents/             # ADR workflow: plan → research → compare → write, LangGraph.js (ADR 0008)
-evals/                # dataset.v1.yaml + run.ts; results/ is git-ignored
+evals/                # dataset.v1.yaml, runners, judge, scores.json (checked by CI); results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
   decisions/          # ADRs for this repo (NNNN-kebab-title.md)
