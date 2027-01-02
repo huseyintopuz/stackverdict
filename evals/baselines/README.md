@@ -75,7 +75,7 @@ The answering model did not save every fact. Repeating the first message of mem-
 tries with the first wording and in 5 of 7 with the final one. That is too few to call it better.
 These repeats stopped after the save or at 700 tokens and were not kept as files.
 
-## v0.5 — chat answer vs ADR (2027-01-02, unfinished)
+## v0.5 — chat answer vs ADR (2027-01-02)
 
 Model `claude-haiku-5-5`, `dataset.v0.yaml`, `pnpm eval:adr`: same prompt, tools and search limit for both.
 Graded by Claude while building v0.5, by hand and not blind: how many `must_cover` points each answer makes.
@@ -92,3 +92,23 @@ so what the model knows about how the options work was lost: the ADR on forms di
 React Hook Form re-render. Since then the plan names the criteria that decide, and the comparison may explain
 mechanisms from the model's own knowledge. Writing both ADRs again from the saved research then made 3 / 4
 points each. That is not proof: the prompts were changed after reading these very answers.
+
+Three questions that were not used for the prompts, chosen before the run:
+
+| File | Question | Chat | ADR |
+|---|---|---|---|
+| `2027-01-02T16-19-06-810Z_adr-criteria.json` | edit-01 | 3 / 4 · 18 s · $0.025 | 3 / 4 · 65 s · $0.033 |
+| `2027-01-02T16-19-03-365Z_adr-criteria.json` | pay-01 | 4 / 4 · 21 s · $0.025 | 4 / 4 · 62 s · $0.030 |
+| `2027-01-02T16-18-59-467Z_adr-criteria.json` | mob-01 | 3 / 4 · 25 s · $0.026 | 2 / 4 · 58 s · $0.030 |
+
+A point that an answer raises but could not check counts as made. 10 / 12 against 9 / 12 is no real difference
+with three questions and one grader: **the ADR is not shown to be better than a chat answer.** Mistakes found
+while reading the ADRs:
+
+- edit-01 does not say that react-quill breaks on React 19, which the chat answer found, and tells a reader
+  of the MIT-licensed core to budget for a paid plan.
+- mob-01 chooses to keep the native folders, then lists consequences of regenerating them.
+- pay-01 calls deposit holds unconfirmed; the chat answer found iyzico's documentation of them.
+
+Links, over all six questions: 76 in the ADRs, all returned by a tool or search, none dead; 49 in the chat
+answers, one not returned, two dead.

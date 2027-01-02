@@ -1,0 +1,280 @@
+{
+  "runId": "2027-01-02T16-18-59-467Z_adr",
+  "results": [
+    {
+      "id": "mob-01",
+      "variant": "chat",
+      "answer": "I'll check the npm packages first, then the repos they point to.\n\n**Recommendation: don't migrate just to get Expo. Fix the Notifee problem first, then decide on Expo based on whether you want its build and update tooling.**\n\n**What the checks show**\n\n| Package | Status I could verify |\n|---|---|\n| `expo` | Latest 58.1.5, MIT, not deprecated, [published 2026-12-22](https://www.npmjs.com/package/expo) |\n| `@react-native-firebase/messaging` | Latest 27.2.0, Apache-2.0 on npm, [published 2026-11-25](https://www.npmjs.com/package/@react-native-firebase/messaging). The GitHub repo is active, but [GitHub reports its license as NOASSERTION](https://github.com/invertase/react-native-firebase), so check the LICENSE file yourself. |\n| `@notifee/react-native` | **Blocker.** [The Notifee repo was archived on April 7, 2026 and is read-only](https://github.com/invertase/notifee/releases). The [last npm release, 9.1.8, was published 2024-12-20](https://www.npmjs.com/package/@notifee/react-native). |\n| `react-native-maps` | Latest 1.29.11, MIT, [published 2026-09-27](https://www.npmjs.com/package/react-native-maps) |\n| `encrypted-storage` | The package under that exact name has [15 weekly downloads and was last published 2022-12-08](https://www.npmjs.com/package/encrypted-storage). You probably mean [react-native-encrypted-storage](https://www.npmjs.com/package/react-native-encrypted-storage) (4.0.3, MIT, about 48.6k weekly downloads). I could not confirm its publish date. Please check which one you import. |\n\n**Why Expo isn't required for these libraries**\n\nExpo says that [Expo Go cannot use third-party libraries that require custom native code](https://docs.expo.dev/faq/). You would need a development build, which [includes custom native modules and configuration from your project](https://deepwiki.com/expo/expo/9.2-development-build-creation). Expo's docs also describe a [prebuild flow for react-native-maps](https://mintlify.wiki/expo/expo/guides/custom-native-code). Your four native modules can therefore run on Expo, but that path means adopting development builds and config plugins rather than keeping your current native setup. I did not verify config-plugin support for each of your Firebase, Notifee, and encrypted-storage packages.\n\n**Trade-offs**\n\n- **Migrate to Expo (dev builds + prebuild):** You gain EAS Build, a managed native-project workflow, and a clearer upgrade path. Costs: Expo Go is out, generated native folders need discipline (commit prebuild output or rely on config plugins), and you take on Expo's SDK release cadence. Expo's own [FAQ](https://docs.expo.dev/faq/) recommends development builds for any real project.\n- **Stay bare:** You keep full native control and avoid a large migration. You still have to replace Notifee and keep upgrading RN 0.83 yourself.\n- **Either way, replace Notifee.** Since the library is archived, it won't receive fixes for new Android or iOS releases. A [community fork, react-native-notify-kit](https://dev.to/marco_crupi/notifee-is-archived-heres-a-maintained-new-architecture-drop-in-replacement-3ib5), claims API compatibility with Notifee, and the same article says Invertase pointed users to expo-notifications and that fork. I did not verify the fork's maintenance or license, so review it before adopting it. If you move to Expo, expo-notifications is a natural candidate to evaluate, though I did not check its current status.\n\n**Suggested path**\n\n1. Replace Notifee now, in either architecture, and test notification channels, foreground services, and rich styles on current Android.\n2. Move encrypted-storage to a maintained library after confirming which package you use.\n3. Run a spike: create a development build with your Firebase, maps, and storage modules on a branch. If prebuild and builds work cleanly, migrate. If not, stay bare and keep the upgrade plan simple.\n\n**Not verified:** the current Expo SDK's React Native version compared with your 0.83, config-plugin status for each package, and the Expo secure-storage alternative. Check those before committing.",
+      "usage": {
+        "inputTokens": 34383,
+        "outputTokens": 4189,
+        "webSearches": 2
+      },
+      "latencyMs": 24969,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/expo",
+        "https://github.com/expo/expo.git",
+        "https://www.npmjs.com/package/encrypted-storage",
+        "https://www.npmjs.com/package/@react-native-firebase/messaging",
+        "https://github.com/invertase/react-native-firebase.git",
+        "https://www.npmjs.com/package/react-native-maps",
+        "https://github.com/react-native-maps/react-native-maps.git",
+        "https://www.npmjs.com/package/@notifee/react-native",
+        "https://github.com/invertase/notifee.git",
+        "https://www.npmjs.com/package/react-native-encrypted-storage",
+        "https://github.com/emeraldsanto/react-native-encrypted-storage.git",
+        "https://github.com/invertase/notifee",
+        "https://github.com/invertase/notifee/releases/tag/%40notifee/react-native%409.1.8",
+        "https://github.com/invertase/react-native-firebase",
+        "https://github.com/invertase/react-native-firebase/releases/tag/v27.2.0",
+        "https://github.com/invertase/notifee/releases",
+        "https://docs.expo.dev/faq/",
+        "https://deepwiki.com/expo/expo/9.2-development-build-creation",
+        "https://mintlify.wiki/expo/expo/guides/custom-native-code",
+        "https://dev.to/marco_crupi/notifee-is-archived-heres-a-maintained-new-architecture-drop-in-replacement-3ib5"
+      ],
+      "cost": 0.0255328,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/expo",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@react-native-firebase/messaging",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/invertase/react-native-firebase",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/invertase/notifee/releases",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@notifee/react-native",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-native-maps",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/encrypted-storage",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-native-encrypted-storage",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.expo.dev/faq/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://deepwiki.com/expo/expo/9.2-development-build-creation",
+          "status": "unknown",
+          "returned": true
+        },
+        {
+          "url": "https://mintlify.wiki/expo/expo/guides/custom-native-code",
+          "status": "dead",
+          "returned": true
+        },
+        {
+          "url": "https://dev.to/marco_crupi/notifee-is-archived-heres-a-maintained-new-architecture-drop-in-replacement-3ib5",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "mob-01",
+      "variant": "adr",
+      "answer": "# Migrating the bare React Native CLI app to Expo\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nOur app is a bare React Native CLI project on RN 0.83. It uses `@react-native-firebase` (app and messaging), Notifee for notifications, react-native-maps, and encrypted storage. Our AndroidManifest, Info.plist, Gradle, and Podfile edits are hand-maintained and must survive any change. The question is whether we move to Expo or stay on the bare CLI.\n\nThree facts shape the choice. RN 0.83 is now marked unsupported [[1]](https://newly.app/guides/what-breaks-when-react-native-updates), so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 [[2]](https://expo.dev/changelog/sdk-55), and each SDK maps to one RN version [[3]](https://rnrescue.dev/react-native-version). Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 [[4]](https://github.com/invertase/notifee). react-native-encrypted-storage is also archived, with its last release in November 2022 [[5]](https://github.com/emeraldsanto/react-native-encrypted-storage). By contrast, @react-native-firebase/messaging (27.2.0, November 2026) [[6]](https://github.com/invertase/react-native-firebase) and react-native-maps (1.29.11, September 2026) [[7]](https://github.com/react-native-maps/react-native-maps) are active.\n\n## Options\n\n**Option 1: Stay on bare CLI.** We keep the current native folders and edits, and nothing is regenerated. We still carry the RN upgrade and the archived libraries.\n\n**Option 2: Expo with prebuild (CNG) and config plugins.** Prebuild on a manually managed project can overwrite custom native changes [[8]](https://docs.expo.dev/workflow/continuous-native-generation/). The ios/ and android/ folders are then generated and should not be hand-edited [[9]](https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo). Every native edit must become a config plugin, or it is lost [[10]](https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/). CI must also run prebuild before release tooling, because CNG projects do not commit the native folders [[11]](https://github.com/codemagic-ci-cd/codemagic-patch/pull/44).\n\n**Option 3: Expo, with custom native code in local Expo modules only where needed.** Expo can be adopted without deleting the native folders [[12]](https://docs.expo.dev/bare/overview/), and we can keep building with `npx expo run:android` or `npx expo run:ios` [[12]](https://docs.expo.dev/bare/overview/). Expo Go cannot load our native libraries, so we need a development build [[8]](https://docs.expo.dev/workflow/continuous-native-generation/). New Architecture is mandatory from SDK 55 [[13]](https://docs.expo.dev/guides/new-architecture/), which matches our RN 0.83 app.\n\n## Decision\n\nWe choose Option 3, conditional on a plugin check. It keeps the native edits we already have and avoids regenerating the project. Before migrating, we must confirm that Firebase, Notifee, react-native-maps, and encrypted storage each have a working path under Expo. If any one does not, we stay on Option 1 and plan the RN upgrade separately.\n\nThe details to get right:\n- Put the Google Maps API key in the app config for react-native-maps.\n- Test the FCM token, APNs registration, Notifee channels, foreground and background handlers, and permission prompts on both platforms in a development build.\n- Replace encrypted storage with a maintained alternative, or write a local module, whichever the plugin check shows is cheaper.\n- Stay on SDK 55 for RN 0.83. Do not move to a later SDK without checking its RN mapping.\n\n## Consequences\n\n**Easier:** We get Expo tooling and local Expo modules for native code, and the project stays close to what we have now.\n\n**Harder:** Our CI needs a prebuild step before release, so the Fastlane and release tooling must change [[11]](https://github.com/codemagic-ci-cd/codemagic-patch/pull/44). Any native change not captured in a plugin or local module is lost on prebuild. We still depend on archived Notifee and encrypted-storage packages and must plan replacements. Each future SDK upgrade also moves RN [[3]](https://rnrescue.dev/react-native-version).\n\n**Decide again** if the plugin check fails, when a new Expo SDK is released, or when one of the archived libraries causes a production issue.\n\n## Open points\n\n- Expo config-plugin support for Firebase, Notifee, react-native-maps, and encrypted storage is unconfirmed. The claim that encrypted storage has no maintained plugin is also unsourced.\n- The SDK-to-RN mapping beyond SDK 55 conflicts between sources, and no Expo end-of-support date has been confirmed. Check both before planning versions.\n- EAS pricing, lock-in, and Expo Go behaviour are unconfirmed. The migration guide we relied on [[9]](https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo) is over two years old.\n- Push behaviour under CNG and our actual native file count are untested.\n\n## Sources\n\n1. [What Breaks When React Native Updates, and How Long a Version Lasts — Newly](https://newly.app/guides/what-breaks-when-react-native-updates)\n2. [Expo SDK 55](https://expo.dev/changelog/sdk-55)\n3. [Current React Native Version — Support Status, Expo SDK Mapping](https://rnrescue.dev/react-native-version)\n4. [github.com/invertase/notifee](https://github.com/invertase/notifee)\n5. [github.com/emeraldsanto/react-native-encrypted-storage](https://github.com/emeraldsanto/react-native-encrypted-storage)\n6. [github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase)\n7. [github.com/react-native-maps/react-native-maps](https://github.com/react-native-maps/react-native-maps)\n8. [Continuous Native Generation (CNG) - Expo documentation](https://docs.expo.dev/workflow/continuous-native-generation/)\n9. [How I migrated my bare React Native app to Expo](https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo)\n10. [Migrating an Expo App from Bare React Native: When and How / T-Square Bilişim](https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/)\n11. [docs(migration): run prebuild before release-react for CNG projects by Subramanyarao11 · Pull Request #44 · codemagic-c…](https://github.com/codemagic-ci-cd/codemagic-patch/pull/44)\n12. [Overview of using Expo with existing React Native apps - Expo documentation](https://docs.expo.dev/bare/overview/)\n13. [React Native's New Architecture - Expo documentation](https://docs.expo.dev/guides/new-architecture/)\n",
+      "usage": {
+        "inputTokens": 36564,
+        "outputTokens": 12621,
+        "webSearches": 2
+      },
+      "latencyMs": 58100,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/expo",
+        "https://github.com/expo/expo.git",
+        "https://www.npmjs.com/package/react-native-maps",
+        "https://github.com/react-native-maps/react-native-maps.git",
+        "https://www.npmjs.com/package/@notifee/react-native",
+        "https://github.com/invertase/notifee.git",
+        "https://github.com/invertase/react-native-firebase",
+        "https://github.com/invertase/react-native-firebase/releases/tag/v27.2.0",
+        "https://www.npmjs.com/package/react-native-encrypted-storage",
+        "https://github.com/emeraldsanto/react-native-encrypted-storage.git",
+        "https://github.com/invertase/notifee",
+        "https://github.com/invertase/notifee/releases/tag/%40notifee/react-native%409.1.8",
+        "https://www.npmjs.com/package/@react-native-firebase/messaging",
+        "https://github.com/invertase/react-native-firebase.git",
+        "https://github.com/expo/expo",
+        "https://github.com/expo/expo/releases/tag/expo-template-tabs%4059.0.8",
+        "https://github.com/react-native-maps/react-native-maps",
+        "https://github.com/react-native-maps/react-native-maps/releases/tag/v1.29.11",
+        "https://github.com/emeraldsanto/react-native-encrypted-storage",
+        "https://github.com/emeraldsanto/react-native-encrypted-storage/releases/tag/4.0.3",
+        "https://expo.dev/changelog/sdk-55",
+        "https://rnrescue.dev/react-native-version",
+        "https://hirereactnativedevs.com/blog/bare-react-native-to-expo-migration",
+        "https://newly.app/guides/what-breaks-when-react-native-updates",
+        "https://docs.expo.dev/workflow/continuous-native-generation/",
+        "https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo",
+        "https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/",
+        "https://github.com/codemagic-ci-cd/codemagic-patch/pull/44",
+        "https://docs.expo.dev/guides/new-architecture/",
+        "https://docs.expo.dev/bare/overview/"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Migrating the bare React Native CLI app to Expo\", \"question\": \"Should our bare React Native CLI app (RN 0.83, with Firebase messaging, Notifee, react-native-maps and encrypted storage) move to Expo, or stay on the bare CLI setup?\", \"options\": [\"Stay on bare React Native CLI and keep the current native setup\", \"Migrate to Expo with continuous native generation (prebuild) and config plugins\", \"Migrate to Expo and keep custom native code in local Expo modules only where needed\"], \"constraints\": [\"The app is a bare React Native CLI project on RN 0.83\", \"It uses @react-native-firebase/*, notifee, react-native-maps and encrypted-storage\", \"The user asked for a recommendation with trade-offs and source URLs\"], \"criteria\": [\"Does each native module (@react-native-firebase, Notifee, react-native-maps, encrypted-storage) have a maintained Expo config plugin or a working path under prebuild, and does it need custom native edits?\", \"What is the migration cost in practice: how many native files get regenerated or lost, and how hard is it to keep manual AndroidManifest, Info.plist, and Gradle/Podfile changes?\", \"Do push notifications (FCM, APNs, Notifee channels and foreground/background handlers) keep working the same after the switch, including the background handler and notification permissions?\", \"Are there EAS or build-pipeline implications (CI, signing, existing Fastlane setup) and do they add cost or lock-in?\", \"Does Expo's release cadence and SDK alignment with RN 0.83 stay compatible with these libraries over the next year?\"], \"research\": [\"Expo docs on migrating an existing bare React Native app and on continuous native generation (prebuild)\", \"Expo config plugin support for @react-native-firebase/app and messaging (the official Invertase docs for Expo)\", \"Notifee docs on Expo support and its config plugin status\", \"react-native-maps Expo setup and config plugin, including the Google Maps API key setup\", \"Current Expo SDK version that supports React Native 0.83 and its end-of-life schedule\", \"Expo and React Native release notes and blog posts on the New Architecture being the default\"]}",
+          "usage": {
+            "inputTokens": 605,
+            "outputTokens": 738,
+            "webSearches": 0
+          },
+          "latencyMs": 4390
+        },
+        {
+          "text": "**Findings: Expo migration vs. staying on bare React Native CLI**\n\nI did not verify the Expo config-plugin status of Firebase, Notifee, react-native-maps, or encrypted-storage. My search budget went to general Expo migration and version pages, so those points are from memory and need checking against each vendor's docs.\n\n**Shared facts (apply to all options)**\n\n- The npm registry lists Expo at 58.1.5 (MIT), but the SDK that targets RN 0.83 is SDK 55. (https://www.npmjs.com/package/expo)\n- SDK 55 includes React Native 0.83 and SDK 56 will include React Native 0.85. (https://expo.dev/changelog/sdk-55)\n- Each SDK maps to one RN version, so moving to a newer SDK also upgrades RN. (https://rnrescue.dev/react-native-version)\n- Conflict: a third-party guide says the current target is SDK 58 with RN 0.88, and rnrescue says SDK 57 targets 0.86. I could not confirm the SDK 58 mapping from a vendor page. (https://hirereactnativedevs.com/blog/bare-react-native-to-expo-migration)\n\n**Option 1: Stay on bare React Native CLI**\n\n- The RN 0.83 line is now marked unsupported by React Native, so staying put means eventually upgrading RN anyway. (https://newly.app/guides/what-breaks-when-react-native-updates)\n- Notifee's GitHub repo is archived; its latest release is 9.1.8 from December 2024. (https://github.com/invertase/notifee)\n- react-native-encrypted-storage's repo is archived; its last release is 4.0.3 from November 2022. (https://github.com/emeraldsanto/react-native-encrypted-storage)\n- @react-native-firebase/messaging is at 27.2.0, released 2026-11-25, and the repo is active. (https://github.com/invertase/react-native-firebase)\n- react-native-maps is at 1.29.11, released 2026-09-27, and the repo is active. (https://github.com/react-native-maps/react-native-maps)\n- Keeping the current native setup means your existing AndroidManifest, Info.plist, Gradle, and Podfile edits stay as they are; no regeneration is needed. (from memory)\n\n**Option 2: Expo with CNG (prebuild) and config plugins**\n\n- Expo's docs warn that running prebuild on a manually managed RN project may overwrite custom changes. (https://docs.expo.dev/workflow/continuous-native-generation/)\n- Expo's own migration blog says the ios/ and android/ folders are then generated and should not be hand-edited. (https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo) This post is about 711 days old.\n- The practical migration step is to diff the prebuild output against your existing native folders; anything missing is a plugin you still need to write. (https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/)\n- CI implication: a CNG project does not commit ios/ or android/, so release tooling that fingerprints native folders fails until prebuild runs first. (https://github.com/codemagic-ci-cd/codemagic-patch/pull/44)\n- New Architecture is mandatory from SDK 55, which matches your RN 0.83 app. (https://docs.expo.dev/guides/new-architecture/)\n- Expo lists SDK 55 as current, but has no published end-of-support date for SDKs. (https://newly.app/guides/what-breaks-when-react-native-updates)\n- Expo config plugins for Firebase, Notifee, maps, and encrypted-storage: not verified. From memory, encrypted-storage has no maintained plugin and would need a local plugin or a replacement, and react-native-maps needs the Google Maps key in app config.\n- FCM/APNs and Notifee handler behavior under CNG: not verified. From memory, they keep working if the plugins add the same native entries.\n- EAS pricing and lock-in: not verified; no search was run on it.\n\n**Option 3: Expo, with custom native code in local Expo modules only where needed**\n\n- You can adopt Expo without deleting your native folders; the docs say the directories can stay. (https://docs.expo.dev/bare/overview/)\n- You can keep building locally with `npx expo run:android` or `run:ios`, which preserves your native config. (https://docs.expo.dev/bare/overview/)\n- All Expo Modules API modules support the New Architecture by default. (https://docs.expo.dev/guides/new-architecture/)\n- Expo Go only runs projects whose native parts have JavaScript fallbacks, so Firebase and maps will need a development build. (https://docs.expo.dev/workflow/continuous-native-generation/) (from memory for the dev-build conclusion)\n- Local Expo modules live in the project and are not overwritten by prebuild. (from memory)\n\n**Failed or skipped lookups**\n\n- Official Invertase, Notifee, and react-native-maps Expo setup pages were not searched.\n- Expo Go and EAS pricing were not searched.",
+          "usage": {
+            "inputTokens": 28856,
+            "outputTokens": 5738,
+            "webSearches": 2
+          },
+          "latencyMs": 27374
+        },
+        {
+          "text": "**Recommendation:** Migrate to Expo only in the form of Option 3, and only after checking the unverified plugin points below. If that check fails, stay on bare CLI and plan the upgrade path separately.\n\n**Shared facts**\n- SDK 55 targets RN 0.83 [S2]. Each SDK maps to one RN version, so moving SDKs also moves RN [S3].\n- The SDK mapping conflicts across sources. One guide says SDK 58 targets RN 0.88 [S4], and another says SDK 57 targets 0.86 [S3]. I could not confirm either from a vendor page, so verify before planning versions.\n- RN 0.83 is now marked unsupported [S5]. Staying put means an RN upgrade is coming regardless of this decision.\n\n**Library maintenance (applies to every option)**\n- Notifee's repo is archived, and its latest release is 9.1.8 from December 2024 [S6].\n- react-native-encrypted-storage's repo is archived, with its last release in November 2022 [S7]. This is the biggest risk. It needs a replacement plan under any option.\n- @react-native-firebase/messaging (27.2.0, November 2026) [S8] and react-native-maps (1.29.11, September 2026) [S9] are active.\n\n**Option 1: Stay on bare CLI**\n- Your existing AndroidManifest, Info.plist, Gradle, and Podfile edits remain untouched, with no regeneration risk (from memory).\n- Cost: you still carry the RN upgrade and the archived-library problem.\n\n**Option 2: Expo with CNG (prebuild) and config plugins**\n- Prebuild on a manually managed project can overwrite custom native changes [S10]. Expo's migration guidance says ios/ and android/ are generated and should not be hand-edited [S11].\n- Every native edit must become a plugin or be lost. Diff the prebuild output against your current folders to size this [S12].\n- CI: CNG projects don't commit native folders, so release tooling needs prebuild first [S13]. Your Fastlane setup would need changes.\n- New Architecture is mandatory from SDK 55 [S14]. This matches your RN 0.83 app.\n- Plugin status for Firebase, Notifee, maps, and encrypted-storage is unverified. From memory, encrypted-storage lacks a maintained plugin, and maps needs the Google Maps key in app config.\n\n**Option 3: Expo, keep native code in local Expo modules where needed**\n- You can adopt Expo without deleting your native folders [S15], and keep building with `npx expo run:android` or `run:ios` [S15]. This keeps your manual native edits intact.\n- Expo Go lacks native modules, so Firebase and maps need a development build [S10] (from memory).\n- Local modules are not overwritten by prebuild (from memory).\n\n**Push notifications:** FCM, APNs, Notifee channels, and background handlers should behave the same if the native entries are preserved (from memory). This is unverified under each path, so test the background handler and permission flow on both platforms before committing.\n\n**Why Option 3:** It keeps the native config you already have and avoids a full regeneration. It is also the path that leaves the door open to Expo tooling.\n\n**What speaks against it:** Plugin status is unverified, and you'd be adding an Expo layer on top of archived libraries. Choose Option 1 if the plugin check fails or you don't need Expo tooling. Choose Option 2 only if you want a fully generated project and can rewrite your CI.\n\n**What the findings do not answer:**\n- Official Firebase, Notifee, and react-native-maps Expo pages.\n- The correct SDK-to-RN mapping.\n- EAS pricing, lock-in, and Expo Go details.\n- SDK end-of-support dates (none published, per [S5]).\n- Native file counts for your project.",
+          "usage": {
+            "inputTokens": 2828,
+            "outputTokens": 1983,
+            "webSearches": 0
+          },
+          "latencyMs": 9632
+        },
+        {
+          "text": "## Context\n\nOur app is a bare React Native CLI project on RN 0.83. It uses `@react-native-firebase` (app and messaging), Notifee for notifications, react-native-maps, and encrypted storage. Our AndroidManifest, Info.plist, Gradle, and Podfile edits are hand-maintained and must survive any change. The question is whether we move to Expo or stay on the bare CLI.\n\nThree facts shape the choice. RN 0.83 is now marked unsupported [S5], so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 [S2], and each SDK maps to one RN version [S3]. Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 [S6]. react-native-encrypted-storage is also archived, with its last release in November 2022 [S7]. By contrast, @react-native-firebase/messaging (27.2.0, November 2026) [S8] and react-native-maps (1.29.11, September 2026) [S9] are active.\n\n## Options\n\n**Option 1: Stay on bare CLI.** We keep the current native folders and edits, and nothing is regenerated. We still carry the RN upgrade and the archived libraries.\n\n**Option 2: Expo with prebuild (CNG) and config plugins.** Prebuild on a manually managed project can overwrite custom native changes [S10]. The ios/ and android/ folders are then generated and should not be hand-edited [S11]. Every native edit must become a config plugin, or it is lost [S12]. CI must also run prebuild before release tooling, because CNG projects do not commit the native folders [S13].\n\n**Option 3: Expo, with custom native code in local Expo modules only where needed.** Expo can be adopted without deleting the native folders [S15], and we can keep building with `npx expo run:android` or `npx expo run:ios` [S15]. Expo Go cannot load our native libraries, so we need a development build [S10]. New Architecture is mandatory from SDK 55 [S14], which matches our RN 0.83 app.\n\n## Decision\n\nWe choose Option 3, conditional on a plugin check. It keeps the native edits we already have and avoids regenerating the project. Before migrating, we must confirm that Firebase, Notifee, react-native-maps, and encrypted storage each have a working path under Expo. If any one does not, we stay on Option 1 and plan the RN upgrade separately.\n\nThe details to get right:\n- Put the Google Maps API key in the app config for react-native-maps.\n- Test the FCM token, APNs registration, Notifee channels, foreground and background handlers, and permission prompts on both platforms in a development build.\n- Replace encrypted storage with a maintained alternative, or write a local module, whichever the plugin check shows is cheaper.\n- Stay on SDK 55 for RN 0.83. Do not move to a later SDK without checking its RN mapping.\n\n## Consequences\n\n**Easier:** We get Expo tooling and local Expo modules for native code, and the project stays close to what we have now.\n\n**Harder:** Our CI needs a prebuild step before release, so the Fastlane and release tooling must change [S13]. Any native change not captured in a plugin or local module is lost on prebuild. We still depend on archived Notifee and encrypted-storage packages and must plan replacements. Each future SDK upgrade also moves RN [S3].\n\n**Decide again** if the plugin check fails, when a new Expo SDK is released, or when one of the archived libraries causes a production issue.\n\n## Open points\n\n- Expo config-plugin support for Firebase, Notifee, react-native-maps, and encrypted storage is unconfirmed. The claim that encrypted storage has no maintained plugin is also unsourced.\n- The SDK-to-RN mapping beyond SDK 55 conflicts between sources, and no Expo end-of-support date has been confirmed. Check both before planning versions.\n- EAS pricing, lock-in, and Expo Go behaviour are unconfirmed. The migration guide we relied on [S11] is over two years old.\n- Push behaviour under CNG and our actual native file count are untested.",
+          "usage": {
+            "inputTokens": 4275,
+            "outputTokens": 4162,
+            "webSearches": 0
+          },
+          "latencyMs": 16555
+        }
+      ],
+      "cost": 0.0299669,
+      "links": [
+        {
+          "url": "https://newly.app/guides/what-breaks-when-react-native-updates",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://expo.dev/changelog/sdk-55",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://rnrescue.dev/react-native-version",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/invertase/notifee",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/emeraldsanto/react-native-encrypted-storage",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/invertase/react-native-firebase",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/react-native-maps/react-native-maps",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.expo.dev/workflow/continuous-native-generation/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/codemagic-ci-cd/codemagic-patch/pull/44",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.expo.dev/bare/overview/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.expo.dev/guides/new-architecture/",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}

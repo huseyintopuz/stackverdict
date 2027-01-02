@@ -1,0 +1,220 @@
+{
+  "runId": "2027-01-02T16-19-03-365Z_adr",
+  "results": [
+    {
+      "id": "pay-01",
+      "variant": "chat",
+      "answer": "**Recommendation: iyzico as the primary processor.** If the company is registered in Turkey, Stripe is probably not an option, so the real choice is between local providers. iyzico fits the three needs you listed, with the caveats below.\n\n**Stripe: likely not available to a Turkish-registered company**\n- Several third-party guides say Stripe does not onboard Turkish-registered businesses. For example, [Kayrus Tech](https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/) and [EIN.LLC](https://ein.llc/blocked/stripe-turkey) both report this, and I did not find Turkey on Stripe's own country list in my search. I could not open Stripe's country page directly, so confirm this with Stripe before you rule it out.\n- The workaround is a foreign entity, such as a US LLC. Those sources say Stripe still reviews and can decline the application ([BaseAcross](https://baseacross.com/from/turkiye)). Turkish rules can also treat a company run from Turkey as Turkish, and there are capital-reporting obligations ([BaseAcross](https://baseacross.com/from/turkiye)). That adds cost, accounting, and tax work for a villa business.\n- Stripe's SDK is mature: [stripe on npm](https://www.npmjs.com/package/stripe) is at 23.4.0 under MIT, and [stripe-node](https://github.com/stripe/stripe-node) is active and not archived. That is irrelevant if you cannot open an account.\n\n**iyzico: fits your needs, with gaps to verify**\n- **Installments:** iyzico's docs say the service offers 2, 3, 6, 9 and 12 installments on cards in certain Turkish programs ([iyzico docs](https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds)). Foreign-issued cards may not qualify, so test with real international cards.\n- **3D Secure:** iyzico supports 3DS across TROY, Mastercard, Visa and Amex ([iyzico docs](https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds)). The 3DS flow returns HTML that you must display to the customer ([iyzico docs](https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds)).\n- **Deposits:** iyzico documents a pre-authorization (hold) flow with a 3DS preauth endpoint ([iyzico docs](https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds)). I did not verify hold duration, capture, void, or partial-release rules, so check these before you design the deposit flow.\n- **International guests:** iyzico's 3D Auth docs list buyer identity number as mandatory and describe different values for Turkish and foreign merchants ([iyzico docs](https://dev.iyzico.com/en/api/auth-with-3d)). I could not confirm how a foreign guest should be handled, so ask iyzico.\n- **SDK:** the official Node package [iyzipay](https://www.npmjs.com/package/iyzipay) is at 2.0.72 under MIT, published 2026-12-22, with about 59k weekly downloads. The [iyzipay-node repo](https://github.com/iyzico/iyzipay-node) is not archived and was last pushed 2026-12-30. It has far fewer stars than stripe-node, so weigh its smaller community.\n\n**Trade-offs**\n\n| | iyzico | Stripe (via foreign entity) |\n|---|---|---|\n| Turkish-registered company | Yes | Not directly; needs a foreign entity |\n| Local installments | Yes, on certain Turkish card programs | Not the focus here |\n| Foreign cards and customers | Needs testing | Strong, but only after the entity exists |\n| Setup and compliance | Local onboarding | Entity, banking, and tax work |\n| Developer ecosystem | Smaller | Very large |\n\n**Alternatives to check:** one guide lists Nuvei for Turkey and Adyen only for Visa online payments ([Payment Solutions Hub](https://paymentsolutionshub.com/guides/stripe-supported-countries/)). I did not research Nuvei or Adyen further, and I did not compare other Turkish providers.\n\n**Next steps**\n1. Confirm with Stripe directly whether a Turkish-registered company can onboard.\n2. Ask iyzico about pricing, foreign-card installments, the deposit hold rules, and the guest identity requirement.\n3. Run a test with an international card through installments, 3DS, and a hold before you commit.",
+      "usage": {
+        "inputTokens": 29678,
+        "outputTokens": 3640,
+        "webSearches": 2
+      },
+      "latencyMs": 20467,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/iyzico/iyzipay-node",
+        "https://github.com/iyzico/iyzipay-node/releases/tag/v2.0.72",
+        "https://github.com/stripe/stripe-node",
+        "https://github.com/stripe/stripe-node/releases/tag/v23.4.0",
+        "https://www.npmjs.com/package/iyzipay",
+        "https://github.com/iyzico/iyzipay-node.git",
+        "https://www.npmjs.com/package/stripe",
+        "https://github.com/stripe/stripe-node.git",
+        "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+        "https://ein.llc/blocked/stripe-turkey",
+        "https://baseacross.com/from/turkiye",
+        "https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds",
+        "https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds",
+        "https://paymentsolutionshub.com/guides/stripe-supported-countries/"
+      ],
+      "cost": 0.0247878,
+      "links": [
+        {
+          "url": "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://ein.llc/blocked/stripe-turkey",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://baseacross.com/from/turkiye",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/stripe",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/stripe/stripe-node",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://dev.iyzico.com/en/api/auth-with-3d",
+          "status": "dead",
+          "returned": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/iyzipay",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/iyzico/iyzipay-node",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://paymentsolutionshub.com/guides/stripe-supported-countries/",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "pay-01",
+      "variant": "adr",
+      "answer": "# Payment provider for a Turkey-based villa rental business\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nWe run villa rentals from a Turkish-registered company. Our guests are Turkish and international. Bookings need instalments (taksit), 3D Secure authentication and deposits, where a hold or charge is placed at booking and settled later. We must choose a payment provider: iyzico, Stripe, or a local provider such as PayTR or Param.\n\n## Options\n\n**iyzico.** The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards [[1]](https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment). The merchant's instalment cost is the gap between `price` and `paidPrice` [[2]](https://docs.iyzico.com/en/advanced/card-storage). Foreign-currency receipts are converted to TRY at the central-bank rate on the transaction date, with a fee that is not published [[3]](https://paymentreview.com/reviews/iyzico/).\n\n**Stripe.** Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account [[4]](https://globalformations.co.uk/us-llc-from-turkey/)[[5]](https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/). The workaround is a foreign entity, such as a US LLC with an EIN and a US bank account [[6]](https://ein.llc/blocked/stripe-turkey)[[7]](https://baseacross.com/from/turkiye). That changes the legal structure of the business rather than adding a setup step.\n\n**PayTR or Param.** PayTR's advertised single-payment rate is about 2.49% + 0.25 TRY [[8]](https://mastertasarim.com/en/blog/payment-gateway-fees-turkey). We have not confirmed deposit or pre-authorisation support for either provider, and Param has not been assessed.\n\n## Decision\n\nWe will use iyzico, conditional on confirming deposit support before go-live. A Turkish-registered company or registered sole proprietorship with a tax number is eligible [[5]](https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/). iyzico offers the instalment options we need on Turkish cards [[1]](https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment). Stripe would require a foreign entity.\n\nDetails to get right:\n- Set `price` and `paidPrice` so the gap equals the bank's instalment rate. Rates vary by bank and are visible only in the merchant panel [[3]](https://paymentreview.com/reviews/iyzico/).\n- Test deposits as holds that are captured or released later, not as charges, unless iyzico's hold support is confirmed otherwise.\n- If iyzico cannot hold funds for deposits, we test PayTR or Param before going live.\n\n## Consequences\n\n**Easier:** Turkish instalments and TRY settlement run through one integration. We can onboard as a Turkish company without a foreign entity.\n\n**Harder:** Foreign-card receipts are converted to TRY, so refunds and chargebacks may not match the original foreign amount. Guests' instalment costs must be checked bank by bank. International guests may need a second provider, because Stripe is not available to us as a Turkish company.\n\n**When to decide again:** at go-live testing, if deposit holds fail, and after the first live payout cycle.\n\n## Open points\n\n1. iyzico's deposit mechanics are unconfirmed: pre-authorisation, hold durations on Turkish and foreign cards, 3D Secure behaviour, decline rates and refund endpoints need checking against provider documentation.\n2. Prices, instalment commissions and payout timing come from third-party sites and conflict. The instalment fixed fee is 0.35 or 0.25 TRY, and payouts are weekly or after about 21 days. These figures must be checked against provider pages before we model cash flow.\n3. The Turkish onboarding document list, Law No. 6493, CBRT payment rules, and any 2025–2026 changes to instalment or hold rules are unverified.\n4. Whether a foreign-entity route for Stripe is legal and tax-efficient, including capital-export and residence rules, needs tax and legal advice.\n\n## Sources\n\n1. [Create Payment](https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment)\n2. [Card Storage](https://docs.iyzico.com/en/advanced/card-storage)\n3. [iyzico Review](https://paymentreview.com/reviews/iyzico/)\n4. [US LLC from Turkey: Stripe, PayPal and Costs (2026) - GlobalFormations](https://globalformations.co.uk/us-llc-from-turkey/)\n5. [Is Stripe Available in Turkey? PayPal & Stripe Alternatives](https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/)\n6. [Stripe Not Available in Turkey (2026): The Fix : EIN.LLC](https://ein.llc/blocked/stripe-turkey)\n7. [US LLC from Türkiye: Stripe, banks and tax · BaseAcross](https://baseacross.com/from/turkiye)\n8. [Payment Gateway Fees in Turkey: Banks vs PSPs](https://mastertasarim.com/en/blog/payment-gateway-fees-turkey)\n",
+      "usage": {
+        "inputTokens": 34829,
+        "outputTokens": 13372,
+        "webSearches": 2
+      },
+      "latencyMs": 62361,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:failed",
+        "github_repo:failed",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/stripe",
+        "https://github.com/stripe/stripe-node.git",
+        "https://www.npmjs.com/package/iyzipay",
+        "https://github.com/iyzico/iyzipay-node.git",
+        "https://globalformations.co.uk/us-llc-from-turkey/",
+        "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+        "https://ein.llc/blocked/stripe-turkey",
+        "https://baseacross.com/from/turkiye",
+        "https://persuasion-nation.com/is-stripe-available-in-turkey/",
+        "https://www.cosmos.global/insights/stripe-for-non-us-founders",
+        "https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment",
+        "https://docs.iyzico.com/en/advanced/card-storage",
+        "https://alisdijital.com/en/blog/odeme-altyapisi-komisyon-oranlari",
+        "https://nodusworks.com/en/blog/shopify-iyzico-integration-step-by-step-setup-guide",
+        "https://paymentreview.com/reviews/iyzico/",
+        "https://mastertasarim.com/en/blog/payment-gateway-fees-turkey"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Payment provider for a Turkey-based villa rental business\", \"question\": \"Should a Turkey-based villa rental company use iyzico or Stripe for online payments that need installments, 3D Secure and deposits, given Turkish and international customers?\", \"options\": [\"iyzico\", \"Stripe\", \"A local Turkish provider such as PayTR or Param\"], \"constraints\": [\"Merchant is based in Turkey\", \"Customers are both Turkish and international\", \"Needs: installments, 3D Secure, and deposits\"], \"criteria\": [\"Can a Turkish merchant legally and practically open an account with each provider, and which Turkish business entities and documents does onboarding require?\", \"How does each provider handle Turkish installment plans (taksit) across bank cards, and what do installments cost the merchant and the customer?\", \"How are deposits handled: pre-authorization holds versus capture later, and how long do holds last on Turkish and international cards?\", \"How does 3D Secure behave for Turkish-issued cards versus foreign cards, and what failure rates or declines come with it?\", \"What are the settlement currency, payout schedule, and fees for TRY versus foreign-currency receipts, and how do they affect refunds and chargebacks?\", \"What is the migration path from today's setup, including whether one provider can cover both domestic and international customers or whether two are needed?\"], \"research\": [\"Stripe's supported business countries list (stripe.com/global) to confirm whether a Turkey-based merchant can open a standard account and which Turkish acquiring limits apply\", \"iyzico developer documentation (dev.iyzipay.com): installment, pre-authorization (ön otorizasyon), 3D Secure and refund endpoints, plus the official Node.js SDK on npm as 'iyzipay'\", \"iyzico merchant pricing page and current commission rates for installments and for international cards\", \"Turkish bank installment campaigns and how the 'taksit' options and fees are shown for villa rental style bookings (check current bank and provider terms)\", \"PayTR and Param documentation on deposits and pre-authorization, as local alternatives to compare against\", \"Turkish regulation on payment services and 3D Secure requirements (Law No. 6493 and the CBRT payment systems rules) and any 2025–2026 changes to installment or hold-period rules\"]}",
+          "usage": {
+            "inputTokens": 572,
+            "outputTokens": 1464,
+            "webSearches": 0
+          },
+          "latencyMs": 7804
+        },
+        {
+          "text": "**Sources note:** The two GitHub lookups failed (rate limit), so repo activity is missing. The search budget is spent. Stripe's and iyzico's own pricing and docs pages were not fetched directly. Most facts below come from third-party blogs and reviews, and each line says so.\n\n**Stripe**\n- Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard Stripe account. Third-party sites checked it in late 2026. Source: https://globalformations.co.uk/us-llc-from-turkey/ and https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/\n- Third-party sources report Stripe requires a physical bank account in the business's country, not a virtual one. Source: https://ein.llc/blocked/stripe-turkey (summarising Stripe's requirements page, not fetched directly)\n- The workaround described is a foreign entity, such as a US LLC with an EIN and US bank account. Those sites say Stripe reviews the person behind the business. Source: https://baseacross.com/from/turkiye\n- Sites describing the workaround also mention Turkish rules on a capital export form and on residence for companies headquartered in Turkey. I have not verified these. Source: https://baseacross.com/from/turkiye\n- Stripe's country count differs by source (46 vs 51), but none lists Turkey. Sources: https://persuasion-nation.com/is-stripe-available-in-turkey/ and https://www.cosmos.global/insights/stripe-for-non-us-founders\n- npm `stripe`: v23.4.0, MIT, not deprecated, about 34.4M weekly downloads, requires Node ≥20. Source: https://www.npmjs.com/package/stripe\n- Stripe's installments, 3D Secure, holds and Turkish-card behaviour: not checked. Stripe's Turkish acquiring limits: not found.\n\n**iyzico**\n- npm `iyzipay`: v2.0.72, MIT, not deprecated, about 59.5K weekly downloads; repo listed as iyzico/iyzipay-node. Source: https://www.npmjs.com/package/iyzipay\n- Installments: for BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards, the API offers 2, 3, 6, 9 and 12 instalments. Source: https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment\n- Merchant-side instalment cost is set by the gap between price and paidPrice in the API (e.g. 100 vs 110 means a 10% merchant rate). Source: https://docs.iyzico.com/en/advanced/card-storage\n- Published standard rate is 4.29% + 0.25 TRY for single payments, with negotiated rates (e.g. 2.49%) possible by volume. Third-party. Source: https://alisdijital.com/en/blog/odeme-altyapisi-komisyon-oranlari\n- Instalment commissions rise with instalment count (e.g. roughly 3.40% + 0.35 TRY for 3 instalments, 4.90% for 12). This is a third-party approximation, and its fixed fee (0.35 TRY) conflicts with the 0.25 TRY above. Source: https://nodusworks.com/en/blog/shopify-iyzico-integration-step-by-step-setup-guide\n- Instalment surcharges vary by bank and are only visible in the merchant panel. Third-party review. Source: https://paymentreview.com/reviews/iyzico/\n- Payout timing conflicts: one source says Monday–Sunday sales pay out the following Wednesday, another says about a 21-day hold plus weekly payouts. Neither is from iyzico's own page. Sources: https://mastertasarim.com/en/blog/payment-gateway-fees-turkey and https://alisdijital.com/en/blog/odeme-altyapisi-komisyon-oranlari\n- Foreign-currency receipts are converted to TRY at the central bank rate on the transaction date, with an unpublished conversion fee. Third-party review. Source: https://paymentreview.com/reviews/iyzico/\n- Individual sellers without a company are quoted from 4.49% + 0.25 TRY. Third-party. Source: https://mastertasarim.com/en/blog/payment-gateway-fees-turkey\n- Turkish providers generally need a Turkish-registered company or registered sole proprietorship with a tax number. Source: https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/\n- Not found: pre-authorisation (ön otorizasyon) and deposit endpoints, 3D Secure behaviour, refund endpoints, hold durations, and failure rates. The docs pages I saw only covered payment, retrieve and card storage.\n\n**PayTR and Param**\n- PayTR's advertised single-payment rate is about 2.49% + 0.25 TRY, with PSPs in general advertising 2.19%–4.29%. Third-party. Sources: https://15-8 is not a URL; see https://shopify-style blog: https://nodusworks.com/en/blog/shopify-iyzico-integration-step-by-step-setup-guide and https://mastertasarim.com/en/blog/payment-gateway-fees-turkey\n- Not found: PayTR or Param docs on deposits, pre-authorisation, instalments or 3D Secure. Param was not looked up at all.\n\n**Regulation and bank caps**\n- Banks' virtual POS have a central-bank cap: 3.56% on single-payment credit, 1.04% on debit, 1.90% on foreign cards (September 2026). Third-party. Source: https://mastertasarim.com/en/blog/payment-gateway-fees-turkey\n- (From memory) Law No. 6493 governs payment and e-money institutions, and 3D Secure is the usual requirement for Turkish card-not-present payments. Not verified against current CBRT rules.\n- Not found: any 2025–2026 changes to instalment or hold-period rules.",
+          "usage": {
+            "inputTokens": 26832,
+            "outputTokens": 4826,
+            "webSearches": 2
+          },
+          "latencyMs": 23513
+        },
+        {
+          "text": "**Recommendation:** iyzico is the most likely fit, but only after its deposit (pre-authorisation) support is confirmed. Stripe is not a realistic first choice for a Turkish-registered company.\n\n**1. Onboarding.** Stripe does not list Turkey as a supported country [S1][S2][S5][S6]. The workaround is a foreign entity, such as a US LLC with an EIN and US bank account [S3][S4]. That is a change of legal structure, not a setup step, and the sources say Stripe reviews the founder. They also mention Turkish capital-export and residence rules that I have not verified [S4]. iyzico requires a Turkish company or registered sole proprietorship with a tax number [S2]. Individuals without a company are quoted separately [S14]. The full document list was not found.\n\n**2. Installments (taksit).** iyzico's API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards [S9]. The merchant's instalment cost is the gap between `price` and `paidPrice` [S10]. Instalment commission rises with the number of instalments, but the third-party figures conflict on the fixed fee (0.35 vs 0.25 TRY) [S11][S12]. Bank surcharges are visible only in the merchant panel [S13], so customer-facing cost must be checked bank by bank. Stripe, PayTR and Param instalment behaviour was not checked.\n\n**3. Deposits.** No provider's deposit behaviour was verified. A deposit can be a hold (pre-authorisation, captured or released later) or a charge that is refunded later. Hold lifetimes depend on card network and issuer, and the findings give no durations for domestic or foreign cards. iyzico's pre-authorisation endpoint was not found in the docs I saw.\n\n**4. 3D Secure.** No provider-specific behaviour or decline rates were found. Turkish-issued and foreign cards can behave differently at issuer authentication, so test both. Third-party sources report central-bank caps on bank virtual POS of 3.56% (single-payment credit), 1.04% (debit) and 1.90% (foreign cards), as of September 2026 [S14]. These affect cost, not authentication.\n\n**5. Settlement, FX, refunds.** iyzico converts foreign-currency receipts to TRY at the central-bank rate on the transaction date, with an unpublished fee [S13]. Refunds and chargebacks on converted amounts may not match the original foreign amount, so model this. Payout timing is contradictory: one source says weekly payouts after Monday–Sunday sales, another says a roughly 21-day hold [S11][S14]. Neither is from iyzico's own page. Stripe's Turkish payout terms are unknown.\n\n**6. Migration and coverage.** Not answered by the findings. iyzico's FX conversion suggests it handles foreign cards, but I have not confirmed this. Two providers may be needed if Stripe is ever used for international customers.\n\n**Against iyzico:** deposit support is unverified, pricing sources conflict, payout timing is unclear, and FX conversion is opaque.\n\n**When another option is better:** if holds are essential and iyzico lacks them, test PayTR or Param (PayTR's advertised rate is about 2.49% + 0.25 TRY [S12][S14]; Param was not researched). Choose Stripe only if the company can legally operate through a foreign entity, after tax and legal advice.\n\n**Not answered:** deposit and hold mechanics for any provider; 3D Secure behaviour and failure rates; instalment and hold rule changes in 2025–2026; Stripe's Turkish acquiring limits; and the Turkish onboarding document list. My notes on Law No. 6493 and CBRT rules are from memory and unverified.",
+          "usage": {
+            "inputTokens": 2982,
+            "outputTokens": 3093,
+            "webSearches": 0
+          },
+          "latencyMs": 14099
+        },
+        {
+          "text": "## Context\n\nWe run villa rentals from a Turkish-registered company. Our guests are Turkish and international. Bookings need instalments (taksit), 3D Secure authentication and deposits, where a hold or charge is placed at booking and settled later. We must choose a payment provider: iyzico, Stripe, or a local provider such as PayTR or Param.\n\n## Options\n\n**iyzico.** The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards [S9]. The merchant's instalment cost is the gap between `price` and `paidPrice` [S10]. Foreign-currency receipts are converted to TRY at the central-bank rate on the transaction date, with a fee that is not published [S13].\n\n**Stripe.** Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account [S1][S2]. The workaround is a foreign entity, such as a US LLC with an EIN and a US bank account [S3][S4]. That changes the legal structure of the business rather than adding a setup step.\n\n**PayTR or Param.** PayTR's advertised single-payment rate is about 2.49% + 0.25 TRY [S14]. We have not confirmed deposit or pre-authorisation support for either provider, and Param has not been assessed.\n\n## Decision\n\nWe will use iyzico, conditional on confirming deposit support before go-live. A Turkish-registered company or registered sole proprietorship with a tax number is eligible [S2]. iyzico offers the instalment options we need on Turkish cards [S9]. Stripe would require a foreign entity.\n\nDetails to get right:\n- Set `price` and `paidPrice` so the gap equals the bank's instalment rate. Rates vary by bank and are visible only in the merchant panel [S13].\n- Test deposits as holds that are captured or released later, not as charges, unless iyzico's hold support is confirmed otherwise.\n- If iyzico cannot hold funds for deposits, we test PayTR or Param before going live.\n\n## Consequences\n\n**Easier:** Turkish instalments and TRY settlement run through one integration. We can onboard as a Turkish company without a foreign entity.\n\n**Harder:** Foreign-card receipts are converted to TRY, so refunds and chargebacks may not match the original foreign amount. Guests' instalment costs must be checked bank by bank. International guests may need a second provider, because Stripe is not available to us as a Turkish company.\n\n**When to decide again:** at go-live testing, if deposit holds fail, and after the first live payout cycle.\n\n## Open points\n\n1. iyzico's deposit mechanics are unconfirmed: pre-authorisation, hold durations on Turkish and foreign cards, 3D Secure behaviour, decline rates and refund endpoints need checking against provider documentation.\n2. Prices, instalment commissions and payout timing come from third-party sites and conflict. The instalment fixed fee is 0.35 or 0.25 TRY, and payouts are weekly or after about 21 days. These figures must be checked against provider pages before we model cash flow.\n3. The Turkish onboarding document list, Law No. 6493, CBRT payment rules, and any 2025–2026 changes to instalment or hold rules are unverified.\n4. Whether a foreign-entity route for Stripe is legal and tax-efficient, including capital-export and residence rules, needs tax and legal advice.",
+          "usage": {
+            "inputTokens": 4443,
+            "outputTokens": 3989,
+            "webSearches": 0
+          },
+          "latencyMs": 16793
+        }
+      ],
+      "cost": 0.0301689,
+      "links": [
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://docs.iyzico.com/en/advanced/card-storage",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://paymentreview.com/reviews/iyzico/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://globalformations.co.uk/us-llc-from-turkey/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://ein.llc/blocked/stripe-turkey",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://baseacross.com/from/turkiye",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://mastertasarim.com/en/blog/payment-gateway-fees-turkey",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}

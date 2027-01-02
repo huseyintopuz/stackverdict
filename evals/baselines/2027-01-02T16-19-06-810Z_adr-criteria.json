@@ -1,0 +1,251 @@
+{
+  "runId": "2027-01-02T16-19-06-810Z_adr",
+  "results": [
+    {
+      "id": "edit-01",
+      "variant": "chat",
+      "answer": "**Recommendation: Tiptap** (`@tiptap/react`), unless you need a full out-of-the-box editor with paid support and are willing to pay for a commercial license.\n\n**Why Tiptap fits**\n- It is MIT-licensed. The [npm package](https://www.npmjs.com/package/@tiptap/react) lists version 3.35.4, published 2026-12-31, and the [GitHub repo](https://github.com/ueberdosis/tiptap) is not archived and was last pushed 2027-01-01.\n- Its adoption is large: about 33 million weekly npm downloads and roughly 39k GitHub stars.\n- Message templates can be modelled as custom nodes (for example, `{{guestName}}` placeholders), and villa descriptions get the formatting they need.\n\n**Trade-offs of Tiptap**\n- It is headless. You build the toolbar and UI yourself, which is more work than CKEditor's ready-made interface.\n- I did not check the peer-dependency range for React 19 on `@tiptap/react`. Confirm it with `npm ls` before committing.\n- Some extensions and cloud services are paid. I did not verify which ones, so check the pricing and license of any extension you plan to use.\n\n**CKEditor 5: strong features, but licensing is the blocker for closed-source commercial use**\n- The [ckeditor.com open-source page](https://ckeditor.com/wysiwyg-editor-open-source/) says it is dual-licensed under GPL 2+ or a commercial license, and the commercial license removes the GPL restrictions.\n- Third-party sites put the entry price at about $144/month, but I could not confirm that on the official pricing page. For example, [EditorStack](https://www.editorstack.cc/libraries/ckeditor) lists \"from $144/mo\" and notes that closed-source use needs a commercial license.\n- The [npm package](https://www.npmjs.com/package/@ckeditor/ckeditor5-react) is popular (about 265k weekly downloads) and actively maintained, with the [core repo](https://github.com/ckeditor/ckeditor5) last pushed 2026-12-31. Its license field reads \"SEE LICENSE IN LICENSE.md\".\n- I did not verify `ckeditor5-react`'s React 19 peer range.\n- Pick it if you want templates, comments and track changes built in and are prepared to pay. Otherwise the price and licensing overhead are hard to justify.\n\n**react-quill: avoid for React 19**\n- Its [npm package](https://www.npmjs.com/package/react-quill) was last published 2022-08-03 at version 2.0.0, even though it still has high download numbers.\n- Its [GitHub releases](https://github.com/react-quill/react-quill) stop at v1.1.0 from 2017.\n- Its peer range is React 16–18. One [issue report](https://github.com/zenoamaro/react-quill/issues/1037) says it crashes on React 19 because it calls `findDOMNode`, which React 19 removed.\n- A maintained fork, `react-quill-new`, is mentioned in that same thread and in [another migration issue](https://github.com/erasmusedwardobeth/3DInsights/issues/10), which says it declares React 16–19 support. I did not check its npm page myself, so verify it before relying on it.\n\n**Bottom line:** For a commercial React 19 app, choose Tiptap unless you specifically want CKEditor's built-in features and are budgeting for its commercial license. Avoid react-quill; if you must stay on Quill, evaluate `react-quill-new` first.",
+      "usage": {
+        "inputTokens": 29571,
+        "outputTokens": 2991,
+        "webSearches": 2
+      },
+      "latencyMs": 17657,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://github.com/ckeditor/ckeditor5",
+        "https://github.com/ckeditor/ckeditor5/releases/tag/v49.3.2",
+        "https://github.com/ueberdosis/tiptap",
+        "https://github.com/ueberdosis/tiptap/releases/tag/v3.35.4",
+        "https://github.com/react-quill/react-quill",
+        "https://github.com/react-quill/react-quill/releases/tag/v1.1.0",
+        "https://www.npmjs.com/package/@ckeditor/ckeditor5-react",
+        "https://github.com/ckeditor/ckeditor5-react.git",
+        "https://www.npmjs.com/package/react-quill",
+        "https://github.com/zenoamaro/react-quill.git",
+        "https://www.npmjs.com/package/@tiptap/react",
+        "https://ckeditor.com/wysiwyg-editor-open-source/",
+        "https://www.editorstack.cc/libraries/ckeditor",
+        "https://github.com/zenoamaro/react-quill/issues/1037",
+        "https://github.com/erasmusedwardobeth/3DInsights/issues/10"
+      ],
+      "cost": 0.0244526,
+      "links": [
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://ckeditor.com/wysiwyg-editor-open-source/",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.editorstack.cc/libraries/ckeditor",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@ckeditor/ckeditor5-react",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ckeditor/ckeditor5",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-quill",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/react-quill/react-quill",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/zenoamaro/react-quill/issues/1037",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/erasmusedwardobeth/3DInsights/issues/10",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    },
+    {
+      "id": "edit-01",
+      "variant": "adr",
+      "answer": "# Rich text editor for a React 19 commercial app\n\n- Status: proposed\n- Date: 2027-01-02\n\n## Context\n\nWe are building a commercial React 19 app with two rich-text needs: message templates that contain merge fields such as {{guest_name}}, and villa descriptions that may include images and embeds. We need an editor whose license allows closed-source commercial use, whose React wrapper installs cleanly on React 19, and whose content can be stored and sanitized safely. The candidates are CKEditor 5, react-quill (Quill 2), and Tiptap.\n\n## Options\n\n**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource [[1]](https://www.editorstack.cc/libraries/ckeditor). Cloud distribution always requires a commercial key [[2]](https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html), and self-hosted commercial use is arranged with sales after a 14-day trial [[1]](https://www.editorstack.cc/libraries/ckeditor). Its free tier allows up to 1,000 editor loads per month with limited features [[3]](https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md). Pricing sources conflict: one gives $144/mo for Essential and $289/mo for Professional [[4]](https://richtexteditor.com/compare/ckeditor), another gives a $144 base plus add-ons [[5]](https://eddyter.com/blogs/ckeditor-pricing-explained-2026).\n\n**react-quill (Quill 2).** The wrapper is MIT-licensed [[6]](https://www.npmjs.com/package/react-quill) and Quill core is BSD-3-Clause [[7]](https://github.com/slab/quill). The latest Quill release is from 2024-11-30 and the last push was 2025-07-25 [[7]](https://github.com/slab/quill), so it has been more than a year without a push. Quill stores content as Delta JSON and can also output HTML, and it has no built-in merge tags.\n\n**Tiptap (@tiptap/react).** The package is MIT-licensed, version 3.35.4, published 2026-12-31 [[8]](https://www.npmjs.com/package/@tiptap/react), and the repository was last pushed 2027-01-01 [[9]](https://github.com/ueberdosis/tiptap). Several former Pro extensions were open-sourced under MIT [[10]](https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap). Comments, Snapshots, and AI remain paid [[11]](https://github.com/ueberdosis/tiptap/discussions/2653). Merge tags can be built as typed inline nodes.\n\n## Decision\n\nWe choose **Tiptap (@tiptap/react)**, subject to confirming its React 19 peer range before we commit.\n\nThe deciding reasons:\n- The core and the extensions we need are MIT-licensed [[8]](https://www.npmjs.com/package/@tiptap/react)[[10]](https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap), so we avoid a per-product license for the core.\n- The package is actively maintained, with a release and push in the last week of 2026 and early 2027 [[8]](https://www.npmjs.com/package/@tiptap/react)[[9]](https://github.com/ueberdosis/tiptap).\n- Merge tags can be stored as typed JSON nodes, so {{guest_name}} is a node rather than a string pattern that has to be found and escaped later.\n\nDetails to get right:\n- The free plan has been removed and new users receive a time-limited trial [[12]](https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live). Budget for a paid plan. The vendor lists Start at $49/mo (500 documents), Team at $149/mo (5,000 documents), and Growth at $999/mo (50,000 documents) [[12]](https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live).\n- Paid extensions come from a private registry, so the build depends on vendor access.\n- If we store HTML, we sanitize it on save and on render.\n\n## Consequences\n\n**Easier:** Structured JSON makes template placeholders reliable to query, validate, and migrate. The MIT core avoids per-load fees for the basic editor.\n\n**Harder:** Merge-tag behavior, paste handling, and image or embed support need custom code. Paid extensions add vendor dependence. The repository has 982 open issues and pull requests [[9]](https://github.com/ueberdosis/tiptap), so we should expect to track upstream bugs.\n\n**Decide again when:**\n- The React 19 peer check fails.\n- Word or Google Docs paste fidelity becomes a main requirement, which would make CKEditor 5 worth its license cost.\n- Tiptap pricing changes or the trial ends without a workable plan.\n\n## Open points\n\n- The React 19 peer ranges for @tiptap/react, @ckeditor/ckeditor5-react, and react-quill have not been verified.\n- Tiptap prices conflict: third-party pages list Pro at $149 and Business at $999 [[12]](https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live). The vendor figures above should be confirmed before budgeting.\n- CKEditor 5 pricing is unverified, and its two sources disagree [[4]](https://richtexteditor.com/compare/ckeditor)[[5]](https://eddyter.com/blogs/ckeditor-pricing-explained-2026).\n- Bundle sizes and security advisories for all three packages are unchecked.\n\n## Sources\n\n1. [CKEditor 5 review: a finished editor with a GPL-or-commercial licence — EditorStack](https://www.editorstack.cc/libraries/ckeditor)\n2. [License key and activation](https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html)\n3. [ckeditor5/docs/getting-started/licensing/license-key-and-activation.md at master · ckeditor/ckeditor5 · GitHub](https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md)\n4. [CKEditor 5 Alternative - RichTextEditor vs CKEditor 5 (2026)](https://richtexteditor.com/compare/ckeditor)\n5. [CKEditor 5 Pricing 2026: Real Cost ($144-$10K+ Breakdown)](https://eddyter.com/blogs/ckeditor-pricing-explained-2026)\n6. [npmjs.com/package/react-quill](https://www.npmjs.com/package/react-quill)\n7. [github.com/slab/quill](https://github.com/slab/quill)\n8. [npmjs.com/package/@tiptap/react](https://www.npmjs.com/package/@tiptap/react)\n9. [github.com/ueberdosis/tiptap](https://github.com/ueberdosis/tiptap)\n10. [We’re open-sourcing more of Tiptap](https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap)\n11. [Add lifetime licence for Tiptap Pro · ueberdosis/tiptap · Discussion #2653 · GitHub](https://github.com/ueberdosis/tiptap/discussions/2653)\n12. [Tiptap’s new pricing model is live](https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live)\n",
+      "usage": {
+        "inputTokens": 59615,
+        "outputTokens": 14100,
+        "webSearches": 2
+      },
+      "latencyMs": 64826,
+      "stopReason": "end_turn",
+      "toolCalls": [
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "npm_package:done",
+        "github_repo:failed",
+        "github_repo:done",
+        "github_repo:done",
+        "github_repo:done",
+        "web_search:done",
+        "web_search:done",
+        "github_repo:failed"
+      ],
+      "citedPages": [],
+      "returnedUrls": [
+        "https://www.npmjs.com/package/react-quill",
+        "https://github.com/zenoamaro/react-quill.git",
+        "https://github.com/ueberdosis/tiptap",
+        "https://github.com/ueberdosis/tiptap/releases/tag/v3.35.4",
+        "https://github.com/slab/quill",
+        "https://github.com/slab/quill/releases/tag/v2.0.3",
+        "https://github.com/ckeditor/ckeditor5-react",
+        "https://github.com/ckeditor/ckeditor5-react/releases/tag/v12.0.0",
+        "https://www.npmjs.com/package/@ckeditor/ckeditor5-react",
+        "https://github.com/ckeditor/ckeditor5-react.git",
+        "https://www.npmjs.com/package/@tiptap/react",
+        "https://www.npmjs.com/package/quill",
+        "https://github.com/slab/quill.git",
+        "https://www.npmjs.com/package/ckeditor5",
+        "https://github.com/ckeditor/ckeditor5.git",
+        "https://www.editorstack.cc/libraries/ckeditor",
+        "https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html",
+        "https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md",
+        "https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap",
+        "https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live",
+        "https://richtexteditor.com/compare/ckeditor",
+        "https://eddyter.com/blogs/ckeditor-pricing-explained-2026",
+        "https://github.com/ueberdosis/tiptap/discussions/2653"
+      ],
+      "steps": [
+        {
+          "text": "{\"title\": \"Rich text editor for a React 19 commercial app\", \"question\": \"Which rich text editor should a commercial React 19 app use for message templates and villa descriptions: CKEditor 5, react-quill, or Tiptap?\", \"options\": [\"CKEditor 5 (@ckeditor/ckeditor5-react)\", \"react-quill (Quill 2)\", \"Tiptap (ProseMirror-based, @tiptap/react)\"], \"constraints\": [\"The project uses React 19.\", \"The editor is for message templates and villa descriptions.\", \"The project is commercial.\"], \"criteria\": [\"Is the license compatible with a commercial product, and what does the commercial or paid tier cost for the features needed?\", \"Does the editor work with React 19 without peer-dependency overrides or forked wrappers, and is it actively maintained?\", \"How well does each editor support custom inline placeholders or merge tags (for example {{guest_name}}) in templates, and how is that content stored and rendered safely?\", \"What output format does each editor produce (HTML, JSON, or Markdown), and how does that affect sanitization, search, and migration?\", \"How do the editors handle edge cases such as pasting from Word or Google Docs, images and embeds in villa descriptions, and bundle size?\", \"What is the migration path if the choice needs to change later, and how much custom code does each option need for the required features?\"], \"research\": [\"react-quill npm page and GitHub repository (zenoamaro/react-quill): latest version, React 19 peer dependency range, and recent release and commit activity\", \"CKEditor 5 licensing page (ckeditor.com/ckeditor-5/license) and the GPL versus commercial license terms, including current pricing and whether @ckeditor/ckeditor5-react supports React 19\", \"Tiptap licensing and pricing pages (tiptap.dev/pricing, tiptap.dev/docs/guides/licensing): which extensions are MIT versus Tiptap Pro, and current costs for commercial use\", \"Tiptap React 19 compatibility: @tiptap/react peer dependencies and release notes, and whether the v3 release has any breaking changes affecting templates or custom nodes\", \"Quill 2 release notes (quilljs.com) and the GitHub repository (slab/quill): maintenance status and known open issues with paste handling and custom blots\", \"Current bundle sizes for @ckeditor/ckeditor5-react, react-quill, and @tiptap/react (bundlephobia.com), and any known security advisories for each package (GitHub Advisory Database)\"]}",
+          "usage": {
+            "inputTokens": 561,
+            "outputTokens": 1261,
+            "webSearches": 0
+          },
+          "latencyMs": 6855
+        },
+        {
+          "text": "**Findings by option**\n\n**CKEditor 5 (@ckeditor/ckeditor5-react)**\n- License: the npm package says \"SEE LICENSE IN LICENSE.md\", and that file offers two options: GPL-2.0-or-later, or commercial terms from CKSource. (https://www.editorstack.cc/libraries/ckeditor, third-party page). One blog says LGPL v3, which conflicts with the vendor's GPL wording; I used the vendor version.\n- Vendor docs: The cloud-hosted distribution served via our CDN does not accept the 'GPL' key and always requires a commercial license key. (https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html)\n- Free tier: A free commercial plan with cloud distribution via CDN, including up to 1,000 editor loads per month and access to a limited set of features. (https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md)\n- Paid pricing (conflicting sources): a competitor page says Essential starts at $144/mo billed annually for 5,000 loads, Professional $289/mo, and a collaboration add-on $249/mo (https://richtexteditor.com/compare/ckeditor). Another blog lists a $144 base plus $99–$299 add-ons (https://eddyter.com/blogs/ckeditor-pricing-explained-2026). I did not read the vendor pricing page, so treat these figures as unverified.\n- Self-hosted commercial use: Self-hosted commercial use is arranged with sales after a 14-day trial. (https://www.editorstack.cc/libraries/ckeditor)\n- Package: @ckeditor/ckeditor5-react v12.0.0, published 2026-10-08, 265k weekly downloads (https://www.npmjs.com/package/@ckeditor/ckeditor5-react). Repo last pushed 2026-12-30, 468 stars, not archived (https://github.com/ckeditor/ckeditor5-react).\n- Bundle: 161.2 kB gzip for CKEditor 5, per a third-party listing; the build variant is not stated (https://www.editorstack.cc/libraries/ckeditor).\n- Not checked: React 19 peer range for the wrapper.\n- Merge fields/placeholders and output format: not researched (from memory, CKEditor outputs HTML and has a merge-fields feature, but I have not verified its license tier).\n\n**react-quill (Quill 2)**\n- react-quill 2.0.0, MIT, not deprecated, about 3.17M weekly downloads (https://www.npmjs.com/package/react-quill).\n- Quill core 2.0.3, BSD-3-Clause. Latest GitHub release is 2024-11-30; last push was 2025-07-25; 672 open issues and PRs; not archived (https://github.com/slab/quill). That is over a year without a push as of 2027-01-02.\n- The react-quill GitHub lookup failed twice (rate limit), so its React 19 peer range and commit activity are unverified.\n- Not checked: Quill 2 paste handling and custom blot issues.\n- From memory: Quill has no built-in merge-tag feature, so placeholders need a custom embed blot. It stores content as Delta JSON and can also output HTML, which means sanitizing HTML separately.\n\n**Tiptap (@tiptap/react)**\n- @tiptap/react 3.35.4, published 2026-12-31, MIT, about 33M weekly downloads (https://www.npmjs.com/package/@tiptap/react).\n- Repo: MIT, 39k stars, last pushed 2027-01-01, 982 open issues and PRs, not archived (https://github.com/ueberdosis/tiptap).\n- Free core: By the end of June, the company open-sourced several extensions previously in its paid \"Pro\" tier, released under the MIT license. The list includes Details, Emoji, DragHandle, FileHandler, InvisibleCharacters, Mathematics, TableOfContents, and UniqueID (https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap).\n- Paid tier: the vendor's blog lists Start at $49/mo (500 documents), Team at $149/mo (5,000 documents), and Growth at $999/mo (50,000 documents). It also states that the free plan is gone, and there is now a time-limited trial for new users. (https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live). Third-party pages give different plan prices (Pro $149; Business $999), so I used the vendor version.\n- Paid features: Paid plans focus on feature bundles such as Content AI, Conversion, Collaboration, and Documents. Comments, Snapshots, and AI extensions are also paid (https://github.com/ueberdosis/tiptap/discussions/2653).\n- Paid extensions come from a private registry, and a competitor page says the Pro License gives unlimited-in-time use after payment (https://domternal.dev/compare/tiptap-vs-domternal/, competitor page). The same page lists Collaboration and Hocuspocus as MIT, and Mention as free.\n- Not checked: @tiptap/react peer dependencies for React 19, v3 breaking changes for custom nodes, and bundle size.\n- From memory: Tiptap outputs HTML or JSON, and merge tags are typically built as a custom node or through the Mention extension.\n\n**Lookups that failed or were not done**\n- react-quill repo and React 19 peer range: rate-limited, not retrieved.\n- @ckeditor/ckeditor5-react React 19 peer range: not checked.\n- Bundle sizes (bundlephobia) and security advisories (GitHub Advisory Database) for all three: not checked.\n- Tiptap v3 breaking changes and Quill 2 paste or blot issues: not checked.\n- Paste from Word/Google Docs and image/embed handling for all three: not checked.",
+          "usage": {
+            "inputTokens": 51139,
+            "outputTokens": 7657,
+            "webSearches": 2
+          },
+          "latencyMs": 35169
+        },
+        {
+          "text": "**Recommendation: Tiptap (@tiptap/react).** Confirm its React 19 peer range before committing.\n\n**Why Tiptap**\n- **License:** The core is MIT. The vendor open-sourced several former Pro extensions under MIT [S12]. Features such as Comments, Snapshots, and AI are paid [S14].\n- **Cost:** The vendor blog lists Start at $49/mo (500 documents), Team at $149/mo (5,000 documents), and Growth at $999/mo (50,000 documents). The free plan has been removed and new users get a time-limited trial [S13]. Third-party pages give different prices (Pro $149, Business $999), so verify before budgeting.\n- **Maintenance:** @tiptap/react 3.35.4 was published 2026-12-31 with about 33M weekly downloads [S10]. The repository was last pushed 2027-01-01 [S11].\n- **Templates:** Merge tags are normally built as a custom inline node or with the Mention extension (from memory). A competitor page lists Mention as free, which is unverified. Because content is structured JSON, placeholders remain typed nodes rather than string patterns. HTML output still needs sanitizing.\n\n**Against Tiptap**\n- The React 19 peer range, v3 breaking changes for custom nodes, bundle size, and security advisories are unchecked.\n- Paid extensions come from a private registry, which adds vendor dependence.\n- The repository has 982 open issues and PRs [S11].\n\n**CKEditor 5**\n- **Strengths (from memory):** Mature merge-field support, strong Word paste handling, and enterprise support. These need verification against the current product.\n- **License:** Commercial closed-source use needs a commercial license. The package is GPL-or-commercial [S1]. Cloud distribution always requires a commercial key [S2]. Self-hosted commercial use is arranged with sales after a 14-day trial [S1].\n- **Free tier:** Up to 1,000 editor loads per month with limited features [S3].\n- **Price:** Sources conflict. One gives $144/mo for Essential, $289/mo for Professional, and $249/mo for collaboration [S4]. Another gives a $144 base plus $99–$299 add-ons [S5]. Both are unverified.\n- **Package:** v12.0.0 was published 2026-10-08 [S6]. The repository was pushed 2026-12-30 [S7]. The wrapper's React 19 peer range is unchecked.\n- **Bundle:** 161.2 kB gzip from a third-party listing, build variant unknown [S1].\n- **Choose it** if you need enterprise features and can fund a license.\n\n**react-quill (Quill 2)**\n- **License:** The wrapper is MIT [S8]. Quill core is BSD-3-Clause [S9].\n- **Maintenance:** Latest release 2024-11-30. Last push 2025-07-25. 672 open issues and PRs [S9]. That is over a year without a push.\n- **React 19:** The peer range was not retrieved.\n- **Templates (from memory):** No built-in merge tags, so you need a custom embed blot. Content is stored as Delta JSON, or as HTML that must be sanitized separately.\n- **Verdict:** Avoid for new commercial work unless you accept maintaining a fork.\n\n**What the findings do not answer**\n- React 19 peer ranges for all three wrappers.\n- Bundle sizes and security advisories for all three.\n- Paste from Word or Google Docs, and image or embed handling, for all three.\n- Tiptap v3 breaking changes for custom nodes.\n- CKEditor's current vendor pricing and merge-field support.\n- Quill 2 paste and blot issues.",
+          "usage": {
+            "inputTokens": 3254,
+            "outputTokens": 2824,
+            "webSearches": 0
+          },
+          "latencyMs": 11942
+        },
+        {
+          "text": "## Context\n\nWe are building a commercial React 19 app with two rich-text needs: message templates that contain merge fields such as {{guest_name}}, and villa descriptions that may include images and embeds. We need an editor whose license allows closed-source commercial use, whose React wrapper installs cleanly on React 19, and whose content can be stored and sanitized safely. The candidates are CKEditor 5, react-quill (Quill 2), and Tiptap.\n\n## Options\n\n**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource [S1]. Cloud distribution always requires a commercial key [S2], and self-hosted commercial use is arranged with sales after a 14-day trial [S1]. Its free tier allows up to 1,000 editor loads per month with limited features [S3]. Pricing sources conflict: one gives $144/mo for Essential and $289/mo for Professional [S4], another gives a $144 base plus add-ons [S5].\n\n**react-quill (Quill 2).** The wrapper is MIT-licensed [S8] and Quill core is BSD-3-Clause [S9]. The latest Quill release is from 2024-11-30 and the last push was 2025-07-25 [S9], so it has been more than a year without a push. Quill stores content as Delta JSON and can also output HTML, and it has no built-in merge tags.\n\n**Tiptap (@tiptap/react).** The package is MIT-licensed, version 3.35.4, published 2026-12-31 [S10], and the repository was last pushed 2027-01-01 [S11]. Several former Pro extensions were open-sourced under MIT [S12]. Comments, Snapshots, and AI remain paid [S14]. Merge tags can be built as typed inline nodes.\n\n## Decision\n\nWe choose **Tiptap (@tiptap/react)**, subject to confirming its React 19 peer range before we commit.\n\nThe deciding reasons:\n- The core and the extensions we need are MIT-licensed [S10][S12], so we avoid a per-product license for the core.\n- The package is actively maintained, with a release and push in the last week of 2026 and early 2027 [S10][S11].\n- Merge tags can be stored as typed JSON nodes, so {{guest_name}} is a node rather than a string pattern that has to be found and escaped later.\n\nDetails to get right:\n- The free plan has been removed and new users receive a time-limited trial [S13]. Budget for a paid plan. The vendor lists Start at $49/mo (500 documents), Team at $149/mo (5,000 documents), and Growth at $999/mo (50,000 documents) [S13].\n- Paid extensions come from a private registry, so the build depends on vendor access.\n- If we store HTML, we sanitize it on save and on render.\n\n## Consequences\n\n**Easier:** Structured JSON makes template placeholders reliable to query, validate, and migrate. The MIT core avoids per-load fees for the basic editor.\n\n**Harder:** Merge-tag behavior, paste handling, and image or embed support need custom code. Paid extensions add vendor dependence. The repository has 982 open issues and pull requests [S11], so we should expect to track upstream bugs.\n\n**Decide again when:**\n- The React 19 peer check fails.\n- Word or Google Docs paste fidelity becomes a main requirement, which would make CKEditor 5 worth its license cost.\n- Tiptap pricing changes or the trial ends without a workable plan.\n\n## Open points\n\n- The React 19 peer ranges for @tiptap/react, @ckeditor/ckeditor5-react, and react-quill have not been verified.\n- Tiptap prices conflict: third-party pages list Pro at $149 and Business at $999 [S13]. The vendor figures above should be confirmed before budgeting.\n- CKEditor 5 pricing is unverified, and its two sources disagree [S4][S5].\n- Bundle sizes and security advisories for all three packages are unchecked.",
+          "usage": {
+            "inputTokens": 4661,
+            "outputTokens": 2358,
+            "webSearches": 0
+          },
+          "latencyMs": 10714
+        }
+      ],
+      "cost": 0.0330115,
+      "links": [
+        {
+          "url": "https://www.editorstack.cc/libraries/ckeditor",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://richtexteditor.com/compare/ckeditor",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://eddyter.com/blogs/ckeditor-pricing-explained-2026",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-quill",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/slab/quill",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap/discussions/2653",
+          "status": "live",
+          "returned": true
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live",
+          "status": "live",
+          "returned": true
+        }
+      ]
+    }
+  ]
+}
