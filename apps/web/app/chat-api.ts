@@ -2,7 +2,7 @@ import { API_URL, DOCUMENT_KEY_HEADER, MAX_SENT_MESSAGES, REMAINING_HEADER, USER
 import { toFreeLimitError } from "./free-limit";
 import { readSSE } from "./sse";
 import { parseStreamEvent, type StreamEvent } from "./stream-event";
-import type { ChatMessageView, ProjectFact } from "./types";
+import type { AnswerKind, ChatMessageView, ProjectFact } from "./types";
 
 export interface ChatStreamResponse {
   /** Free answers left after this one; null when using the visitor's own key. */
@@ -11,6 +11,7 @@ export interface ChatStreamResponse {
 }
 
 export interface ChatContext {
+  kind: AnswerKind;
   /** The visitor's own provider key; empty for a free answer. */
   apiKey: string;
   /** Lets the answer search this browser's documents; null when there are none. */
@@ -23,9 +24,9 @@ export interface ChatContext {
 export async function openChatStream(
   history: ChatMessageView[],
   signal: AbortSignal,
-  { apiKey, documentKey, facts }: ChatContext,
+  { kind, apiKey, documentKey, facts }: ChatContext,
 ): Promise<ChatStreamResponse> {
-  const res = await fetch(`${API_URL}/chat`, {
+  const res = await fetch(`${API_URL}/${kind}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

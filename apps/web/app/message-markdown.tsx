@@ -22,7 +22,7 @@ export function MessageMarkdown({ text }: MessageMarkdownProps) {
 
 const MARKDOWN_CLASSES = [
   "space-y-3 break-words",
-  "[&_:is(h1,h2,h3,h4)]:font-semibold",
+  "[&_:is(h1,h2,h3,h4)]:font-semibold [&_h1]:text-xl [&_h2]:text-lg",
   "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:pl-5 [&_li]:my-1",
   "[&_code]:font-mono [&_code]:text-[.9em]",
   "[&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-border [&_pre]:p-3",

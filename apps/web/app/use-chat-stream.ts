@@ -4,7 +4,7 @@ import { FreeLimitError } from "./free-limit";
 import { readFacts } from "./project-facts";
 import { streamAnswer } from "./stream-answer";
 import type { FactEvent } from "./stream-event";
-import type { Chat, UsageState } from "./types";
+import type { AnswerKind, Chat, UsageState } from "./types";
 import type { ChatHistoryState } from "./use-chat-history";
 
 interface ChatStreamOptions extends Pick<ChatHistoryState, "save" | "update"> {
@@ -17,7 +17,7 @@ export interface ChatStream {
   chat: Chat;
   busy: boolean;
   usage: UsageState;
-  send: (text: string) => Promise<void>;
+  send: (text: string, kind: AnswerKind) => Promise<void>;
   stop: () => void;
   /** Opens a stored chat, or an empty one. Stops an answer that is still streaming. */
   show: (chat: Chat | null) => void;
@@ -35,19 +35,21 @@ export function useChatStream({ apiKey, hasDocuments, onFact, save, update }: Ch
   const stop = (): void => abortRef.current?.abort();
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  async function send(text: string): Promise<void> {
+  async function send(text: string, kind: AnswerKind): Promise<void> {
     if (busy) return;
     const question: Chat = { ...chat, updatedAt: Date.now(), messages: [...chat.messages, { role: "user", content: text }] };
     const abort = new AbortController();
     abortRef.current = abort;
     setBusy(true);
     save(question);
-    const context = { apiKey, documentKey: hasDocuments ? readDocumentKey() : null, facts: readFacts() };
+    const context = { kind, apiKey, documentKey: hasDocuments ? readDocumentKey() : null, facts: readFacts() };
     const answered = await streamAnswer(question, abort.signal, context, {
       onRemaining: (remaining) => setUsage({ remaining, limitReached: false }),
       onFact,
       onChange: (next) => setChat((shown) => (shown.id === next.id ? next : shown)),
-      onError: (err) => err instanceof FreeLimitError && setUsage({ remaining: 0, limitReached: true }),
+      onError: (err) => {
+        if (err instanceof FreeLimitError) setUsage({ remaining: err.remaining, limitReached: err.remaining === 0 });
+      },
     });
     update(answered);
     // After a switch another answer may be streaming already.

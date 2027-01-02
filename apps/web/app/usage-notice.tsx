@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ApiKeyForm } from "./api-key-form";
+import { ADR_COST_TEXT } from "./constants";
 import { LinkButton } from "./link-button";
 import type { UsageState } from "./types";
 
@@ -29,7 +30,7 @@ export function UsageNotice({ usage, hasKey, onSaveKey, onClearKey }: UsageNotic
     );
   }
 
-  const status = limitReached ? "No free answers left." : formatRemaining(remaining);
+  const status = limitReached ? "No free answers left." : `${formatRemaining(remaining)} ${ADR_COST_TEXT}`;
   return (
     <div className="mb-2 text-xs text-muted">
       {status}{" "}

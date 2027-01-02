@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * Mirror of `StreamEvent` in packages/llm/src/types.ts and `FactEvent` in apps/api/src/types.ts
- * (web must not import packages).
- * Change both, plus the SSE route, in the same commit.
+ * Mirror of `StreamEvent` in packages/llm/src/types.ts and `FactEvent` in apps/api/src/types.ts and
+ * `StepEvent` in packages/agents/src/types.ts (web must not import packages).
+ * Change them, plus the SSE route, in the same commit.
  */
 export const StreamEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("text"), delta: z.string() }),
@@ -22,6 +22,13 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
     // Missing while the web app is deployed before the API.
     excerpt: z.string().nullable().default(null),
   }),
+  // Any step name is accepted: one this page does not know is shown by its name.
+  z.object({
+    type: z.literal("step"),
+    step: z.string(),
+    status: z.enum(["running", "done", "failed"]),
+    detail: z.string().nullable(),
+  }),
   z.object({ type: z.literal("fact"), id: z.string(), text: z.string(), replacesId: z.string().nullable() }),
   z.object({
     type: z.literal("done"),
@@ -35,6 +42,7 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
 
 export type StreamEvent = z.infer<typeof StreamEventSchema>;
 export type FactEvent = Extract<StreamEvent, { type: "fact" }>;
+export type StepEvent = Extract<StreamEvent, { type: "step" }>;
 export type DoneEvent = Extract<StreamEvent, { type: "done" }>;
 
 const KNOWN_TYPES: ReadonlySet<string> = new Set(StreamEventSchema.options.map((o) => o.shape.type.value));

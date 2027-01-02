@@ -1,7 +1,7 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
 
 export const INTRO_TEXT =
-  "Ask a technical decision. Answers check npm, GitHub and the web when facts may have changed, and link their sources. Add a PDF or text file to ask about it too.";
+  "Ask a technical decision. Answers check npm, GitHub and the web when facts may have changed, and link their sources. Add a PDF or text file to ask about it too. Write ADR researches the question step by step and turns it into a decision record.";
 export const INPUT_PLACEHOLDER = "e.g. SignalR or Socket.io for chat?";
 export const PENDING_TEXT = "…";
 export const SOURCES_LABEL = "Sources";
@@ -16,6 +16,21 @@ export const TOOL_ACTIVITY_BY_NAME: Record<string, string> = {
   web_search: "Searching the web…",
   search_documents: "Reading your documents…",
 };
+/** Same as ADR_ANSWER_COST in apps/api/src/constants.ts. */
+export const ADR_ANSWER_COST = 2;
+export const ADR_COST_TEXT = `An ADR uses ${ADR_ANSWER_COST}.`;
+export const WRITE_ADR_TEXT = "Write ADR";
+/** Keys are the step names the API sends. */
+export const STEP_LABELS: Record<string, string> = {
+  plan: "Plan",
+  research: "Research",
+  compare: "Compare",
+  write: "Write",
+};
+export const STEPS_LABEL = "Steps of the ADR";
+export const ADR_FILE_NAME = "adr";
+export const COPIED_TEXT_MS = 2_000;
+export const ADR_TRUNCATED_TEXT = "This ADR was cut off at the length limit, so its last part is missing.";
 /** `stopReason` value meaning the model ran out of output tokens. */
 export const TRUNCATED_STOP_REASON = "max_tokens";
 export const TRUNCATED_TEXT = "This answer was cut off at the length limit. Ask StackVerdict to continue to get the rest.";
@@ -28,6 +43,8 @@ export const API_KEY_HELP =
   "Your key is kept in this browser tab only (sessionStorage) and sent to the StackVerdict API with each question. It is never stored or logged on the server.";
 export const DAILY_LIMIT_TEXT =
   "Today's free demo answers are used up. Add your own Anthropic API key to keep going, or come back tomorrow.";
+export const ADR_LIMIT_TEXT =
+  `An ADR uses ${ADR_ANSWER_COST} free answers and you have fewer left. Ask a normal question, add your own Anthropic API key, or come back in`;
 export const VISITOR_LIMIT_TEXT = "You've used your free answers. Add your own Anthropic API key to keep going, or come back in";
 
 /** Same as in apps/api/src/constants.ts. */

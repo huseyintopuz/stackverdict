@@ -6,6 +6,9 @@ const StoredMessage: z.ZodType<ChatMessageView> = z.object({
   role: z.enum(["user", "assistant"]),
   content: z.string(),
   meta: z.string().optional(),
+  steps: z
+    .array(z.object({ step: z.string(), status: z.enum(["running", "done", "failed"]), detail: z.string().nullable() }))
+    .optional(),
   sources: z.array(z.object({ url: z.url({ protocol: /^https?$/ }), title: z.string() })).optional(),
   passages: z
     .array(z.object({ title: z.string(), page: z.number().nullable(), quote: z.string().nullable(), excerpt: z.string().nullable() }))

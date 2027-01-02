@@ -16,6 +16,17 @@ export interface MessagePassage {
   excerpt: string | null;
 }
 
+/** A chat answer, or an ADR written in several steps. */
+export type AnswerKind = "chat" | "adr";
+
+/** One step of writing an ADR. */
+export interface MessageStep {
+  step: string;
+  status: "running" | "done" | "failed";
+  /** A short result, e.g. the options that are compared. */
+  detail: string | null;
+}
+
 /** One chat turn as the UI renders it. */
 export interface ChatMessageView {
   role: ChatRole;
@@ -23,6 +34,8 @@ export interface ChatMessageView {
   meta?: string;
   /** What the assistant is doing between text; shown only while it streams. */
   activity?: string;
+  /** The steps of an ADR; missing for a chat answer. */
+  steps?: MessageStep[];
   /** Web pages the answer cites. */
   sources?: MessageSource[];
   /** Pages of the visitor's documents the answer cites. */

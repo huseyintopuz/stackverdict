@@ -65,9 +65,9 @@ test("empty and oversized files are refused before they are sent", () => {
 
 test("a question carries the document key only when there are documents", async (t) => {
   const { headers } = mockFetch(t, () => new Response(""));
-  await openChatStream([], signal, { apiKey: "", documentKey: null, facts: [] });
+  await openChatStream([], signal, { kind: "chat", apiKey: "", documentKey: null, facts: [] });
   assert.equal(headers().has(DOCUMENT_KEY_HEADER), false);
-  await openChatStream([], signal, { apiKey: "", documentKey: KEY, facts: [] });
+  await openChatStream([], signal, { kind: "chat", apiKey: "", documentKey: KEY, facts: [] });
   assert.equal(headers().get(DOCUMENT_KEY_HEADER), KEY);
 });
 

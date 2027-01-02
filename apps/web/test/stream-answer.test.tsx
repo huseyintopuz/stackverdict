@@ -4,7 +4,7 @@ import { MAX_SENT_MESSAGES } from "../app/constants";
 import { streamAnswer } from "../app/stream-answer";
 import type { Chat, ChatMessageView } from "../app/types";
 
-const context = { apiKey: "", documentKey: null, facts: [] };
+const context = { kind: "chat" as const, apiKey: "", documentKey: null, facts: [] };
 const noop = (): void => {};
 const callbacks = { onRemaining: noop, onFact: noop, onChange: noop, onError: noop };
 const question: Chat = { id: "1", updatedAt: 1, messages: [{ role: "user", content: "q" }] };
