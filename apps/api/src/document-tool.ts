@@ -3,6 +3,7 @@ import type { DocumentHit, DocumentStore } from "@stackverdict/db";
 import { EmbeddingError } from "@stackverdict/documents";
 import type { LLMTool, Passage } from "@stackverdict/llm";
 import { DOCUMENT_TOOL_NAME, MAX_DOCUMENT_QUERIES, MAX_FALLBACK_PASSAGES, MAX_PASSAGES, PASSAGES_PER_QUERY } from "./constants.js";
+import { toOwnerHash } from "./owner-hash.js";
 import type { DocumentDeps } from "./types.js";
 
 const Input = z.object({
@@ -12,6 +13,14 @@ const Input = z.object({
     .max(MAX_DOCUMENT_QUERIES)
     .describe("What to look for, each as a short question or phrase. Put everything you need into one call."),
 });
+
+/** Only for visitors with documents: an extra tool costs tokens on every answer. */
+export async function findDocumentTool(key: string | undefined, documents: DocumentDeps | undefined): Promise<LLMTool | null> {
+  const ownerHash = toOwnerHash(key);
+  if (!documents || !ownerHash) return null;
+  const titles = (await documents.store.list(ownerHash)).map(({ title }) => title);
+  return titles.length ? createDocumentTool(documents, ownerHash, titles) : null;
+}
 
 /** Lets the model search one visitor's documents. The owner is fixed here, never chosen by the model. */
 export function createDocumentTool(

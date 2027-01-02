@@ -1,4 +1,5 @@
 import type { Context, Hono } from "hono";
+import type { StepEvent } from "@stackverdict/agents";
 import type { DocumentStore } from "@stackverdict/db";
 import type { Embedder } from "@stackverdict/documents";
 import type { LLMProvider, LLMTool, StreamEvent } from "@stackverdict/llm";
@@ -15,8 +16,8 @@ export interface FactEvent {
   replacesId: string | null;
 }
 
-/** Everything the chat stream can carry. */
-export type ChatEvent = StreamEvent | FactEvent;
+/** Everything the streams of /chat and /adr can carry. Only /adr sends steps. */
+export type ChatEvent = StreamEvent | FactEvent | StepEvent;
 
 /** What document uploads need; built in compose.ts. */
 export interface DocumentDeps {

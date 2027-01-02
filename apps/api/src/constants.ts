@@ -4,6 +4,9 @@ export const VISITOR_WINDOW_MS = 24 * 60 * 60 * 1000;
 /** Hard ceiling on free answers across all visitors per UTC day — caps the bill (ADR 0005). */
 export const FREE_ANSWERS_PER_DAY = 20;
 
+/** Free answers one ADR counts as: it makes four requests, with the same number of web searches (ADR 0008). */
+export const ADR_ANSWER_COST = 2;
+
 /** Web searches per answer; each costs $0.01, far more than the answer's tokens (ADR 0005). */
 export const MAX_WEB_SEARCHES_PER_ANSWER = 2;
 

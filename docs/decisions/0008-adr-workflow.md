@@ -27,6 +27,10 @@ equally convincing whether it is real or not.
   become `[S1]`, `[S2]`, …; the later steps see only these. While the ADR is written, known numbers turn
   into links and a source list is added at the end. Every other link, URL or number is removed.
 - **The ADR is a separate action.** The normal chat stays as it is: most questions do not need four steps.
+- **One ADR counts as two free answers.** It has the same cap of 2 web searches as a chat answer, and those
+  are most of the cost. Both are reserved together or not at all, from the same counters, so the daily cap
+  on the bill (ADR 0005) does not change. They are given back only if the run fails before its first step is
+  done.
 - **Nothing is stored.** A run lives inside one request, without a checkpointer. LangSmith tracing would
   send questions to a third party, so it is not configured.
 

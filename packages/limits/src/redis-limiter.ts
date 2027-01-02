@@ -27,25 +27,25 @@ export class RedisUsageLimiter implements UsageLimiter {
     this.keyPrefix = KEY_PREFIXES[name];
   }
 
-  async reserve(visitorId: string): Promise<ReserveResult> {
+  async reserve(visitorId: string, count = 1): Promise<ReserveResult> {
     const { perVisitor, perDay, windowMs } = this.limits;
     const now = this.clock();
     const keys = [`${this.keyPrefix}:visitor:${visitorId}`, `${this.keyPrefix}:day:${utcDay(now)}`];
-    const member = `${now}-${randomUUID()}`;
-    const args = [now, windowMs, perVisitor, perDay, member, DAY_KEY_TTL_SECONDS];
-    const [reserved, value, oldest] = toNumbers(await this.redis.eval<typeof args, unknown>(RESERVE_SCRIPT, keys, args));
+    const members = Array.from({ length: count }, () => `${now}-${randomUUID()}`);
+    const args = [now, windowMs, perVisitor, perDay, DAY_KEY_TTL_SECONDS, ...members];
+    const [reserved, value, remaining = 0, freeing = now] = toNumbers(await this.redis.eval<typeof args, unknown>(RESERVE_SCRIPT, keys, args));
 
     if (reserved === 1) {
-      return { status: "reserved", remaining: value ?? 0, release: async () => this.release(keys, member) };
+      return { status: "reserved", remaining: value ?? 0, release: async () => this.release(keys, members) };
     }
     if (value === 1) {
-      return { status: "limited", scope: "visitor", retryAfterSeconds: Math.ceil(((oldest ?? now) + windowMs - now) / 1000) };
+      return { status: "limited", scope: "visitor", remaining, retryAfterSeconds: Math.ceil((freeing + windowMs - now) / 1000) };
     }
-    return { status: "limited", scope: "daily", retryAfterSeconds: secondsUntilUtcMidnight(now) };
+    return { status: "limited", scope: "daily", remaining, retryAfterSeconds: secondsUntilUtcMidnight(now) };
   }
 
-  private async release(keys: string[], member: string): Promise<void> {
-    await this.redis.eval<string[], unknown>(RELEASE_SCRIPT, keys, [member]);
+  private async release(keys: string[], members: string[]): Promise<void> {
+    await this.redis.eval<string[], unknown>(RELEASE_SCRIPT, keys, members);
   }
 }
 

@@ -1,37 +1,43 @@
 import type { Context } from "hono";
 import { streamSSE, type SSEStreamingApi } from "hono/streaming";
-import type { LLMProvider, StreamChatInput, Usage } from "@stackverdict/llm";
+import type { LLMProvider, Usage } from "@stackverdict/llm";
+import type { OpenAccess } from "./answer-access.js";
 import { MEMORY_TIMEOUT_MS } from "./constants.js";
 import { findNewFacts } from "./project-memory.js";
 import type { ChatBody } from "./schemas.js";
 import type { ChatEvent } from "./types.js";
 
-export type AnswerInput = Pick<StreamChatInput, "system" | "messages" | "tools" | "webSearch">;
+/** Starts the answer. Must end soon after the signal stops it. */
+type Answer = (signal: AbortSignal) => AsyncIterable<ChatEvent>;
 
 interface AnswerOptions {
   body: ChatBody;
-  /** Runs if the provider errors before any output. */
-  onFailure?: () => Promise<void>;
+  /** Free answers are given back if it fails before any output. */
+  access: OpenAccess;
 }
 
-/** Pipes provider events to SSE. Facts about the project are looked for at the same time. */
-export function streamAnswer(c: Context, provider: LLMProvider, input: AnswerInput, { body, onFailure }: AnswerOptions): Response {
+/** Pipes the events of a chat answer or an ADR to SSE. Facts about the project are looked for at the same time. */
+export function streamAnswer(c: Context, answer: Answer, { body, access }: AnswerOptions): Response {
   return streamSSE(c, async (stream) => {
     const abort = new AbortController();
     stream.onAbort(() => abort.abort());
-    const remembering = body.facts ? sendNewFacts(stream, provider, body, abort.signal) : undefined;
+    const remembering = body.facts ? sendNewFacts(stream, access.provider, body, abort.signal) : undefined;
     let hasOutput = false;
 
-    for await (const event of provider.streamChat({ ...input, signal: abort.signal })) {
-      // A tool call counts too: the tokens for it are already spent.
-      if (event.type === "text" || event.type === "tool") hasOutput = true;
-      if (event.type === "error" && !hasOutput && !abort.signal.aborted) await onFailure?.();
+    for await (const event of answer(abort.signal)) {
+      if (isOutput(event)) hasOutput = true;
+      if (event.type === "error" && !hasOutput && !abort.signal.aborted) await access.release();
       // The browser shows what the whole answer used, so both requests have to be finished.
       const usage = event.type === "done" ? addUsage(event.usage, await remembering) : undefined;
       await send(stream, event.type === "done" && usage ? { ...event, usage } : event);
     }
     await remembering;
   });
+}
+
+/** A tool call or a finished step counts too: the tokens for it are already spent. */
+function isOutput(event: ChatEvent): boolean {
+  return event.type === "text" || event.type === "tool" || (event.type === "step" && event.status === "done");
 }
 
 /** Sends each fact as soon as it is found and returns what the request used. */

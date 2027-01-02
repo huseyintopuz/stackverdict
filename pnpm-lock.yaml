@@ -20,6 +20,9 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@5.0.1)
+      '@stackverdict/agents':
+        specifier: workspace:*
+        version: link:../../packages/agents
       '@stackverdict/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -167,6 +170,10 @@ importers:
       '@upstash/redis':
         specifier: ^1.41.1
         version: 1.41.1
+    devDependencies:
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
 
   packages/llm:
     dependencies:
