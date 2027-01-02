@@ -3,7 +3,7 @@
  * links that open, links that really came from a tool, and fresh facts with a known answer.
  * Week 6 adds an LLM judge for coverage and red flags.
  *
- * Usage: pnpm eval [--limit 5] [--ids mob-03,pay-01] [--dataset v0|fresh|documents] [--tools] [--documents] [--variant name]
+ * Usage: pnpm eval [--limit 5] [--ids mob-03,pay-01] [--dataset v1|v0|fresh|documents] [--tools] [--documents] [--variant name]
  * `LLM_PROVIDER=mock pnpm eval ...` tests the runner without API spend.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -64,7 +64,7 @@ for (const search of searches.values()) await search.close();
 
 await mkdir(new URL("./results/", import.meta.url), { recursive: true });
 const out = new URL(`./results/${runId}.json`, import.meta.url);
-await writeFile(out, JSON.stringify({ runId, variant, results }, null, 2));
+await writeFile(out, JSON.stringify({ runId, variant, dataset: datasetPath, results }, null, 2));
 
 const facts = results.filter((r) => r.correct !== null);
 const webSearches = results.reduce((sum, r) => sum + r.usage.webSearches, 0);

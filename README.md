@@ -65,7 +65,7 @@ Planned for v1.0: parallel researchers and a verifier,
 
 ## Evals
 
-[`evals/dataset.v0.yaml`](evals/dataset.v0.yaml) holds 20 decisions taken from real
+[`evals/dataset.v1.yaml`](evals/dataset.v1.yaml) holds 20 decisions taken from real
 production work: real-time messaging, booking concurrency, payments in Turkey,
 Next.js → Astro migration, Expo vs bare React Native, and more. Each item lists what a
 correct answer must cover and **red flags** — factually wrong claims that fail the item.

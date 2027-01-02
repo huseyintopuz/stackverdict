@@ -28,11 +28,21 @@ const one = (...values: string[]): Accepted => ({ values, needsAll: false });
 const respond = (status: number): typeof fetch => async () => new Response(null, { status });
 
 test("all datasets are valid and their ids are unique", async () => {
-  const files = ["../dataset.v0.yaml", "../dataset.fresh.v0.yaml", "../dataset.documents.v0.yaml"];
+  const files = ["../dataset.v1.yaml", "../dataset.fresh.v0.yaml", "../dataset.documents.v0.yaml"];
   const texts = await Promise.all(files.map((f) => readFile(new URL(f, import.meta.url), "utf8")));
   const questions = texts.flatMap((text) => z.array(Question).parse(parse(text)));
   assert.equal(questions.length, 33);
   assert.equal(new Set(questions.map((q) => q.id)).size, 33);
+});
+
+test("v1 has the questions of v0, each checked against official pages", async () => {
+  const [v0 = [], v1 = []] = await Promise.all(
+    ["../dataset.v0.yaml", "../dataset.v1.yaml"].map(async (f) =>
+      z.array(Question).parse(parse(await readFile(new URL(f, import.meta.url), "utf8"))),
+    ),
+  );
+  assert.deepEqual(v1.map(({ id, question }) => [id, question]), v0.map(({ id, question }) => [id, question]));
+  for (const { id, sources, verified } of v1) assert.ok(verified && sources.length, id);
 });
 
 test("URLs are found inside Markdown, once each, without trailing punctuation", () => {

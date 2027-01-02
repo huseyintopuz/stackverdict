@@ -1,6 +1,6 @@
 # Evals
 
-`dataset.v0.yaml` — 20 technical decisions taken from real production work
+`dataset.v1.yaml` — 20 technical decisions taken from real production work
 (booking platforms, omnichannel CRM, rental calendars, Expo apps).
 
 Each item has:
@@ -10,7 +10,20 @@ Each item has:
 | `must_cover` | points a correct answer has to address |
 | `must_cite` | source types that should back the answer |
 | `red_flags` | factually wrong claims — asserting one fails the item |
-| `verified` | `false` until checked against current official docs |
+| `sources` | official pages that confirm the factual points |
+| `verified` | `true` when the factual points were found in `sources` |
+
+**v0 → v1.** All runs up to v0.5 used `dataset.v0.yaml`, which was never checked and is kept unchanged. For v1, Claude
+compared every factual point with the official pages on 2027-01-02. Points of engineering judgement, such as "time to
+market vs control", have no source. Six questions changed:
+
+- rt-02: SignalR now has an opt-in stateful reconnect, so "never replays" became "not by default".
+- df-01: the old point gave TanStack Query credit for devtools and persistence, which SWR has too.
+- mob-01: new point, Notifee and react-native-encrypted-storage are archived.
+- be-01: Supabase replaces the `service_role` key with secret keys.
+- book-01: "no guest details" became "no full guest details". The Airbnb and Booking.com pages only speak of blocked
+  dates, so this point is the least certain one.
+- cal-01: virtual rendering added as an example for performance.
 
 Verdicts are deliberately not fixed: most stack decisions depend on context, so we
 grade reasoning, coverage and factual accuracy instead of a single "right" library.

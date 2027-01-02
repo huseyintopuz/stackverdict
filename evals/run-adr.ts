@@ -21,7 +21,8 @@ const MAX_COST_PER_QUESTION = 0.06;
 const { values } = parseArgs({ args: process.argv.slice(2).filter((arg) => arg !== "--"), options: { ids: { type: "string" }, budget: { type: "string" } } });
 const ids = z.string({ error: "--ids is required" }).parse(values.ids).split(",");
 const budget = z.coerce.number().positive().default(0.15).parse(values.budget);
-const dataset = z.array(Question).parse(parse(await readFile(new URL("./dataset.v0.yaml", import.meta.url), "utf8")));
+const datasetPath = "./dataset.v1.yaml";
+const dataset = z.array(Question).parse(parse(await readFile(new URL(datasetPath, import.meta.url), "utf8")));
 const llm = createProviderFromEnv();
 const tools = createTools({ githubToken: process.env.GITHUB_TOKEN });
 
@@ -53,5 +54,5 @@ for (const id of ids) {
 const runId = `${new Date().toISOString().replace(/[:.]/g, "-")}_adr`;
 await mkdir(new URL("./results/", import.meta.url), { recursive: true });
 const out = new URL(`./results/${runId}.json`, import.meta.url);
-await writeFile(out, JSON.stringify({ runId, results }, null, 2));
+await writeFile(out, JSON.stringify({ runId, dataset: datasetPath, results }, null, 2));
 console.log(`\n$${spent.toFixed(4)} spent → ${out.pathname}`);

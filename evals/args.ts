@@ -1,12 +1,12 @@
 import { parseArgs } from "node:util";
 import { z } from "zod";
 
-const DATASETS = { v0: "./dataset.v0.yaml", fresh: "./dataset.fresh.v0.yaml", documents: "./dataset.documents.v0.yaml" };
+const DATASETS = { v1: "./dataset.v1.yaml", v0: "./dataset.v0.yaml", fresh: "./dataset.fresh.v0.yaml", documents: "./dataset.documents.v0.yaml" };
 
 const Args = z.object({
   limit: z.coerce.number().int().positive().default(Infinity),
   ids: z.string().transform((s) => s.split(",").map((id) => id.trim()).filter(Boolean)).optional(),
-  dataset: z.enum(["v0", "fresh", "documents"]).default("v0"),
+  dataset: z.enum(["v1", "v0", "fresh", "documents"]).default("v1"),
   tools: z.boolean().default(false),
   documents: z.boolean().default(false),
   variant: z.string().regex(/^[\w-]+$/).optional(),

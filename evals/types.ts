@@ -27,6 +27,8 @@ export const Question = z.object({
   document: z.string().regex(/^[\w-]+\.md$/).optional(),
   /** Pages of it the answer has to cite. */
   expected_pages: z.array(z.number().int().positive()).optional(),
+  /** Official pages that confirm the factual points. */
+  sources: z.array(z.url({ protocol: /^https$/ })).default([]),
   verified: z.boolean(),
 });
 export type Question = z.infer<typeof Question>;

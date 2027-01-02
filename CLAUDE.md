@@ -33,7 +33,7 @@ packages/
   tools/              # Read-only lookups for the model: npm, GitHub (ADR 0005)
   documents/          # Uploaded files: text, chunks, embeddings (ADR 0006)
   agents/             # ADR workflow: plan → research → compare → write, LangGraph.js (ADR 0008)
-evals/                # dataset.v0.yaml + run.ts; results/ is git-ignored
+evals/                # dataset.v1.yaml + run.ts; results/ is git-ignored
 docs/
   ROADMAP.md          # Weekly layers and "done when" criteria
   decisions/          # ADRs for this repo (NNNN-kebab-title.md)
@@ -169,7 +169,7 @@ Turkish is never used in code (no `geceSayisi`, `dovizLabel`). The only exceptio
 
 ## Evals & Decisions
 - Any change to prompts, the provider or (later) agents must be followed by `pnpm eval --limit 3` and a note of score · cost · latency in the PR.
-- `evals/dataset.v0.yaml` items are versioned data: don't edit an item's meaning in place — add a new item or bump the dataset version.
+- `evals/dataset.v1.yaml` items are versioned data: don't edit an item's meaning in place — add a new item or bump the dataset version.
 - Architecture-level changes (new package, new vendor, new datastore, framework adoption) require an ADR in `docs/decisions/` using the existing format (Status · Date · Context · Decision · Consequences).
 - Each roadmap week ends with a working deploy, an eval run, a demo and a tagged release (`v0.x`).
 
