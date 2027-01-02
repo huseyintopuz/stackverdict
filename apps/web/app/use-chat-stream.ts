@@ -3,7 +3,15 @@ import { applyStreamEvent } from "./apply-stream-event";
 import { openChatStream } from "./chat-api";
 import { readDocumentKey } from "./document-key";
 import { FreeLimitError } from "./free-limit";
+import { readFacts } from "./project-facts";
+import type { FactEvent } from "./stream-event";
 import type { ChatMessageView, UsageState } from "./types";
+
+interface ChatStreamOptions {
+  apiKey: string;
+  hasDocuments: boolean;
+  onFact: (event: FactEvent) => void;
+}
 
 export interface ChatStream {
   messages: ChatMessageView[];
@@ -14,7 +22,7 @@ export interface ChatStream {
 }
 
 /** Chat history plus one streaming request at a time; aborts it on stop or unmount. */
-export function useChatStream(apiKey: string, hasDocuments: boolean): ChatStream {
+export function useChatStream({ apiKey, hasDocuments, onFact }: ChatStreamOptions): ChatStream {
   const [messages, setMessages] = useState<ChatMessageView[]>([]);
   const [busy, setBusy] = useState(false);
   const [usage, setUsage] = useState<UsageState>({ remaining: null, limitReached: false });
@@ -32,11 +40,14 @@ export function useChatStream(apiKey: string, hasDocuments: boolean): ChatStream
   const run = useCallback(
     async (history: ChatMessageView[], signal: AbortSignal) => {
       const documentKey = hasDocuments ? readDocumentKey() : null;
-      const { remaining, events } = await openChatStream(history, signal, { apiKey, documentKey });
+      const { remaining, events } = await openChatStream(history, signal, { apiKey, documentKey, facts: readFacts() });
       if (remaining !== null) setUsage({ remaining, limitReached: false });
-      for await (const event of events) patchLast((m) => applyStreamEvent(m, event));
+      for await (const event of events) {
+        if (event.type === "fact") onFact(event);
+        patchLast((m) => applyStreamEvent(m, event));
+      }
     },
-    [apiKey, hasDocuments, patchLast],
+    [apiKey, hasDocuments, onFact, patchLast],
   );
 
   const send = useCallback(

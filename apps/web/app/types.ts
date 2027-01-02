@@ -27,9 +27,17 @@ export interface ChatMessageView {
   sources?: MessageSource[];
   /** Pages of the visitor's documents the answer cites. */
   passages?: MessagePassage[];
+  /** Facts about the project saved during this answer. */
+  savedFacts?: string[];
   /** The model hit its token limit, so the answer is incomplete. */
   truncated?: boolean;
   error?: string;
+}
+
+/** Something the visitor said about their project, in their own words. */
+export interface ProjectFact {
+  id: string;
+  text: string;
 }
 
 /** An uploaded document as the UI shows it. */

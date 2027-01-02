@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DELETING_TEXT } from "./constants";
+import { RemoveButton } from "./remove-button";
 import type { DocumentView } from "./types";
 
 interface DocumentItemProps {
@@ -27,9 +28,7 @@ export function DocumentItem({ document: { id, title }, onRemove }: DocumentItem
           {DELETING_TEXT}
         </span>
       ) : (
-        <button type="button" onClick={handleRemove} aria-label={`Delete ${title}`} className="cursor-pointer px-1.5 text-base hover:text-danger">
-          ×
-        </button>
+        <RemoveButton name={title} onClick={() => void handleRemove()} />
       )}
     </li>
   );

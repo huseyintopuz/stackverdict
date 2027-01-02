@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 /**
- * Mirror of `StreamEvent` in packages/llm/src/types.ts (web must not import packages).
+ * Mirror of `StreamEvent` in packages/llm/src/types.ts and `FactEvent` in apps/api/src/types.ts
+ * (web must not import packages).
  * Change both, plus the SSE route, in the same commit.
  */
 export const StreamEventSchema = z.discriminatedUnion("type", [
@@ -21,6 +22,7 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
     // Missing while the web app is deployed before the API.
     excerpt: z.string().nullable().default(null),
   }),
+  z.object({ type: z.literal("fact"), id: z.string(), text: z.string(), replacesId: z.string().nullable() }),
   z.object({
     type: z.literal("done"),
     model: z.string(),
@@ -32,6 +34,7 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
 ]);
 
 export type StreamEvent = z.infer<typeof StreamEventSchema>;
+export type FactEvent = Extract<StreamEvent, { type: "fact" }>;
 export type DoneEvent = Extract<StreamEvent, { type: "done" }>;
 
 const KNOWN_TYPES: ReadonlySet<string> = new Set(StreamEventSchema.options.map((o) => o.shape.type.value));

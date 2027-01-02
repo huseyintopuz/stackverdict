@@ -13,6 +13,7 @@ export function applyStreamEvent(message: ChatMessageView, event: StreamEvent): 
     const { title, page, quote, excerpt } = event;
     return { ...message, passages: [...(message.passages ?? []), { title, page, quote, excerpt }] };
   }
+  if (event.type === "fact") return { ...message, savedFacts: [...(message.savedFacts ?? []), event.text] };
   if (event.type === "done") {
     return { ...message, meta: formatMeta(event), truncated: event.stopReason === TRUNCATED_STOP_REASON };
   }

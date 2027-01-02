@@ -1,4 +1,4 @@
-import { PENDING_TEXT, TRUNCATED_TEXT } from "./constants";
+import { PENDING_TEXT, SAVED_FACTS_LABEL, TRUNCATED_TEXT } from "./constants";
 import { MessageMarkdown } from "./message-markdown";
 import { MessageMeta } from "./message-meta";
 import { PassageList } from "./passage-list";
@@ -11,7 +11,7 @@ interface ChatMessageProps {
 }
 
 export function ChatMessage({ message, isStreaming }: ChatMessageProps) {
-  const { role, content, activity, sources, passages, error, meta, truncated } = message;
+  const { role, content, activity, sources, passages, savedFacts, error, meta, truncated } = message;
   const progress = isStreaming ? activity : undefined;
   return (
     <div className="border-b border-border py-3 leading-[1.55]">
@@ -20,6 +20,7 @@ export function ChatMessage({ message, isStreaming }: ChatMessageProps) {
       {role === "assistant" && content && <MessageMarkdown text={content} />}
       {passages && <PassageList passages={passages} />}
       {sources && <SourceList sources={sources} />}
+      {savedFacts && <MessageMeta text={`${SAVED_FACTS_LABEL} ${savedFacts.map((fact) => `“${fact}”`).join(", ")}`} />}
       {isStreaming && !content && !progress && PENDING_TEXT}
       {progress && <MessageMeta text={progress} />}
       {error && <MessageMeta text={error} isError />}

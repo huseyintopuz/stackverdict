@@ -15,6 +15,7 @@ export const TOOL_ACTIVITY_BY_NAME: Record<string, string> = {
   github_repo: "Checking GitHub…",
   web_search: "Searching the web…",
   search_documents: "Reading your documents…",
+  remember_project: "Saving to your project…",
 };
 /** `stopReason` value meaning the model ran out of output tokens. */
 export const TRUNCATED_STOP_REASON = "max_tokens";
@@ -47,3 +48,11 @@ export const DOCUMENTS_LOAD_ERROR_TEXT = "Your documents could not be loaded, so
 export const DOCUMENTS_UNAVAILABLE_TEXT = "Documents are not available right now.";
 export const UPLOAD_VISITOR_LIMIT_TEXT = "You have reached the upload limit of 10 files in 24 hours.";
 export const UPLOAD_DAILY_LIMIT_TEXT = "Today's uploads for this demo are used up. Please come back tomorrow.";
+
+/** Same limits as in apps/api/src/constants.ts; the API refuses a question with more. */
+export const MAX_FACTS = 20;
+export const MAX_FACT_CHARS = 200;
+export const FACTS_STORAGE_KEY = "stackverdict.projectFacts";
+export const FACTS_LABEL = "Your project";
+export const FACTS_HELP = "Kept in this browser and sent with every question. Delete what is wrong or outdated.";
+export const SAVED_FACTS_LABEL = "Saved to your project:";
