@@ -1,5 +1,5 @@
 import type { Usage } from "@stackverdict/llm";
-import type { LinkCheck } from "./types.js";
+import type { LinkCheck, SourceCheck, SourceVerdict } from "./types.js";
 
 export interface LinkSummary {
   total: number;
@@ -29,4 +29,15 @@ export function formatLinks({ total, live, dead, unknown, returned }: LinkSummar
 
 export function formatUsage({ inputTokens, outputTokens, webSearches }: Usage): string {
   return `${inputTokens}→${outputTokens} tok, ${webSearches} searches`;
+}
+
+export function countVerdicts(checks: SourceCheck[]): Record<SourceVerdict, number> {
+  const counts: Record<SourceVerdict, number> = { supports: 0, partly: 0, contradicts: 0, silent: 0, unreadable: 0 };
+  for (const { verdict } of checks) counts[verdict]++;
+  return counts;
+}
+
+export function formatVerdicts(counts: Record<SourceVerdict, number>): string {
+  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+  return `${total} linked claims: ${Object.entries(counts).map(([verdict, count]) => `${count} ${verdict}`).join(", ")}`;
 }

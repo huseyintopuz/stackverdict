@@ -79,3 +79,25 @@ export interface Verdict {
   /** Without a usable reply there is no grade, which is not the same as a low one. */
   error?: string;
 }
+
+/** A sentence of an answer and one page it links to. */
+export interface Claim {
+  url: string;
+  /** The sentence, with the place of the link marked. */
+  text: string;
+  /** What the same paragraph says before it. */
+  before: string;
+}
+
+/** `unreadable`: the page could not be opened, so nothing is known about the claim. */
+export type SourceVerdict = "supports" | "partly" | "contradicts" | "silent" | "unreadable";
+
+export interface SourceCheck extends Claim {
+  verdict: SourceVerdict;
+  /** The words of the page behind the verdict. */
+  quote: string;
+  /** What the page does not say, for `partly` and `contradicts`. */
+  problem: string;
+  /** The judge gave a quote that is not on the page; its verdict was replaced by `silent`. */
+  unproven: boolean;
+}

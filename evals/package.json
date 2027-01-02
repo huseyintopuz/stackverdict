@@ -8,6 +8,7 @@
     "run:memory": "tsx --env-file-if-exists=../.env run-memory.ts",
     "run:adr": "tsx --env-file-if-exists=../.env run-adr.ts",
     "run:judge": "tsx --env-file-if-exists=../.env run-judge.ts",
+    "run:sources": "tsx --env-file-if-exists=../.env run-sources.ts",
     "run:saving": "tsx --env-file-if-exists=../.env run-saving.ts",
     "check:links": "tsx check-links.ts",
     "test": "node --import tsx --test \"test/*.test.ts\"",

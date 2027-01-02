@@ -1,0 +1,443 @@
+{
+  "runId": "2027-01-02T18-54-39-588Z_sources",
+  "judge": "claude-haiku-5-5",
+  "results": [
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://blog.openreplay.com/tailwind-css-react-native-nativewind/",
+          "text": "A third-party guide also says v4 targets Tailwind 3, not 4 (OpenReplay [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.** The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm). The stable docs still describe v4.2.7 as the Tailwind 3 release (NativeWind v5 docs).",
+          "verdict": "supports",
+          "quote": "NativeWind v4 is the current production-ready version, targeting Tailwind CSS v3 — not v4.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "text": "The repo's development guide names 5.0.0-rc.1 as the published v5 target and says the stable v4 line is on a separate branch (GitHub DEVELOPMENT.md [THIS PAGE]).",
+          "before": "- **v5 is the Tailwind 4 path, but it is a release candidate.** The v5 docs describe it as a release candidate built on Tailwind v4 and react-native-css, and they say RC0 does not export the v4 `cssInterop` or `remapProps` functions (NativeWind v5 overview).",
+          "verdict": "supports",
+          "quote": "The published v5 target is Nativewind 5.0.0-rc.1 with exactly react-native-css 3.1.0-rc.1.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "The stable docs still describe v4.2.7 as the Tailwind 3 release (NativeWind v5 docs [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.** The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm).",
+          "verdict": "supports",
+          "quote": "For the stable Tailwind 3 release, see v4.2.7 docs .",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "The v5 docs describe it as a release candidate built on Tailwind v4 and react-native-css, and they say RC0 does not export the v4 `cssInterop` or `remapProps` functions (NativeWind v5 overview [THIS PAGE]).",
+          "before": "- **v5 is the Tailwind 4 path, but it is a release candidate.**",
+          "verdict": "supports",
+          "quote": "Nativewind v5 is a release candidate using Tailwind CSS v4 and react-native-css.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "MIT license (GitHub [THIS PAGE]).",
+          "before": "- **The repo is active.** It is not archived and was last pushed on 2026-12-31.",
+          "verdict": "supports",
+          "quote": "MIT license",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/tailwindcss",
+          "text": "The latest tailwindcss on npm is 4.3.5, MIT, not deprecated (npm [THIS PAGE]).",
+          "before": "- **Tailwind itself.**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.3.5\",\"publishedAt\":\"2026-11-06T15:16:02.164Z\",\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.2.7\",\"publishedAt\":\"2026-09-14T22:51:19.095Z\",\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [other page][THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 .",
+          "verdict": "supports",
+          "quote": "\"latestRelease\":{\"tag\":\"nativewind@4.2.7\",\"publishedAt\":\"2026-09-14T22:50:33Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "**Easier:** We stay on a stable, MIT-licensed release [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "text": "This is the supported stable line, which targets Tailwind v3 [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.**",
+          "verdict": "contradicts",
+          "quote": "This is Nativewind v5 (main branch), targeting Tailwind CSS v4 .",
+          "problem": "This page is the v5 main branch targeting Tailwind v4; the stable Tailwind v3 line is on the v4 branch.",
+          "unproven": false
+        },
+        {
+          "url": "https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility",
+          "text": "A third-party page reports that Tailwind 4 silently produces no styles with v2 [THIS PAGE], but we have not confirmed this.",
+          "before": "**Stay on NativeWind v2 with Tailwind 3, tokens separate.** This works today. We found no official maintenance or end-of-life statement for v2, so its support horizon is unverified.",
+          "verdict": "partly",
+          "quote": "Higher versions may cause 'process(css).then(cb)' errors.",
+          "problem": "The page does not name Tailwind 4 or say it silently produces no styles. It only says higher versions may cause errors.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [THIS PAGE][other page].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 .",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.2.7\",\"publishedAt\":\"2026-09-14T22:51:19.095Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "**Easier:** We stay on a stable, MIT-licensed release [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5/core-concepts/tailwindcss",
+          "text": "The RC uses CSS-first `@theme` [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 . Tailwind 4 needs the v5 release candidate, which is not stable .",
+          "verdict": "supports",
+          "quote": "CSS-first configuration : Theming is done via @theme blocks in CSS instead of tailwind.config.js",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5/core-concepts/tailwindcss",
+          "text": "On native, only utilities that React Native's style engine supports apply [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 . Tailwind 4 needs the v5 release candidate, which is not stable . The RC uses CSS-first `@theme` . RC0 drops the v4 `cssInterop` and `remapProps` functions .",
+          "verdict": "supports",
+          "quote": "On native, Nativewind applies the subset that React Native's style engine supports.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "Stable v4 does not support Tailwind 4 [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today.",
+          "verdict": "supports",
+          "quote": "For the stable Tailwind 3 release, see v4.2.7 docs .",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "Tailwind 4 needs the v5 release candidate, which is not stable [THIS PAGE][other page].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 .",
+          "verdict": "supports",
+          "quote": "Nativewind v5 is a release candidate using Tailwind CSS v4 and react-native-css.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "RC0 drops the v4 `cssInterop` and `remapProps` functions [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 . Tailwind 4 needs the v5 release candidate, which is not stable . The RC uses CSS-first `@theme` .",
+          "verdict": "supports",
+          "quote": "Nativewind RC0 does not export the v4 cssInterop or remapProps functions.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 . The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed .",
+          "verdict": "supports",
+          "quote": "NativeWind v4 has transitioned away from using a Babel plugin to a jsxImportSource transform.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "Layouts that use `rem` may shift [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 . The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed . The Babel plugin is replaced by a jsxImportSource transform, and `styled` has no migration path .",
+          "verdict": "supports",
+          "quote": "your app might appear smaller due to the scale change from the static 16px to 14",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "- Remove `styled` usages and rewrite them with the new API [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "There are two reasons for the removal of styled() . ... While the new APIs enablePropRemap / enableCSSInterop serve similar purposes, you should be using them significantly less than styled()",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://v2.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "- Audit `rem`-based layouts and check them on device [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Now, the default rem value is set to 14, aligning with <Text /> default.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5/core-concepts/functions-and-directives",
+          "text": "Tailwind 4 reads `@theme` blocks, so web can consume CSS tokens directly [THIS PAGE].",
+          "before": "**Drop NativeWind and share tokens through a neutral pipeline.**",
+          "verdict": "supports",
+          "quote": "@theme Define design tokens (colors, spacing, fonts, etc.)",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://uniwind.dev/vs-nativewind",
+          "text": "Tailwind 4 needs the v5 release candidate, which is not stable [other page][THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 4.** This is not shippable today. Stable v4 does not support Tailwind 4 .",
+          "verdict": "supports",
+          "quote": "NativeWind v4 requires Tailwind v3. v5 (release candidate) targets v4.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://uniwind.dev/vs-nativewind",
+          "text": "A competitor page claims the RC dropped bare React Native support [THIS PAGE].",
+          "before": "- The v5 stable date and peer dependencies are unverified.",
+          "verdict": "supports",
+          "quote": "NativeWind v5 (release candidate) dropped bare React Native support. v4 supports it.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.uniwind.dev/migration-from-nativewind",
+          "text": "Uniwind is Tailwind 4-only and drops the Babel preset [THIS PAGE], but it is not on our list and is unverified.",
+          "before": "**Drop NativeWind and share tokens through a neutral pipeline.** Tailwind 4 reads `@theme` blocks, so web can consume CSS tokens directly . Native would need its own values, and every className would be rewritten.",
+          "verdict": "supports",
+          "quote": "Uniwind supports Tailwind 4 only",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://fixdevs.com/blog/nativewind-not-working/",
+          "text": "- A third-party guide says v4 needs react-native-reanimated [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "v4 also requires react-native-reanimated to be installed (even if you don't use animations directly) because the transition utilities lean on it.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "Without it, the useColorScheme setters throw [THIS PAGE].",
+          "before": "- Set `darkMode: 'dark'` in tailwind.config.js.",
+          "verdict": "supports",
+          "quote": "setColorScheme and toggleColorScheme will throw an error unless darkMode: 'dark' is set in your tailwind.config.js",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/blog/announcement-nativewind-v4",
+          "text": "- Check the divide and spacing utilities, which were missing at v4 launch [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "The divide- and spacing- utilities will be unavailable at the launch of v4 and will be re-added in a future version.",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+          "text": "They say it has no active maintainers [THIS PAGE] and recommend migrating existing apps to a framework or a build tool such as Vite.",
+          "before": "**Why not stay on CRA:** The React team has deprecated it.",
+          "verdict": "supports",
+          "quote": "since Create React App currently has no active maintainers, and there are many existing frameworks that solve these problems already, we’ve decided to deprecate Create React App",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/reactjs/react.dev/pull/7624/files",
+          "text": "It still works in maintenance mode [THIS PAGE], but you'd be building on a dead-end toolchain.",
+          "before": "**Why not stay on CRA:** The React team has deprecated it. They say it has no active maintainers and recommend migrating existing apps to a framework or a build tool such as Vite.",
+          "verdict": "supports",
+          "quote": "Create React App will continue working in maintenance mode",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/vitejs/vite",
+          "text": "The vitejs/vite [THIS PAGE] repo was pushed to on 2026-12-31, and the latest release is 8.4.6 [other page] (MIT).",
+          "before": "- Vite is actively maintained.",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2026-12-31T02:52:33Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://nextjs.org/docs/app/building-your-application/upgrading/from-create-react-app",
+          "text": "- Next.js is a full framework with its own routing, and the React docs point CRA users to its CRA migration guide [THIS PAGE].",
+          "before": "",
+          "verdict": "partly",
+          "quote": "you aren’t yet leveraging Next.js features like server-side rendering or file-based routing",
+          "problem": "Page never says the React docs point CRA users to this guide; it only shows Next.js's own routing.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/vite",
+          "text": "The vitejs/vite [other page] repo was pushed to on 2026-12-31, and the latest release is 8.4.6 [THIS PAGE] (MIT).",
+          "before": "- Vite is actively maintained.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"8.4.6\",\"publishedAt\":\"2026-12-24T05:15:29.329Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/next",
+          "text": "Next is healthy too, with next [THIS PAGE] at 16.5.3 (MIT), but health isn't the deciding factor here.",
+          "before": "- Its main benefits (server rendering, server components, and server-side data handling) solve problems you don't have. Your hosting is static files plus a small Express server, so Next would add a Node rendering layer you don't need.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"16.5.3\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/create-react-app",
+          "text": "The npm registry still shows create-react-app [THIS PAGE] as not deprecated (latest 5.1.0, published February 2025), which conflicts with the React team's notice.",
+          "before": "**Why not stay on CRA:** The React team has deprecated it. They say it has no active maintainers and recommend migrating existing apps to a framework or a build tool such as Vite. It still works in maintenance mode, but you'd be building on a dead-end toolchain.",
+          "verdict": "supports",
+          "quote": "\"deprecated\":false,\"weeklyDownloads\":30397",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://github.com/vitejs/vite",
+          "text": "The repository was pushed on 2026-12-31 [THIS PAGE].",
+          "before": "**Migrate to Vite, keeping the SPA model and react-router v6.** Vite builds the same static bundle we already host and leaves react-router untouched. The latest release is 8.4.6, under MIT, and it needs Node ^20.19.0 or >=22.12.0 .",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2026-12-31T02:52:33Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/vite",
+          "text": "The latest release is 8.4.6, under MIT, and it needs Node ^20.19.0 or >=22.12.0 [THIS PAGE].",
+          "before": "**Migrate to Vite, keeping the SPA model and react-router v6.** Vite builds the same static bundle we already host and leaves react-router untouched.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"8.4.6\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/vite",
+          "text": "- Update CI to Node ^20.19.0 or >=22.12.0 to match Vite 8.4.6 [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"engines\":{\"node\":\"^20.19.0 || >=22.12.0\"}",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://vercel-next-js.mintlify.app/app/guides/static-exports",
+          "text": "With `output: 'export'`, it generates static HTML for each route [THIS PAGE], but the static export cannot run Express.",
+          "before": "**Migrate to Next.js, either with static export or a Node server.** Next 16.5.3 is MIT and needs Node >=20.9.0 .",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://vercel-next-js.mintlify.app/app/guides/static-exports",
+          "text": "Route Handlers support only GET in that mode [THIS PAGE].",
+          "before": "**Migrate to Next.js, either with static export or a Node server.** Next 16.5.3 is MIT and needs Node >=20.9.0 . With `output: 'export'`, it generates static HTML for each route , but the static export cannot run Express. It also rejects rewrites, which we would need for API proxying .",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/next",
+          "text": "Next 16.5.3 is MIT and needs Node >=20.9.0 [THIS PAGE].",
+          "before": "**Migrate to Next.js, either with static export or a Node server.**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"16.5.3\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+          "text": "The React team recommends Vite as one of the build-tool paths for existing apps [THIS PAGE].",
+          "before": "**Migrate to Vite, keeping the SPA model and react-router v6.** Vite builds the same static bundle we already host and leaves react-router untouched. The latest release is 8.4.6, under MIT, and it needs Node ^20.19.0 or >=22.12.0 . The repository was pushed on 2026-12-31 .",
+          "verdict": "supports",
+          "quote": "For existing apps, these guides will help you migrate to a build tool:\nVite Create React App migration guide",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+          "text": "The React team has deprecated it because it has no active maintainers [THIS PAGE].",
+          "before": "**Stay on Create React App.** react-scripts 5.0.1 was last published on 2022-04-12 , and its repository was last pushed on 2025-02-15 .",
+          "verdict": "supports",
+          "quote": "since Create React App currently has no active maintainers, and there are many existing frameworks that solve these problems already, we’ve decided to deprecate Create React App.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://asepalazhari.com/blog/nextjs-output-export-dynamic-route-generatestaticparams",
+          "text": "It also rejects rewrites, which we would need for API proxying [THIS PAGE].",
+          "before": "**Migrate to Next.js, either with static export or a Node server.** Next 16.5.3 is MIT and needs Node >=20.9.0 . With `output: 'export'`, it generates static HTML for each route , but the static export cannot run Express.",
+          "verdict": "supports",
+          "quote": "lists Dynamic Routes without generateStaticParams() as unsupported, along with rewrites, redirects, headers, Proxy, Server Actions, and the default image loader.",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

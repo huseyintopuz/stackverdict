@@ -1,0 +1,1760 @@
+{
+  "runId": "2027-01-02T18-53-23-304Z_sources",
+  "judge": "claude-haiku-5-5",
+  "results": [
+    {
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "id": "cal-01",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://fullcalendar.io/pricing",
+          "text": "The FullCalendar pricing page [THIS PAGE] lists Premium from $480 with timeline and resource views, for 1–10 developers, with renewal at 50% off.",
+          "before": "- Its timeline is a Premium feature, not part of the MIT core.",
+          "verdict": "supports",
+          "quote": "Starting at $480\nTimeline and resource views\nEmail support, 2 tickets a month\n1–10 developers, renew at 50%",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-calendar",
+          "text": "- It is MIT-licensed [THIS PAGE] with about 1.25M weekly downloads, and it is free for commercial use.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\",\"deprecated\":false,\"weeklyDownloads\":1248422",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+          "text": "- The resource-timeline package [THIS PAGE] is listed under a custom license (\"SEE LICENSE IN LICENSE.md\"), not MIT.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"SEE LICENSE IN LICENSE.md\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/fullcalendar/fullcalendar",
+          "text": "The FullCalendar repo [THIS PAGE] had its latest release (v7.2.0) and last push on 2026-12-17, with about 20.9k stars.",
+          "before": "- The core is actively maintained.",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2026-12-17T03:22:00Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://app.unpkg.com/@fullcalendar/resource-timeline@5.9.0/files/LICENSE.md",
+          "text": "Its UNPKG license file [THIS PAGE] (an older version) says the package is tri-licensed: commercial, CC BY-NC-ND, or GPLv3.",
+          "before": "- The resource-timeline package is listed under a custom license (\"SEE LICENSE IN LICENSE.md\"), not MIT.",
+          "verdict": "supports",
+          "quote": "FullCalendar Scheduler is tri-licensed, meaning you must choose one of three licenses to use . Here is a summary of those licenses:",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/bigcalendar/react-big-calendar",
+          "text": "The GitHub repo [THIS PAGE] last pushed on 2026-06-01, about seven months before today.",
+          "before": "- Maintenance looks slower.",
+          "verdict": "partly",
+          "quote": "\"lastPushAt\":\"2026-06-01T02:34:37Z\"",
+          "problem": "The page gives the last push date but not the \"about seven months before today\" gap, which depends on today's date.",
+          "unproven": false
+        },
+        {
+          "url": "https://coreui.io/compare/best-react-scheduler-components/",
+          "text": "- Its resources prop [THIS PAGE] exists, but as far as I know its resource view puts resources in columns within a day or week view.",
+          "before": "",
+          "verdict": "partly",
+          "quote": "react-big-calendar has a resources prop",
+          "problem": "The page does not say resources appear as columns within a day or week view; it only says resourceGroupingLayout switches between resource-then-day and day-then-resource.",
+          "unproven": false
+        },
+        {
+          "url": "https://coreui.io/compare/best-react-scheduler-components/",
+          "text": "Both are third-party summaries from CoreUI [THIS PAGE].",
+          "before": "- Bryntum Scheduler Community is reported to be MIT and to provide a resource timeline, and DayPilot Lite is reported as Apache-2.0 with a horizontal timeline.",
+          "verdict": "supports",
+          "quote": "Bryntum Scheduler Community is a resource timeline",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-12-13-710Z_adr-first-prompts.json",
+      "id": "cal-01",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/react",
+          "text": "The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 [THIS PAGE][other page].",
+          "before": "- **FullCalendar with the resource timeline (Premium).**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"7.2.0\",\"publishedAt\":\"2026-12-17T03:24:19.426Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/react",
+          "text": "It is the only option checked that gives a native one-row-per-resource timeline on an actively maintained MIT core [THIS PAGE][other page]. react-big-calendar has no such feature [other page].",
+          "before": "Choose FullCalendar with the Premium resource timeline, conditional on verifying the license.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "Page only shows the React wrapper's version, license and publish date; nothing on timeline features or other options checked.",
+          "unproven": true
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/core",
+          "text": "The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 [other page][THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"7.2.0\",\"publishedAt\":\"2026-12-17T03:23:26.277Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+          "text": "The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked [THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 .",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"6.1.22\",\"publishedAt\":\"2026-10-16T02:26:13.643Z\",\"license\":\"SEE LICENSE IN LICENSE.md\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@fullcalendar/resource-timeline",
+          "text": "- The resource-timeline package's version must match core's, so check compatibility before pinning [THIS PAGE].",
+          "before": "",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page says nothing about core's version or that the resource-timeline version must match it.",
+          "unproven": false
+        },
+        {
+          "url": "https://tastefulkit.com/ui-libraries/b16ea32b-f586-4277-8009-95a7c3258f6d/",
+          "text": "Another gives USD 480 for one developer and USD 720 for two [THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked . The timeline is a Premium feature, and the MIT edition does not include it . Prices conflict. One source gives $480 for 1–10 developers .",
+          "verdict": "supports",
+          "quote": "Premium — 1 developer\nUSD 480.00 · one-time",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n",
+          "text": "The timeline is a Premium feature, and the MIT edition does not include it [other page][THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked .",
+          "verdict": "supports",
+          "quote": "FullCalendar Standard (MIT) omits the Timeline / resource timeline view",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://dev.to/yichokd/how-react-resource-timeline-schedulers-are-licensed-in-2026-and-what-1-5-10-developers-pay-5a3n",
+          "text": "A third gives $1,560 for 5 developers and $2,400 for 10 [THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked . The timeline is a Premium feature, and the MIT edition does not include it . Prices conflict. One source gives $480 for 1–10 developers . Another gives USD 480 for one developer and USD 720 for two .",
+          "verdict": "supports",
+          "quote": "FullCalendar Premium uses a one-time perpetual commercial purchase with built-in volume discounts: $480 for 1 developer, $720 for 2 developers (25% off), $1,560 for 5 developers (35% off), and $2,400 for 10 developers (50% off)",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://simplecalendarjs.com/blog/best-javascript-scheduler",
+          "text": "The timeline is a Premium feature, and the MIT edition does not include it [THIS PAGE][other page].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked .",
+          "verdict": "supports",
+          "quote": "The timeline view, vertical resource view and printer-friendly rendering are Premium",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://simplecalendarjs.com/blog/best-javascript-scheduler",
+          "text": "One source gives $480 for 1–10 developers [THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked . The timeline is a Premium feature, and the MIT edition does not include it . Prices conflict.",
+          "verdict": "supports",
+          "quote": "Premium from $480 for 1–10 developers",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://simplecalendarjs.com/blog/best-javascript-scheduler",
+          "text": "Sources disagree on whether an agency needs a separate license per client project [THIS PAGE][other page].",
+          "before": "- Cost scales with developer seats.",
+          "verdict": "supports",
+          "quote": "The license is per client: an agency needs a separate Premium license for each client project.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/bigcalendar/react-big-calendar",
+          "text": "It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars [other page][THIS PAGE].",
+          "before": "- **react-big-calendar with a resource-row extension.**",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\",\"latestRelease\":{\"tag\":\"v1.20.0\",\"publishedAt\":\"2026-06-01T02:34:57Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://roseram.com/reviews/scams/fullcalendar-scam-review",
+          "text": "A free evaluation does not permit commercial production use [other page][THIS PAGE].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked . The timeline is a Premium feature, and the MIT edition does not include it . Prices conflict. One source gives $480 for 1–10 developers . Another gives USD 480 for one developer and USD 720 for two . A third gives $1,560 for 5 developers and $2,400 for 10 .",
+          "verdict": "supports",
+          "quote": "A free evaluation is not permission to use Premium in a commercial production site.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-calendar",
+          "text": "It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars [THIS PAGE][other page].",
+          "before": "- **react-big-calendar with a resource-row extension.**",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://bryntum.com/blog/react-fullcalendar-vs-big-calendar/",
+          "text": "A free evaluation does not permit commercial production use [THIS PAGE][other page].",
+          "before": "- **FullCalendar with the resource timeline (Premium).** The React wrapper and core are at 7.2.0, MIT, published 2026-12-17 . The resource-timeline package is at 6.1.22 with a non-standard license file, and its major version differs from core, so compatibility must be checked . The timeline is a Premium feature, and the MIT edition does not include it . Prices conflict. One source gives $480 for 1–10 developers . Another gives USD 480 for one developer and USD 720 for two . A third gives $1,560 for 5 developers and $2,400 for 10 .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page mentions free trials (FullCalendar's unlimited trial, Bryntum's 45-day trial) but never says they exclude commercial production use.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@bryntum/scheduler-community",
+          "text": "Bryntum Community is MIT at 8.0.4 [THIS PAGE], but commercial apps need an OEM subscription priced on request [other page].",
+          "before": "- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked.",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://coreui.io/compare/best-react-scheduler-components/",
+          "text": "The `resourceGroupingLayout` option does not appear to give one row per resource [THIS PAGE].",
+          "before": "- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars . It has no resource timeline . A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page only says resourceGroupingLayout switches grouping between resource-then-day and day-then-resource. It does not say the option fails to give one row per resource.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-big-schedule",
+          "text": "I found no maintained add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline [THIS PAGE][other page].",
+          "before": "- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars . It has no resource timeline . A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this. The `resourceGroupingLayout` option does not appear to give one row per resource .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page is npm registry metadata (name, version, license, downloads, repository) and says nothing about a resource timeline feature.",
+          "unproven": false
+        },
+        {
+          "url": "https://softwarefinder.com/collaboration-productivity-software/fullcalendar",
+          "text": "Sources disagree on whether an agency needs a separate license per client project [other page][THIS PAGE].",
+          "before": "- Cost scales with developer seats.",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://svar.dev/blog/best-react-calendars-for-event-scheduling/",
+          "text": "It has no resource timeline [THIS PAGE].",
+          "before": "- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page does not say react-big-calendar lacks a resource timeline; its react-big-calendar section is elided.",
+          "unproven": false
+        },
+        {
+          "url": "https://svar.dev/blog/best-react-calendars-for-event-scheduling/",
+          "text": "DHTMLX's resource timeline is in PRO, from $599, and React integration is from $1,299 [THIS PAGE].",
+          "before": "- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked. Bryntum Community is MIT at 8.0.4 , but commercial apps need an OEM subscription priced on request .",
+          "verdict": "supports",
+          "quote": "DHTMLX Scheduler | GPLv2 for JS Scheduler Standard Edition; PRO from $599; React integration from $1,299",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://svar.dev/blog/best-react-calendars-for-event-scheduling/",
+          "text": "It is the only option checked that gives a native one-row-per-resource timeline on an actively maintained MIT core [other page][other page]. react-big-calendar has no such feature [THIS PAGE].",
+          "before": "Choose FullCalendar with the Premium resource timeline, conditional on verifying the license.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page does not say react-big-calendar lacks a resource timeline or one-row-per-resource view.",
+          "unproven": false
+        },
+        {
+          "url": "https://dhtmlx.com/blog/best-react-scheduler-components-dhtmlx-bryntum-syncfusion-daypilot-fullcalendar/",
+          "text": "Bryntum Community is MIT at 8.0.4 [other page], but commercial apps need an OEM subscription priced on request [THIS PAGE].",
+          "before": "- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked.",
+          "verdict": "supports",
+          "quote": "For commercial apps, a subscription-based OEM license is required, the price of which is available upon request.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/planby",
+          "text": "Planby has a custom license whose terms were not checked [THIS PAGE].",
+          "before": "- **Custom grid on a general UI or grid library.** Not evaluated, because no general-purpose library was looked up. Commercial alternatives were checked. Bryntum Community is MIT at 8.0.4 , but commercial apps need an OEM subscription priced on request . DHTMLX's resource timeline is in PRO, from $599, and React integration is from $1,299 .",
+          "verdict": "supports",
+          "quote": "\"license\":\"Custom License\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/fullcalendar/fullcalendar",
+          "text": "It is the only option checked that gives a native one-row-per-resource timeline on an actively maintained MIT core [other page][THIS PAGE]. react-big-calendar has no such feature [other page].",
+          "before": "Choose FullCalendar with the Premium resource timeline, conditional on verifying the license.",
+          "verdict": "partly",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "The page does not mention a resource timeline or one-row-per-resource view; it only confirms the MIT license and recent activity.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/fullcalendar/fullcalendar",
+          "text": "The repository was last pushed 2026-12-17 [THIS PAGE].",
+          "before": "**Easier:** A native timeline and an active codebase.",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2026-12-17T03:22:00Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://exa.ai/exapedia/react-fullcalendar-libraries",
+          "text": "- Core needs the temporal-polyfill peer dependency [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Runs on\ntemporal-polyfill, installed as a peer dependency",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ansulagrawal/react-big-schedule",
+          "text": "I found no maintained add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline [other page][THIS PAGE].",
+          "before": "- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars . It has no resource timeline . A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this. The `resourceGroupingLayout` option does not appear to give one row per resource .",
+          "verdict": "supports",
+          "quote": "a resource timeline, drag and drop, event sources",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ansulagrawal/react-big-schedule",
+          "text": "It has about 2,268 weekly downloads, and its virtualization claim is the vendor's own [THIS PAGE].",
+          "before": "- **react-big-calendar with a resource-row extension.** It is MIT, at 1.20.0, published 2026-06-01, with 8,765 stars . It has no resource timeline . A request for one (issue #1844) was closed as \"not planned\". The findings give no source number for this. The `resourceGroupingLayout` option does not appear to give one row per resource . I found no maintained add-on on npm, though I did not search npm by name. react-big-schedule does provide a resource timeline .",
+          "verdict": "partly",
+          "quote": "Scheduling 10,000+ events stays smooth: once a scheduler has more than 50 rows or 500 events, only the rows, columns and events near the viewport are mounted (virtual rendering)",
+          "problem": "The page gives no weekly download count (about 2,268).",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "form-01",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/formik",
+          "text": "- Formik's latest release is 2.4.9, published on npm [THIS PAGE] in November 2025, and its GitHub repo [other page] has not been pushed since that date.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"2.4.9\",\"publishedAt\":\"2025-11-10T17:02:05.434Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik",
+          "text": "- Formik's latest release is 2.4.9, published on npm [other page] in November 2025, and its GitHub repo [THIS PAGE] has not been pushed since that date.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2025-11-10T17:02:06Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "text": "Formik did get React 19 fixes in 2.4.8 and 2.4.9 (see the release notes quoted in this PR [other page]), but the original maintainer said he had not maintained it since 2020 (Jared Palmer's post [THIS PAGE]).",
+          "before": "- Formik's latest release is 2.4.9, published on npm in November 2025, and its GitHub repo has not been pushed since that date.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page is only a JavaScript-disabled notice; it does not contain Jared Palmer's post or any claim about maintenance since 2020.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/mikemtdev/Portfolios/pull/19",
+          "text": "Formik did get React 19 fixes in 2.4.8 and 2.4.9 (see the release notes quoted in this PR [THIS PAGE]), but the original maintainer said he had not maintained it since 2020 (Jared Palmer's post [other page]).",
+          "before": "- Formik's latest release is 2.4.9, published on npm in November 2025, and its GitHub repo has not been pushed since that date.",
+          "verdict": "supports",
+          "quote": "fix: jsx ref for react 19",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/zod",
+          "text": "- Zod is at 4.6.7 on npm [THIS PAGE], MIT licensed.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.6.7\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik/issues/4039",
+          "text": "An earlier issue [THIS PAGE] asked whether the project was still maintained.",
+          "before": "- Formik's latest release is 2.4.9, published on npm in November 2025, and its GitHub repo has not been pushed since that date. Formik did get React 19 fixes in 2.4.8 and 2.4.9 (see the release notes quoted in this PR), but the original maintainer said he had not maintained it since 2020 (Jared Palmer's post).",
+          "verdict": "supports",
+          "quote": "Is the project still maintained? (The last merge was a year ago, and there are React 19 incompatibilities.)",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/yup",
+          "text": "- Yup is at 1.7.1 (npm [THIS PAGE]), last published in September 2025.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"1.7.1\",\"publishedAt\":\"2025-09-21T13:59:55.107Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tomodahinata.com/en/blog/react-hook-form-vs-formik-vs-tanstack-form-comparison-guide",
+          "text": "- Secondary blogs (not verified against the maintainers) describe Formik as in maintenance mode and not recommended for new work, e.g. this comparison [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Formik is not recommended for new adoption. Maintenance is sluggish",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/react-hook-form/react-hook-form/releases/tag/v7.95.0",
+          "text": "- React Hook Form is active: version 7.95.0 was released on 31 December 2026 [THIS PAGE], and it has about 45k GitHub stars and roughly 59M weekly npm downloads.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "We're kicking off 2027 with a massive React Hook Form release",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "form-01",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/formik",
+          "text": "Formik 2.4.9 was published on 2025-11-10 and is not deprecated [THIS PAGE].",
+          "before": "**Formik + Yup.**",
+          "verdict": "supports",
+          "quote": "\"publishedAt\":\"2025-11-10T17:02:05.434Z\",\"license\":\"Apache-2.0\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "text": "Version 2.4.8 added React 19 support [THIS PAGE][other page].",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "Page is only an X login/JavaScript notice; it says nothing about Formik 2.4.8 or React 19 support.",
+          "unproven": false
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "text": "However, the maintainer has said he has not maintained Formik since 2020 [THIS PAGE].",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated . Version 2.4.8 added React 19 support .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "Page does not mention Formik, the maintainer, or any maintenance history since 2020.",
+          "unproven": false
+        },
+        {
+          "url": "https://x.com/jaredpalmer/status/1986851141645443151",
+          "text": "The maintainer has stepped away [THIS PAGE], there are known React 19 issues [other page], and a third-party source reports maintenance mode [other page].",
+          "before": "We choose React Hook Form with Zod. The deciding factor is Formik's maintenance state.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "Page contains no statement that the maintainer stepped away from Formik.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/mikemtdev/Portfolios/pull/19",
+          "text": "Version 2.4.8 added React 19 support [other page][THIS PAGE].",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated .",
+          "verdict": "supports",
+          "quote": "Replace JSX.IntrinsicElements with React.JSX.IntrinsicElements for React 19 compatibility.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/yup",
+          "text": "Yup 1.7.1 has about 11.5M weekly downloads [THIS PAGE].",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated . Version 2.4.8 added React 19 support . However, the maintainer has said he has not maintained Formik since 2020 . An open issue from September 2025 reports React 19 incompatibilities, including types . A 2026 blog says Formik is in maintenance mode , but we could not confirm this on a Formik-owned page.",
+          "verdict": "supports",
+          "quote": "\"weeklyDownloads\":11485357",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik/issues/4039",
+          "text": "An open issue from September 2025 reports React 19 incompatibilities, including types [THIS PAGE].",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated . Version 2.4.8 added React 19 support . However, the maintainer has said he has not maintained Formik since 2020 .",
+          "verdict": "supports",
+          "quote": "Formik doesn’t seem to work properly with React 19 (types and some other bugs have been reported by other developers).",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/jaredpalmer/formik/issues/4039",
+          "text": "The maintainer has stepped away [other page], there are known React 19 issues [THIS PAGE], and a third-party source reports maintenance mode [other page].",
+          "before": "We choose React Hook Form with Zod. The deciding factor is Formik's maintenance state.",
+          "verdict": "supports",
+          "quote": "Formik doesn’t seem to work properly with React 19 (types and some other bugs have been reported by other developers).",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/zod",
+          "text": "Zod 4.6.7 was published on 2026-10-12 [THIS PAGE][other page].",
+          "before": "**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads . Its repository was last pushed on 2027-01-02 . A 2026 blog calls it the default choice for new React projects .",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.6.7\",\"publishedAt\":\"2026-10-12T16:29:37.778Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-hook-form",
+          "text": "React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads [THIS PAGE].",
+          "before": "**React Hook Form + Zod.**",
+          "verdict": "supports",
+          "quote": "\"publishedAt\":\"2026-12-31T22:48:57.769Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-hook-form",
+          "text": "React Hook Form is far more widely used [THIS PAGE] and is actively maintained [other page].",
+          "before": "We choose React Hook Form with Zod. The deciding factor is Formik's maintenance state. The maintainer has stepped away , there are known React 19 issues , and a third-party source reports maintenance mode .",
+          "verdict": "supports",
+          "quote": "\"weeklyDownloads\":59298029",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/libphonenumber-js",
+          "text": "**Shared parts.** libphonenumber-js 1.13.19 [THIS PAGE] and react-phone-number-input 3.4.18 [other page] can handle phone input with either option. react-day-picker 10.0.3 [other page] is a calendar component, not a form field, so it must be wired into the form.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"1.13.19\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/react-hook-form/react-hook-form",
+          "text": "Its repository was last pushed on 2027-01-02 [THIS PAGE].",
+          "before": "**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads .",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2027-01-02T10:53:10Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/react-hook-form/react-hook-form",
+          "text": "React Hook Form is far more widely used [other page] and is actively maintained [THIS PAGE].",
+          "before": "We choose React Hook Form with Zod. The deciding factor is Formik's maintenance state. The maintainer has stepped away , there are known React 19 issues , and a third-party source reports maintenance mode .",
+          "verdict": "partly",
+          "quote": "\"lastPushAt\":\"2027-01-02T10:53:10Z\"",
+          "problem": "Page shows recent push and 24 open issues/PRs; it does not directly state active maintenance, though recency suggests it.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/colinhacks/zod",
+          "text": "Zod 4.6.7 was published on 2026-10-12 [other page][THIS PAGE].",
+          "before": "**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads . Its repository was last pushed on 2027-01-02 . A 2026 blog calls it the default choice for new React projects .",
+          "verdict": "supports",
+          "quote": "\"tag\":\"v4.6.7\",\"publishedAt\":\"2026-10-12T16:30:32Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-phone-number-input",
+          "text": "**Shared parts.** libphonenumber-js 1.13.19 [other page] and react-phone-number-input 3.4.18 [THIS PAGE] can handle phone input with either option. react-day-picker 10.0.3 [other page] is a calendar component, not a form field, so it must be wired into the form.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"name\":\"react-phone-number-input\",\"latestVersion\":\"3.4.18\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@hookform/resolvers",
+          "text": "Second, confirm that @hookform/resolvers supports Zod 4 before we adopt it [THIS PAGE].",
+          "before": "Two conditions apply. First, pin a stable 7.x release, because the v8 line is still in beta (v8.0.0-beta.3) .",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page lists only package metadata (version 7.1.2, MIT license, downloads, repository) and says nothing about Zod 4 support.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-day-picker",
+          "text": "**Shared parts.** libphonenumber-js 1.13.19 [other page] and react-phone-number-input 3.4.18 [other page] can handle phone input with either option. react-day-picker 10.0.3 [THIS PAGE] is a calendar component, not a form field, so it must be wired into the form.",
+          "before": "",
+          "verdict": "partly",
+          "quote": "\"name\":\"react-day-picker\",\"latestVersion\":\"10.0.3\"",
+          "problem": "Page gives the name and version only; it does not say the package is a calendar component or that it is not a form field.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+          "text": "A 2026 blog says Formik is in maintenance mode [THIS PAGE], but we could not confirm this on a Formik-owned page.",
+          "before": "**Formik + Yup.** Formik 2.4.9 was published on 2025-11-10 and is not deprecated . Version 2.4.8 added React 19 support . However, the maintainer has said he has not maintained Formik since 2020 . An open issue from September 2025 reports React 19 incompatibilities, including types .",
+          "verdict": "supports",
+          "quote": "Formik has officially entered maintenance mode",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+          "text": "A 2026 blog calls it the default choice for new React projects [THIS PAGE].",
+          "before": "**React Hook Form + Zod.** React Hook Form 7.95.0 was published on 2026-12-31 and has about 59.3M weekly downloads . Its repository was last pushed on 2027-01-02 .",
+          "verdict": "supports",
+          "quote": "React Hook Form has cemented itself as the default choice for new React projects",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+          "text": "The maintainer has stepped away [other page], there are known React 19 issues [other page], and a third-party source reports maintenance mode [THIS PAGE].",
+          "before": "We choose React Hook Form with Zod. The deciding factor is Formik's maintenance state.",
+          "verdict": "supports",
+          "quote": "Formik has officially entered maintenance mode, and a new generation",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.smartform.dev/blog/react-hook-form-2026-v8-beta-formik-maintenance-mode",
+          "text": "First, pin a stable 7.x release, because the v8 line is still in beta (v8.0.0-beta.3) [THIS PAGE].",
+          "before": "Two conditions apply.",
+          "verdict": "supports",
+          "quote": "React Hook Form v8 is in active beta , and it's been brewing for a while:\nv8.0.0-beta.0 kicked things off back in December 2025 .\nv8.0.0-beta.3 landed on July 10, 2026",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "book-02",
+      "variant": "chat",
+      "checks": [],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-14-25-541Z_adr-second-prompts.json",
+      "id": "book-02",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://blog.danielclayton.co.uk/posts/overlapping-data-postgres-exclusion-constraints/",
+          "text": "If cancelled bookings must not block rebooking, we add a partial `WHERE` predicate to the constraint, as one blog describes [THIS PAGE].",
+          "before": "",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page never mentions partial constraints, WHERE predicates, or cancelled bookings; it only describes exclusion constraints without any predicate.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.tutorialspoint.com/postgresql/postgresql_constraints.htm",
+          "text": "Matching a plain `villa_id` with GiST needs the btree_gist extension [other page][THIS PAGE].",
+          "before": "**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it. The EXCLUDE syntax and the range overlap operator are documented .",
+          "verdict": "supports",
+          "quote": "You need to execute the command CREATE EXTENSION btree_gist , once per database. This will install the btree_gist extension, which defines the exclusion constraints on plain scalar data types.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/sql-createtable.html",
+          "text": "The EXCLUDE syntax and the range overlap operator are documented [THIS PAGE][other page].",
+          "before": "**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it.",
+          "verdict": "supports",
+          "quote": "The EXCLUDE clause defines an exclusion constraint, which guarantees that if any two rows are compared on the specified column(s) or expression(s) using the specified operator(s)",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/sql-createtable.html",
+          "text": "We adopt the exclusion constraint on `villa_id WITH =` and `daterange(check_in, check_out) WITH &&`, with btree_gist installed [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "By default, only range types are supported, but you can use other types by adding the btree_gist extension",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "text": "The EXCLUDE syntax and the range overlap operator are documented [other page][THIS PAGE].",
+          "before": "**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it.",
+          "verdict": "supports",
+          "quote": "CREATE TABLE circles (\n c circle,\n EXCLUDE USING gist (c WITH &&)\n);",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "text": "The constraint creates its own GiST index [THIS PAGE], which also serves overlap queries.",
+          "before": "**Easier:** Overlap bugs become impossible at the database level, with no retry loops.",
+          "verdict": "partly",
+          "quote": "Adding an exclusion constraint will automatically create an index of the type specified in the constraint declaration.",
+          "problem": "Page does not say the index also serves overlap queries.",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/btree-gist.html",
+          "text": "Matching a plain `villa_id` with GiST needs the btree_gist extension [THIS PAGE][other page].",
+          "before": "**Exclusion constraint (GiST, btree_gist).** The database rejects any row whose villa and date range overlap an existing one, whichever code path writes it. The EXCLUDE syntax and the range overlap operator are documented .",
+          "verdict": "supports",
+          "quote": "Also, these operator classes are useful when a multicolumn GiST index is needed, wherein some of the columns are of data types that are only indexable with GiST",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/btree-gist.html",
+          "text": "We adopt the exclusion constraint on `villa_id WITH =` and `daterange(check_in, check_out) WITH &&`, with btree_gist installed [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Use an exclusion constraint to enforce the rule that a cage at a zoo can contain only one kind of animal:",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/unsupported-database-features",
+          "text": "If we use Prisma, its migrations cannot express this natively, so the constraint goes in a custom SQL migration [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "some database features cannot be represented in the Prisma schema , including but not limited to:",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/exploreomni/prisma-strong-migrations",
+          "text": "One tool reports that exclusion constraints cannot be added as NOT VALID [THIS PAGE], so we cannot avoid a full check.",
+          "before": "**Harder:** Adding the constraint to a large live table may take an AccessExclusiveLock while rows are checked, blocking reads and writes. This is a third-party claim that we have not checked against vendor docs.",
+          "verdict": "supports",
+          "quote": "There's no safe way to add an exclusion constraint (they cannot be marked NOT VALID ).",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/duarteplesteves/fasti/issues/335",
+          "text": "One migration tool has dropped application-owned `_no_overlap` constraints [THIS PAGE], so we verify the constraint exists after every migration.",
+          "before": "**Harder:** Adding the constraint to a large live table may take an AccessExclusiveLock while rows are checked, blocking reads and writes. This is a third-party claim that we have not checked against vendor docs. One tool reports that exclusion constraints cannot be added as NOT VALID , so we cannot avoid a full check. We will schedule the migration in a low-traffic window.",
+          "verdict": "supports",
+          "quote": "On a step that actually runs, Fasti can drop that constraint, recreate only its Resource backstop and pass its postcheck.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/prisma/orm/issues/15173",
+          "text": "If we use Prisma, its migrations cannot express this natively, so the constraint goes in a custom SQL migration [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "partly",
+          "quote": "the tstzrange extension, which is not supported by Prisma",
+          "problem": "The page never mentions Prisma migrations. It only says the schema lacks support for tstzrange and that a GiST index needs an operator class escape hatch.",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-18-59-467Z_adr-criteria.json",
+      "id": "mob-01",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/expo",
+          "text": "| `expo` | Latest 58.1.5, MIT, not deprecated, published 2026-12-22 [THIS PAGE] |",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"58.1.5\",\"publishedAt\":\"2026-12-22T20:03:18.003Z\",\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@react-native-firebase/messaging",
+          "text": "| `@react-native-firebase/messaging` | Latest 27.2.0, Apache-2.0 on npm, published 2026-11-25 [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"27.2.0\",\"publishedAt\":\"2026-11-25T09:58:33.496Z\",\"license\":\"Apache-2.0\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/invertase/notifee/releases",
+          "text": "The Notifee repo was archived on April 7, 2026 and is read-only [THIS PAGE].",
+          "before": "| `@notifee/react-native` | **Blocker.**",
+          "verdict": "supports",
+          "quote": "This repository was archived by the owner on Apr 7, 2026. It is now read-only.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/invertase/react-native-firebase",
+          "text": "The GitHub repo is active, but GitHub reports its license as NOASSERTION [THIS PAGE], so check the LICENSE file yourself. |",
+          "before": "| `@react-native-firebase/messaging` | Latest 27.2.0, Apache-2.0 on npm, published 2026-11-25.",
+          "verdict": "supports",
+          "quote": "\"archived\":false,\"lastPushAt\":\"2026-12-31T03:44:15Z\",\"license\":\"NOASSERTION\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-native-maps",
+          "text": "| `react-native-maps` | Latest 1.29.11, MIT, published 2026-09-27 [THIS PAGE] |",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"1.29.11\",\"publishedAt\":\"2026-09-27T17:24:41.728Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@notifee/react-native",
+          "text": "The last npm release, 9.1.8, was published 2024-12-20 [THIS PAGE]. |",
+          "before": "| `@notifee/react-native` | **Blocker.** The Notifee repo was archived on April 7, 2026 and is read-only.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"9.1.8\",\"publishedAt\":\"2024-12-20T01:36:19.738Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://deepwiki.com/expo/expo/9.2-development-build-creation",
+          "text": "You would need a development build, which includes custom native modules and configuration from your project [THIS PAGE].",
+          "before": "Expo says that Expo Go cannot use third-party libraries that require custom native code.",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/encrypted-storage",
+          "text": "| `encrypted-storage` | The package under that exact name has 15 weekly downloads and was last published 2022-12-08 [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"weeklyDownloads\":15,\"repository\":\"git+ssh://git@github.com/ajaybhatia/encrypted-storage.git\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://mintlify.wiki/expo/expo/guides/custom-native-code",
+          "text": "Expo's docs also describe a prebuild flow for react-native-maps [THIS PAGE].",
+          "before": "Expo says that Expo Go cannot use third-party libraries that require custom native code. You would need a development build, which includes custom native modules and configuration from your project.",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/faq/",
+          "text": "Expo says that Expo Go cannot use third-party libraries that require custom native code [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Expo Go cannot use third-party libraries that require custom native code and you cannot edit native code directly in Expo Go.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/faq/",
+          "text": "Expo's own FAQ [THIS PAGE] recommends development builds for any real project.",
+          "before": "- **Migrate to Expo (dev builds + prebuild):** You gain EAS Build, a managed native-project workflow, and a clearer upgrade path. Costs: Expo Go is out, generated native folders need discipline (commit prebuild output or rely on config plugins), and you take on Expo's SDK release cadence.",
+          "verdict": "supports",
+          "quote": "We strongly recommend using development builds for any real project.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-native-encrypted-storage",
+          "text": "You probably mean react-native-encrypted-storage [THIS PAGE] (4.0.3, MIT, about 48.6k weekly downloads).",
+          "before": "| `encrypted-storage` | The package under that exact name has 15 weekly downloads and was last published 2022-12-08.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.0.3\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://dev.to/marco_crupi/notifee-is-archived-heres-a-maintained-new-architecture-drop-in-replacement-3ib5",
+          "text": "A community fork, react-native-notify-kit [THIS PAGE], claims API compatibility with Notifee, and the same article says Invertase pointed users to expo-notifications and that fork.",
+          "before": "- **Either way, replace Notifee.** Since the library is archived, it won't receive fixes for new Android or iOS releases.",
+          "verdict": "supports",
+          "quote": "The public API is fully compatible with @notifee/react-native . Migration is literally a find-and-replace on the import path",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-18-59-467Z_adr-criteria.json",
+      "id": "mob-01",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://newly.app/guides/what-breaks-when-react-native-updates",
+          "text": "RN 0.83 is now marked unsupported [THIS PAGE], so an RN upgrade is coming on either path.",
+          "before": "Three facts shape the choice.",
+          "verdict": "supports",
+          "quote": "React Native marks 0.83 unsupported.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://expo.dev/changelog/sdk-55",
+          "text": "SDK 55 is the Expo release that includes RN 0.83 [THIS PAGE], and each SDK maps to one RN version [other page].",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path.",
+          "verdict": "supports",
+          "quote": "SDK 55 includes React Native 0.83 and React 19.2 .",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://rnrescue.dev/react-native-version",
+          "text": "SDK 55 is the Expo release that includes RN 0.83 [other page], and each SDK maps to one RN version [THIS PAGE].",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path.",
+          "verdict": "supports",
+          "quote": "Each Expo SDK targets one React Native version, so upgrading the SDK upgrades React Native.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://rnrescue.dev/react-native-version",
+          "text": "Each future SDK upgrade also moves RN [THIS PAGE].",
+          "before": "**Harder:** Our CI needs a prebuild step before release, so the Fastlane and release tooling must change . Any native change not captured in a plugin or local module is lost on prebuild. We still depend on archived Notifee and encrypted-storage packages and must plan replacements.",
+          "verdict": "supports",
+          "quote": "Each Expo SDK targets one React Native version, so upgrading the SDK upgrades React Native.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/invertase/notifee",
+          "text": "Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 [THIS PAGE]. react-native-encrypted-storage is also archived, with its last release in November 2022 [other page].",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 , and each SDK maps to one RN version .",
+          "verdict": "supports",
+          "quote": "This repository was archived by the owner on Apr 7, 2026. It is now read-only.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/emeraldsanto/react-native-encrypted-storage",
+          "text": "Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 [other page]. react-native-encrypted-storage is also archived, with its last release in November 2022 [THIS PAGE].",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 , and each SDK maps to one RN version .",
+          "verdict": "supports",
+          "quote": "This repository was archived by the owner on Nov 7, 2023. It is now read-only.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/workflow/continuous-native-generation/",
+          "text": "Prebuild on a manually managed project can overwrite custom native changes [THIS PAGE].",
+          "before": "**Option 2: Expo with prebuild (CNG) and config plugins.**",
+          "verdict": "supports",
+          "quote": "For existing React Native projects , where the native projects are managed manually, do not use npx expo prebuild , as that may overwrite any manual customizations.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/workflow/continuous-native-generation/",
+          "text": "Expo Go cannot load our native libraries, so we need a development build [THIS PAGE].",
+          "before": "**Option 3: Expo, with custom native code in local Expo modules only where needed.** Expo can be adopted without deleting the native folders , and we can keep building with `npx expo run:android` or `npx expo run:ios` .",
+          "verdict": "partly",
+          "quote": "The only exception is the Expo Go app, which can load arbitrary React Native projects only if they include JavaScript fallbacks for native code absent in the Expo Go runtime.",
+          "problem": "Page says Expo Go can load projects only with JS fallbacks; it does not say a development build is needed as a result.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/react-native-maps/react-native-maps",
+          "text": "By contrast, @react-native-firebase/messaging (27.2.0, November 2026) [other page] and react-native-maps (1.29.11, September 2026) [THIS PAGE] are active.",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 , and each SDK maps to one RN version . Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 . react-native-encrypted-storage is also archived, with its last release in November 2022 .",
+          "verdict": "supports",
+          "quote": "\"archived\":false,\"lastPushAt\":\"2026-12-31T11:09:02Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/invertase/react-native-firebase",
+          "text": "By contrast, @react-native-firebase/messaging (27.2.0, November 2026) [THIS PAGE] and react-native-maps (1.29.11, September 2026) [other page] are active.",
+          "before": "Three facts shape the choice. RN 0.83 is now marked unsupported , so an RN upgrade is coming on either path. SDK 55 is the Expo release that includes RN 0.83 , and each SDK maps to one RN version . Two of our libraries are a risk: Notifee's repository is archived, and its latest release is 9.1.8 from December 2024 . react-native-encrypted-storage is also archived, with its last release in November 2022 .",
+          "verdict": "partly",
+          "quote": "\"tag\":\"v27.2.0\",\"publishedAt\":\"2026-11-25T09:53:43Z\"",
+          "problem": "Page gives only the monorepo's latest release v27.2.0, not a version for the messaging package specifically.",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/guides/new-architecture/",
+          "text": "New Architecture is mandatory from SDK 55 [THIS PAGE], which matches our RN 0.83 app.",
+          "before": "**Option 3: Expo, with custom native code in local Expo modules only where needed.** Expo can be adopted without deleting the native folders , and we can keep building with `npx expo run:android` or `npx expo run:ios` . Expo Go cannot load our native libraries, so we need a development build .",
+          "verdict": "supports",
+          "quote": "SDK 55 and later run entirely on the New Architecture. The New Architecture is always enabled and cannot be disabled.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/codemagic-ci-cd/codemagic-patch/pull/44",
+          "text": "CI must also run prebuild before release tooling, because CNG projects do not commit the native folders [THIS PAGE].",
+          "before": "**Option 2: Expo with prebuild (CNG) and config plugins.** Prebuild on a manually managed project can overwrite custom native changes . The ios/ and android/ folders are then generated and should not be hand-edited . Every native edit must become a config plugin, or it is lost .",
+          "verdict": "supports",
+          "quote": "For an Expo CNG project, run prebuild first.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/codemagic-ci-cd/codemagic-patch/pull/44",
+          "text": "**Harder:** Our CI needs a prebuild step before release, so the Fastlane and release tooling must change [THIS PAGE].",
+          "before": "",
+          "verdict": "partly",
+          "quote": "For an Expo CNG project, run prebuild first.",
+          "problem": "Page concerns release-react for Expo CNG projects, not general CI or release tooling for CNG projects; it does not say Fastlane changes are needed.",
+          "unproven": false
+        },
+        {
+          "url": "https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo",
+          "text": "The ios/ and android/ folders are then generated and should not be hand-edited [THIS PAGE].",
+          "before": "**Option 2: Expo with prebuild (CNG) and config plugins.** Prebuild on a manually managed project can overwrite custom native changes .",
+          "verdict": "supports",
+          "quote": "Delete the ios/ and android/ from git. The contents of these folders are now generated by npx expo prebuild , and should not be tampered with manually, as these manual changes would be overwritten by the prebuild command.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://expo.dev/blog/how-i-migrated-my-bare-react-native-app-to-expo",
+          "text": "The migration guide we relied on [THIS PAGE] is over two years old.",
+          "before": "- EAS pricing, lock-in, and Expo Go behaviour are unconfirmed.",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page is dated January 2025 and says nothing about the age of the migration guide it used.",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.expo.dev/bare/overview/",
+          "text": "Expo can be adopted without deleting the native folders [THIS PAGE], and we can keep building with `npx expo run:android` or `npx expo run:ios` [THIS PAGE].",
+          "before": "**Option 3: Expo, with custom native code in local Expo modules only where needed.**",
+          "verdict": "supports",
+          "quote": "If you incrementally adopt Expo in your existing React Native app, you don't have to remove these directories.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tsquare.com.tr/migrating-expo-app-from-bare-react-native-when-how/",
+          "text": "Every native edit must become a config plugin, or it is lost [THIS PAGE].",
+          "before": "**Option 2: Expo with prebuild (CNG) and config plugins.** Prebuild on a manually managed project can overwrite custom native changes . The ios/ and android/ folders are then generated and should not be hand-edited .",
+          "verdict": "supports",
+          "quote": "Convert native patches to Config Plugins. Each ios/ or android/ patch becomes a small plugin that EAS Build applies during prebuild.",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-19-03-365Z_adr-criteria.json",
+      "id": "pay-01",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+          "text": "For example, Kayrus Tech [THIS PAGE] and EIN.LLC [other page] both report this, and I did not find Turkey on Stripe's own country list in my search.",
+          "before": "- Several third-party guides say Stripe does not onboard Turkish-registered businesses.",
+          "verdict": "supports",
+          "quote": "Stripe does not onboard Turkish companies and PayPal left Turkey in 2016.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/stripe",
+          "text": "- Stripe's SDK is mature: stripe on npm [THIS PAGE] is at 23.4.0 under MIT, and stripe-node [other page] is active and not archived.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"23.4.0\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://dev.iyzico.com/en/api/auth-with-3d",
+          "text": "- **International guests:** iyzico's 3D Auth docs list buyer identity number as mandatory and describe different values for Turkish and foreign merchants (iyzico docs [THIS PAGE]).",
+          "before": "",
+          "verdict": "unreadable",
+          "quote": "",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://baseacross.com/from/turkiye",
+          "text": "Those sources say Stripe still reviews and can decline the application (BaseAcross [THIS PAGE]).",
+          "before": "- The workaround is a foreign entity, such as a US LLC.",
+          "verdict": "supports",
+          "quote": "Stripe reviews the business and the person behind it, and can decline.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://baseacross.com/from/turkiye",
+          "text": "Turkish rules can also treat a company run from Turkey as Turkish, and there are capital-reporting obligations (BaseAcross [THIS PAGE]).",
+          "before": "- The workaround is a foreign entity, such as a US LLC. Those sources say Stripe still reviews and can decline the application (BaseAcross).",
+          "verdict": "supports",
+          "quote": "can treat a company run from Türkiye as Turkish, so read that section first.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds",
+          "text": "- **Installments:** iyzico's docs say the service offers 2, 3, 6, 9 and 12 installments on cards in certain Turkish programs (iyzico docs [THIS PAGE]).",
+          "before": "",
+          "verdict": "supports",
+          "quote": "For cards participating in installment programs such as BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF, and ADVANTAGE, the service allows options for 2, 3, 6, 9, and 12 installments.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/3ds/3ds-implementation/init-3ds",
+          "text": "- **3D Secure:** iyzico supports 3DS across TROY, Mastercard, Visa and Amex (iyzico docs [THIS PAGE]).",
+          "before": "",
+          "verdict": "supports",
+          "quote": "It supports transactions made with TROY, MASTERCARD, VISA, and AMEX branded cards.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/stripe/stripe-node",
+          "text": "- Stripe's SDK is mature: stripe on npm [other page] is at 23.4.0 under MIT, and stripe-node [THIS PAGE] is active and not archived.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"archived\":false,\"lastPushAt\":\"2027-01-02T17:10:49Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds",
+          "text": "The 3DS flow returns HTML that you must display to the customer (iyzico docs [THIS PAGE]).",
+          "before": "- **3D Secure:** iyzico supports 3DS across TROY, Mastercard, Visa and Amex (iyzico docs).",
+          "verdict": "supports",
+          "quote": "3D Secure doğrulama adımında, tarafınıza dönen HTML içerik (htmlContent) base64 formatıyla decode edilerek kullanıcıya bir form aracılığıyla gösterilmeli ve kullanıcı doğrulama adımını tamamlamalıdır.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/odeme-metotlari/on-provizyon/on-provizyon-entegrasyonu/provizyon-baslatma/3ds",
+          "text": "- **Deposits:** iyzico documents a pre-authorization (hold) flow with a 3DS preauth endpoint (iyzico docs [THIS PAGE]).",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Initialize 3DS Payment post https://api.iyzipay.com /payment/3dsecure/initialize/preauth",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://ein.llc/blocked/stripe-turkey",
+          "text": "For example, Kayrus Tech [other page] and EIN.LLC [THIS PAGE] both report this, and I did not find Turkey on Stripe's own country list in my search.",
+          "before": "- Several third-party guides say Stripe does not onboard Turkish-registered businesses.",
+          "verdict": "supports",
+          "quote": "Stripe does not list Turkey for direct account signup.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/iyzico/iyzipay-node",
+          "text": "The iyzipay-node repo [THIS PAGE] is not archived and was last pushed 2026-12-30.",
+          "before": "- **SDK:** the official Node package iyzipay is at 2.0.72 under MIT, published 2026-12-22, with about 59k weekly downloads.",
+          "verdict": "supports",
+          "quote": "\"archived\":false,\"lastPushAt\":\"2026-12-30T15:32:19Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://paymentsolutionshub.com/guides/stripe-supported-countries/",
+          "text": "**Alternatives to check:** one guide lists Nuvei for Turkey and Adyen only for Visa online payments (Payment Solutions Hub [THIS PAGE]).",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Turkey Nuvei [5] ; Adyen [10] Adyen: Visa online only",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/iyzipay",
+          "text": "- **SDK:** the official Node package iyzipay [THIS PAGE] is at 2.0.72 under MIT, published 2026-12-22, with about 59k weekly downloads.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"2.0.72\",\"publishedAt\":\"2026-12-22T14:34:01.111Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-19-03-365Z_adr-criteria.json",
+      "id": "pay-01",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment",
+          "text": "The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards [THIS PAGE].",
+          "before": "**iyzico.**",
+          "verdict": "supports",
+          "quote": "For cards participating in installment programs such as BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF, and ADVANTAGE, the service allows options for 2, 3, 6, 9, and 12 installments.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/en/payment-methods/api/non-3ds/non-3ds-implementation/create-payment",
+          "text": "A Turkish-registered company or registered sole proprietorship with a tax number is eligible [other page]. iyzico offers the instalment options we need on Turkish cards [THIS PAGE].",
+          "before": "We will use iyzico, conditional on confirming deposit support before go-live.",
+          "verdict": "supports",
+          "quote": "For cards participating in installment programs such as BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF, and ADVANTAGE, the service allows options for 2, 3, 6, 9, and 12 installments.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://paymentreview.com/reviews/iyzico/",
+          "text": "Foreign-currency receipts are converted to TRY at the central-bank rate on the transaction date, with a fee that is not published [THIS PAGE].",
+          "before": "**iyzico.** The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards . The merchant's instalment cost is the gap between `price` and `paidPrice` .",
+          "verdict": "supports",
+          "quote": "iyzico converts the proceeds to Turkish lira at the central bank rate on the transaction date and pays you in lira, with a conversion fee whose amount is not published.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://paymentreview.com/reviews/iyzico/",
+          "text": "Rates vary by bank and are visible only in the merchant panel [THIS PAGE].",
+          "before": "- Set `price` and `paidPrice` so the gap equals the bank's instalment rate.",
+          "verdict": "supports",
+          "quote": "Instalment surcharges differ by bank and are shown in the merchant panel.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+          "text": "Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account [other page][THIS PAGE].",
+          "before": "**Stripe.**",
+          "verdict": "supports",
+          "quote": "Stripe does not onboard Turkish companies",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://kayrustech.com/en/blog/accepting-online-payments-turkey-stripe-paypal-alternatives/",
+          "text": "A Turkish-registered company or registered sole proprietorship with a tax number is eligible [THIS PAGE]. iyzico offers the instalment options we need on Turkish cards [other page].",
+          "before": "We will use iyzico, conditional on confirming deposit support before go-live.",
+          "verdict": "supports",
+          "quote": "Turkish payment providers and banks generally require a business registered in Turkey with a tax number: a company or a registered sole proprietorship.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://docs.iyzico.com/en/advanced/card-storage",
+          "text": "The merchant's instalment cost is the gap between `price` and `paidPrice` [THIS PAGE].",
+          "before": "**iyzico.** The API offers 2, 3, 6, 9 and 12 instalments on BONUS, WORLD, MAXIMUM, AXESS, CARDFINANS, PARAF and ADVANTAGE cards .",
+          "verdict": "supports",
+          "quote": "Merchant's own installment/commission rate. If price=100 and paidPrice=110 , the merchant rate is 10%.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://ein.llc/blocked/stripe-turkey",
+          "text": "The workaround is a foreign entity, such as a US LLC with an EIN and a US bank account [THIS PAGE][other page].",
+          "before": "**Stripe.** Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account .",
+          "verdict": "supports",
+          "quote": "Stripe does not list Turkey for direct account signup. Its published US-country route starts with a US legal entity and tax ID.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://baseacross.com/from/turkiye",
+          "text": "The workaround is a foreign entity, such as a US LLC with an EIN and a US bank account [other page][THIS PAGE].",
+          "before": "**Stripe.** Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account .",
+          "verdict": "supports",
+          "quote": "A US LLC with an EIN and a US bank account can apply for a US Stripe account, and Stripe reviews the business and the person behind it. It can decline.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://globalformations.co.uk/us-llc-from-turkey/",
+          "text": "Turkey is not on Stripe's supported-country list, so a Turkish company cannot open a standard account [THIS PAGE][other page].",
+          "before": "**Stripe.**",
+          "verdict": "supports",
+          "quote": "Turkey was not on Stripe's list of supported countries, so a business based in Turkey cannot open a local Stripe account.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://mastertasarim.com/en/blog/payment-gateway-fees-turkey",
+          "text": "PayTR's advertised single-payment rate is about 2.49% + 0.25 TRY [THIS PAGE].",
+          "before": "**PayTR or Param.**",
+          "verdict": "contradicts",
+          "quote": "PayTR From 2.19% with 7-day settlement (new-merchant campaign) Not stated on the page",
+          "problem": "The page gives PayTR's advertised rate as from 2.19%, not 2.49%. The 2.49% figure appears only as an unconfirmed market-guide number, and no 0.25 TRY fee is stated for PayTR.",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "id": "edit-01",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "text": "The npm package [THIS PAGE] lists version 3.35.4, published 2026-12-31, and the GitHub repo [other page] is not archived and was last pushed 2027-01-01.",
+          "before": "- It is MIT-licensed.",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"3.35.4\",\"publishedAt\":\"2026-12-31T13:05:59.368Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "text": "The npm package [other page] lists version 3.35.4, published 2026-12-31, and the GitHub repo [THIS PAGE] is not archived and was last pushed 2027-01-01.",
+          "before": "- It is MIT-licensed.",
+          "verdict": "supports",
+          "quote": "\"archived\":false,\"lastPushAt\":\"2027-01-01T20:42:42Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://ckeditor.com/wysiwyg-editor-open-source/",
+          "text": "- The ckeditor.com open-source page [THIS PAGE] says it is dual-licensed under GPL 2+ or a commercial license, and the commercial license removes the GPL restrictions.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "CKEditor 5 is dual-licensed and distributed under either a commercial license or an Open Source copyleft license.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-quill",
+          "text": "- Its npm package [THIS PAGE] was last published 2022-08-03 at version 2.0.0, even though it still has high download numbers.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"2.0.0\",\"publishedAt\":\"2022-08-03T19:29:10.672Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.editorstack.cc/libraries/ckeditor",
+          "text": "For example, EditorStack [THIS PAGE] lists \"from $144/mo\" and notes that closed-source use needs a commercial license.",
+          "before": "- Third-party sites put the entry price at about $144/month, but I could not confirm that on the official pricing page.",
+          "verdict": "supports",
+          "quote": "Pricing from $144/mo",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ckeditor/ckeditor5",
+          "text": "- The npm package [other page] is popular (about 265k weekly downloads) and actively maintained, with the core repo [THIS PAGE] last pushed 2026-12-31.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2026-12-31T11:52:44Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@ckeditor/ckeditor5-react",
+          "text": "- The npm package [THIS PAGE] is popular (about 265k weekly downloads) and actively maintained, with the core repo [other page] last pushed 2026-12-31.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"weeklyDownloads\":265140,\"repository\":\"git+https://github.com/ckeditor/ckeditor5-react.git\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/react-quill/react-quill",
+          "text": "- Its GitHub releases [THIS PAGE] stop at v1.1.0 from 2017.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"latestRelease\":{\"tag\":\"v1.1.0\",\"publishedAt\":\"2017-08-04T17:13:14Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/erasmusedwardobeth/3DInsights/issues/10",
+          "text": "- A maintained fork, `react-quill-new`, is mentioned in that same thread and in another migration issue [THIS PAGE], which says it declares React 16–19 support.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "Its maintained fork react-quill-new@3.8.3 declares React 16–19 peer support",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/zenoamaro/react-quill/issues/1037",
+          "text": "One issue report [THIS PAGE] says it crashes on React 19 because it calls `findDOMNode`, which React 19 removed.",
+          "before": "- Its peer range is React 16–18.",
+          "verdict": "supports",
+          "quote": "react-quill crashes when used with React 19 due to continued usage of ReactDOM.findDOMNode, which has been removed in React 19",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T16-19-06-810Z_adr-criteria.json",
+      "id": "edit-01",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/licensing/license-key-and-activation.md",
+          "text": "Its free tier allows up to 1,000 editor loads per month with limited features [THIS PAGE].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource . Cloud distribution always requires a commercial key , and self-hosted commercial use is arranged with sales after a 14-day trial .",
+          "verdict": "supports",
+          "quote": "This plan includes up to 1,000 editor loads per month and provides access to a limited set of features.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://ckeditor.com/docs/ckeditor5/latest/getting-started/licensing/license-key-and-activation.html",
+          "text": "Cloud distribution always requires a commercial key [THIS PAGE], and self-hosted commercial use is arranged with sales after a 14-day trial [other page].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource .",
+          "verdict": "supports",
+          "quote": "The cloud-hosted distribution served via our CDN does not accept the 'GPL' key and always requires a commercial license key.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.editorstack.cc/libraries/ckeditor",
+          "text": "The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource [THIS PAGE].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).**",
+          "verdict": "supports",
+          "quote": "The npm package declares its licence as \"SEE LICENSE IN LICENSE.md\", and that file offers two options: GPL-2.0-or-later, or commercial terms from CKSource.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.editorstack.cc/libraries/ckeditor",
+          "text": "Cloud distribution always requires a commercial key [other page], and self-hosted commercial use is arranged with sales after a 14-day trial [THIS PAGE].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource .",
+          "verdict": "supports",
+          "quote": "self-hosted commercial use is arranged with sales after a 14-day trial",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/react-quill",
+          "text": "The wrapper is MIT-licensed [THIS PAGE] and Quill core is BSD-3-Clause [other page].",
+          "before": "**react-quill (Quill 2).**",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/slab/quill",
+          "text": "The wrapper is MIT-licensed [other page] and Quill core is BSD-3-Clause [THIS PAGE].",
+          "before": "**react-quill (Quill 2).**",
+          "verdict": "supports",
+          "quote": "\"license\":\"BSD-3-Clause\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/slab/quill",
+          "text": "The latest Quill release is from 2024-11-30 and the last push was 2025-07-25 [THIS PAGE], so it has been more than a year without a push.",
+          "before": "**react-quill (Quill 2).** The wrapper is MIT-licensed and Quill core is BSD-3-Clause .",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2025-07-25T06:09:23Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "text": "The package is MIT-licensed, version 3.35.4, published 2026-12-31 [THIS PAGE], and the repository was last pushed 2027-01-01 [other page].",
+          "before": "**Tiptap (@tiptap/react).**",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "text": "- The core and the extensions we need are MIT-licensed [THIS PAGE][other page], so we avoid a per-product license for the core.",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/@tiptap/react",
+          "text": "- The package is actively maintained, with a release and push in the last week of 2026 and early 2027 [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"publishedAt\":\"2026-12-31T13:05:59.368Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://eddyter.com/blogs/ckeditor-pricing-explained-2026",
+          "text": "Pricing sources conflict: one gives $144/mo for Essential and $289/mo for Professional [other page], another gives a $144 base plus add-ons [THIS PAGE].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource . Cloud distribution always requires a commercial key , and self-hosted commercial use is arranged with sales after a 14-day trial . Its free tier allows up to 1,000 editor loads per month with limited features .",
+          "verdict": "supports",
+          "quote": "base Cloud starts at $144/month for the entry tier with limited features",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://eddyter.com/blogs/ckeditor-pricing-explained-2026",
+          "text": "- CKEditor 5 pricing is unverified, and its two sources disagree [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "CKEditor 5 pricing is famously confusing.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://richtexteditor.com/compare/ckeditor",
+          "text": "Pricing sources conflict: one gives $144/mo for Essential and $289/mo for Professional [THIS PAGE], another gives a $144 base plus add-ons [other page].",
+          "before": "**CKEditor 5 (@ckeditor/ckeditor5-react).** The package is dual-licensed under GPL-2.0-or-later or a commercial license from CKSource . Cloud distribution always requires a commercial key , and self-hosted commercial use is arranged with sales after a 14-day trial . Its free tier allows up to 1,000 editor loads per month with limited features .",
+          "verdict": "supports",
+          "quote": "Essential from $144/mo billed annually ($160 monthly) with 5,000 editor loads a month, then $45 per 1,000, Professional from $289/mo annually",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://richtexteditor.com/compare/ckeditor",
+          "text": "- CKEditor 5 pricing is unverified, and its two sources disagree [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "CKEditor 5 pricing GPL core; commercial Essential from $144/mo billed annually ($160 monthly)",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live",
+          "text": "- The free plan has been removed and new users receive a time-limited trial [THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "The free plan is gone . We now offer a time-limited trial for new users.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live",
+          "text": "The vendor lists Start at $49/mo (500 documents), Team at $149/mo (5,000 documents), and Growth at $999/mo (50,000 documents) [THIS PAGE].",
+          "before": "- The free plan has been removed and new users receive a time-limited trial . Budget for a paid plan.",
+          "verdict": "supports",
+          "quote": "Start – $49/month → 500 documents",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/tiptaps-new-pricing-model-is-live",
+          "text": "- Tiptap prices conflict: third-party pages list Pro at $149 and Business at $999 [THIS PAGE].",
+          "before": "",
+          "verdict": "silent",
+          "quote": "",
+          "problem": "The page does not mention third-party pages or Pro/Business tier prices of $149 and $999; it lists Team at $149 and Growth at $999.",
+          "unproven": false
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap",
+          "text": "Several former Pro extensions were open-sourced under MIT [THIS PAGE].",
+          "before": "**Tiptap (@tiptap/react).** The package is MIT-licensed, version 3.35.4, published 2026-12-31 , and the repository was last pushed 2027-01-01 .",
+          "verdict": "supports",
+          "quote": "They’ll be released under the MIT license and will be completely free to use.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://tiptap.dev/blog/release-notes/were-open-sourcing-more-of-tiptap",
+          "text": "- The core and the extensions we need are MIT-licensed [other page][THIS PAGE], so we avoid a per-product license for the core.",
+          "before": "",
+          "verdict": "partly",
+          "quote": "They’ll be released under the MIT license and will be completely free to use.",
+          "problem": "The page covers only the former Pro extensions being MIT-licensed; it says nothing about the core being MIT-licensed.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap/discussions/2653",
+          "text": "Comments, Snapshots, and AI remain paid [THIS PAGE].",
+          "before": "**Tiptap (@tiptap/react).** The package is MIT-licensed, version 3.35.4, published 2026-12-31 , and the repository was last pushed 2027-01-01 . Several former Pro extensions were open-sourced under MIT .",
+          "verdict": "supports",
+          "quote": "the only extensions still licensed under Pro are extensions only viable to use when you already use Tiptap services (Comments, Snapshots, AI).",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "text": "The package is MIT-licensed, version 3.35.4, published 2026-12-31 [other page], and the repository was last pushed 2027-01-01 [THIS PAGE].",
+          "before": "**Tiptap (@tiptap/react).**",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2027-01-01T20:42:42Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "text": "- The package is actively maintained, with a release and push in the last week of 2026 and early 2027 [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"lastPushAt\":\"2027-01-01T20:42:42Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/ueberdosis/tiptap",
+          "text": "The repository has 982 open issues and pull requests [THIS PAGE], so we should expect to track upstream bugs.",
+          "before": "**Harder:** Merge-tag behavior, paste handling, and image or embed support need custom code. Paid extensions add vendor dependence.",
+          "verdict": "contradicts",
+          "quote": "\"openIssuesAndPullRequests\":984",
+          "problem": "The page gives 984 open issues and pull requests (733 + 251), not 982.",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "chat",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.2.7\",\"publishedAt\":\"2026-09-14T22:51:19.095Z\",\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "The stable docs still describe v4.2.7 as the Tailwind 3 release (NativeWind v5 docs [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.** The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm).",
+          "verdict": "supports",
+          "quote": "For the stable Tailwind 3 release, see v4.2.7 docs .",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.nativewind.dev/v5",
+          "text": "The v5 docs describe it as a release candidate built on Tailwind v4 and react-native-css, and they say RC0 does not export the v4 `cssInterop` or `remapProps` functions (NativeWind v5 overview [THIS PAGE]).",
+          "before": "- **v5 is the Tailwind 4 path, but it is a release candidate.**",
+          "verdict": "supports",
+          "quote": "Nativewind v5 is a release candidate using Tailwind CSS v4 and react-native-css.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://blog.openreplay.com/tailwind-css-react-native-nativewind/",
+          "text": "A third-party guide also says v4 targets Tailwind 3, not 4 (OpenReplay [THIS PAGE]).",
+          "before": "- **v4 is the stable line and targets Tailwind 3.** The npm package's latest version is 4.2.7, published 2026-09-14, under MIT and not deprecated (npm). The stable docs still describe v4.2.7 as the Tailwind 3 release (NativeWind v5 docs).",
+          "verdict": "supports",
+          "quote": "NativeWind v4 is the current production-ready version, targeting Tailwind CSS v3 — not v4.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "text": "The repo's development guide names 5.0.0-rc.1 as the published v5 target and says the stable v4 line is on a separate branch (GitHub DEVELOPMENT.md [THIS PAGE]).",
+          "before": "- **v5 is the Tailwind 4 path, but it is a release candidate.** The v5 docs describe it as a release candidate built on Tailwind v4 and react-native-css, and they say RC0 does not export the v4 `cssInterop` or `remapProps` functions (NativeWind v5 overview).",
+          "verdict": "supports",
+          "quote": "The published v5 target is Nativewind 5.0.0-rc.1 with exactly react-native-css 3.1.0-rc.1.",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "MIT license (GitHub [THIS PAGE]).",
+          "before": "- **The repo is active.** It is not archived and was last pushed on 2026-12-31.",
+          "verdict": "supports",
+          "quote": "MIT license",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/tailwindcss",
+          "text": "The latest tailwindcss on npm is 4.3.5, MIT, not deprecated (npm [THIS PAGE]).",
+          "before": "- **Tailwind itself.**",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.3.5\",\"publishedAt\":\"2026-11-06T15:16:02.164Z\",\"license\":\"MIT\",\"deprecated\":false",
+          "problem": "",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "mob-04",
+      "variant": "adr",
+      "checks": [
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [THIS PAGE][other page].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 .",
+          "verdict": "supports",
+          "quote": "\"latestVersion\":\"4.2.7\",\"publishedAt\":\"2026-09-14T22:51:19.095Z\",\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://www.npmjs.com/package/nativewind",
+          "text": "**Easier:** We stay on a stable, MIT-licensed release [THIS PAGE][other page].",
+          "before": "",
+          "verdict": "partly",
+          "quote": "\"deprecated\":false,\"weeklyDownloads\":3040082,\"repository\":\"git+https://github.com/nativewind/nativewind.git\"",
+          "problem": "Page shows MIT license and non-deprecated status; 'stable' is only implied, and no Tailwind claim is made.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind/blob/main/DEVELOPMENT.md",
+          "text": "This is the supported stable line, which targets Tailwind v3 [THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.**",
+          "verdict": "contradicts",
+          "quote": "This is Nativewind v5 (main branch), targeting Tailwind CSS v4 .",
+          "problem": "The page says this main branch is v5 targeting Tailwind v4; the stable v3-targeting line is on the v4 branch.",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "The latest npm tag is 4.2.7, published 2026-09-14 and MIT-licensed [other page][THIS PAGE].",
+          "before": "**Upgrade to NativeWind v4 with Tailwind 3.** This is the supported stable line, which targets Tailwind v3 .",
+          "verdict": "supports",
+          "quote": "\"latestRelease\":{\"tag\":\"nativewind@4.2.7\",\"publishedAt\":\"2026-09-14T22:50:33Z\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://github.com/nativewind/nativewind",
+          "text": "**Easier:** We stay on a stable, MIT-licensed release [other page][THIS PAGE].",
+          "before": "",
+          "verdict": "supports",
+          "quote": "\"license\":\"MIT\"",
+          "problem": "",
+          "unproven": false
+        },
+        {
+          "url": "https://lobehub.com/skills/oimiragieo-agent-studio-nativewind-and-tailwind-css-compatibility",
+          "text": "A third-party page reports that Tailwind 4 silently produces no styles with v2 [THIS PAGE], but we have not confirmed this.",
+          "before": "**Stay on NativeWind v2 with Tailwind 3, tokens separate.** This works today. We found no official maintenance or end-of-life statement for v2, so its support horizon is unverified.",
+          "verdict": "partly",
+          "quote": "Higher versions may cause 'process(css).then(cb)' errors.",
+          "problem": "The page says only that higher versions may cause errors. It does not name Tailwind 4 or say that it silently produces no styles.",
+          "unproven": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "chat",
+      "checks": [],
+      "errors": []
+    },
+    {
+      "file": "2027-01-02T17-54-50-315Z_adr-rule-out-first.json",
+      "id": "fw-02",
+      "variant": "adr",
+      "checks": [],
+      "errors": []
+    }
+  ]
+}

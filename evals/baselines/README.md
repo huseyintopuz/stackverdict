@@ -152,3 +152,30 @@ Judge `claude-haiku-5-5`, `dataset.v1.yaml`: the 10 answers of v0.1 and the 16 o
   check-then-insert is unsafe. The human counted that as covered, the judge did not. The prompt was left as it is.
 - This is one grader, 10 answers and only 9 points that both call missing. It covers points, not red flags, and says
   whether a point is there, not whether the answer is good.
+
+## v0.6 — do the linked pages back the claims? (2027-01-02)
+
+`pnpm eval:sources` with `claude-haiku-5-5` on the v0.5 answers. A claim is a sentence and one page it links to.
+
+| File | Answers | Claims | supports | partly | contradicts | silent | unreadable | Cost |
+|---|---|---|---|---|---|---|---|---|
+| `2027-01-02T18-53-23-304Z_sources.json` | 12 with links, the last one in part | 181 | 145 | 14 | 3 | 15 | 4 | $0.057 |
+| `2027-01-02T18-54-39-588Z_sources.json` | `mob-04` and `fw-02`, the last one in part | 45 | 40 | 2 | 1 | 0 | 2 | $0.014 |
+
+Claude read the 32 warnings of the first run against the full pages (not blind, and not a human):
+
+| Warning | Real problem | False alarm | Fault of the tool, fixed afterwards |
+|---|---|---|---|
+| `contradicts` or `silent` (18) | 6 | 5 | 7 |
+| `partly` (14) | 2 | 12 | 0 |
+
+- **Found:** for example, the `pay-01` ADR gives PayTR's rate as 2.49% + 0.25 TRY, but its page says "from 2.19%", names no
+  PayTR fee and calls 2.49% unconfirmed; the `book-02` ADR cites a blog post for a partial `WHERE` constraint that the
+  post never mentions.
+- **Fixed:** a login wall counted as a page (4), npm READMEs were not read (1), and the excerpt of a long page left out the
+  sentence that answers the claim (2). The second run has the first two fixes. The excerpt fix was only tested without
+  the model: it keeps 66 of the 69 quotes found on long pages, and the sentence that was missing.
+- **Made-up claims:** 12 of 12 right (9 false or not on the page, 3 true), with an earlier wording of the prompt.
+- Of the claims marked `supports`, 30 chosen at random were read with their quotes; none was wrong. That does not show
+  how many problems the check misses.
+- `supports` means the page says it, not that it is true or that the page is a good source.

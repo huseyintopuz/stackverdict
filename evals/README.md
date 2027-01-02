@@ -48,6 +48,7 @@ pnpm eval:memory                    # project memory; --no-memory asks only the 
 pnpm eval:saving 20                 # looks for facts in each message 20 times, without answering
 pnpm eval:adr --ids pay-01 --budget 0.1    # chat answer and ADR side by side, up to $0.06 per question
 pnpm eval:judge baselines/<run>.json --budget 0.05  # grades saved answers, about $0.0006 each
+pnpm eval:sources baselines/<run>.json --budget 0.05  # checks claims against their links, about $0.005 per answer
 LLM_PROVIDER=mock pnpm eval --tools # test the runner without API spend
 pnpm --filter @stackverdict/evals check:links baselines/*.json  # links in saved runs, free
 ```
@@ -57,6 +58,11 @@ With `--tools`, web searches cost up to $0.02 per question on top of the tokens.
 **The judge** (`judge.ts`) is a model that decides for each `must_cover` point whether the answer makes it, and for each
 red flag whether the answer asserts it. It has to quote the answer, and code checks the quote: a "yes" whose words are
 not in the answer counts as no. A reply it cannot read is an error, not a low grade.
+
+**The source check** (`source-check.ts`) opens each page an answer links to and asks the model whether the page backs the
+sentence next to the link: `supports`, `partly`, `contradicts` or `silent`. The model has to quote the page, and code
+checks the quote. Pages that cannot be read are `unreadable`, not wrong. Use it to find links worth reading: many of
+its warnings are false alarms (see `baselines/README.md`).
 
 What each run measures without a judge:
 
